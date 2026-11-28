@@ -20,3 +20,17 @@ For each question: `empty` (question under 8 characters, or no answer) → `ungr
 - any other type is `malformed`.
 
 Finally: `attribution_lost` (a criticised or attributed position must keep who holds it), `duplicate` (similar to an earlier question, or a third question on one concept), then the explanation is removed if it merely restates the answer. A dominant speaker's code in a question becomes "the lecturer" and counts as `speaker_reference_fixed`. At most `count` questions are kept; the rest are `over_limit`. `core_uncovered` counts core concepts with no question.
+
+## How a true/false question gets its answer (`pickTrueFalse`, `shuffledKeys`)
+
+Asked to vary True and False itself, the writer made nearly every statement False-looking or all of one kind, so the code decides. The writer is told to write each true/false statement as a **true** one (`answer: "True"`) and to add `false_statement`: the same claim made false by one meaningful change.
+
+`shuffledKeys(n)` makes the plan: a list of `n` answers, `True` and `False` alternating and then shuffled, so a set of `n` questions has `ceil(n / 2)` True and the rest False, in random order. `pickTrueFalse(items, keyFor)` then applies `keyFor(item, index)` to each true/false item (the index is the item's position in the whole list):
+
+- key `False`: the question text becomes the trimmed `false_statement` and the answer `False`;
+- key `True`: the statement stays as written, with the answer `True`;
+- the item is left as written (answer `True`) when there is no usable false version: the answer was not already `True` (any letter case counts), `false_statement` is missing, blank, or identical to the question;
+- other question types pass through unchanged;
+- `false_statement` is removed from every item, and the input items are never modified.
+
+Covered by `tests/study-true-false-test.mjs` (and one case in `tests/studymap-test.mjs`).
