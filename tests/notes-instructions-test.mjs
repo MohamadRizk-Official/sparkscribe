@@ -31,3 +31,5 @@ ok(/never add explanations, facts or examples that were not said/.test(texts.gen
 // the schema takes exactly the same types
 const typeEnum = NOTES_SCHEMA.properties.sections.items.properties.items.items.properties.type.enum;
 ok(typeEnum === NOTE_TYPES || JSON.stringify(typeEnum) === JSON.stringify(NOTE_TYPES), 'the notes schema accepts exactly NOTE_TYPES');
+
+console.log(`\n${pass} checks passed`);

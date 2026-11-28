@@ -88,3 +88,5 @@ ok(r1 === asset && env.last === '/about', 'a non-API path is served from the sta
 const r2 = await worker.fetch(new Request('https://example.test/api/nope'), env, ctx());
 ok(r2 === asset && env.last === '/api/nope', 'an unknown /api path is not run as a handler');
 ok(r2.status === 200, 'unknown paths are passed on unchanged');
+
+console.log(`\n${pass} checks passed`);

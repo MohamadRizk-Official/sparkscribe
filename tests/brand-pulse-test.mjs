@@ -46,3 +46,5 @@ ok(m.classes.has('is-sparking'), 'other animations ending leave it running');
 end({ animationName: 'sp-light-o', target: {} });
 end({ animationName: 'sp-light-o', target: { closest: () => null } });
 ok(true, 'an animation on something that is not inside a logo is ignored');
+
+console.log(`\n${pass} checks passed`);

@@ -41,3 +41,5 @@ ok(a.id === 1 && b.id === 2, 'every call returns a new device (the caller destro
 globalThis.self = { navigator: { gpu: { requestAdapter: async () => ({ features: [], limits: {}, requestDevice: async () => { throw new Error('lost'); } }) } } };
 let err = null; try { await ownGpuDevice(); } catch (e) { err = e; }
 ok(err?.message === 'lost', 'an error from requestDevice reaches the caller, who falls back to the processor');
+
+console.log(`\n${pass} checks passed`);

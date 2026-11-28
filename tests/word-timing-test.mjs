@@ -51,3 +51,5 @@ ok(full.convertedTo === undefined, 'float32 logits are used as they are');
 let given = null;
 await timeClip({ ...timing(logits(heard)), processor: async (a) => { given = a; return {}; } }, { audio, offset: 0, words: ['AB'] });
 ok(given === audio, 'the processor receives the audio of the clip');
+
+console.log(`\n${pass} checks passed`);

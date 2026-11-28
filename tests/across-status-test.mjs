@@ -64,3 +64,5 @@ ok(e?.status === 404 && e.code === 'not_found', 'a recording that is not in the 
 const many = Array.from({ length: 13 }, (_, i) => row(i + 1, { created_at: `2026-01-${String(i + 1).padStart(2, '0')}T00:00:00Z` }));
 e = await err(collectionStatus(db(many), many.map((r) => r.id)));
 ok(e?.status === 400 && e.code === 'too_many', 'more than 12 recordings are refused');
+
+console.log(`\n${pass} checks passed`);

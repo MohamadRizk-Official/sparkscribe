@@ -22,3 +22,5 @@ ok(courseTone(42) === courseTone('42'), 'a number and the same text give the sam
 ok(courseTone(undefined) === courseTone('undefined'), 'a missing id is treated as the text "undefined"');
 ok(TONES.includes(courseTone('é🙂'.repeat(500))), 'a very long, non-ASCII id works');
 ok(courseTone('a') !== courseTone('b') || courseTone('b') !== courseTone('c') || courseTone('c') !== courseTone('d'), 'neighbouring ids do not all share a tone');
+
+console.log(`\n${pass} checks passed`);

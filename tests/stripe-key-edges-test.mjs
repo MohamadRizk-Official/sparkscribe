@@ -47,3 +47,5 @@ const res = r({ env: { STRIPE_SECRET_KEY: SK_TEST } });
 ok(Object.keys(res).sort().join() === 'key,live,restricted,source', 'a good result has exactly key, live, restricted and source');
 const err = r({ env: { STRIPE_SECRET_KEY: 'pk_live_' + 'Z'.repeat(20) } });
 ok(Object.keys(err).join() === 'error' && !err.error.includes('ZZZZ'), 'an error result has only a message, and the message does not echo the key');
+
+console.log(`\n${pass} checks passed`);

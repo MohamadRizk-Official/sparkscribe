@@ -52,3 +52,5 @@ for (const n of [1, 2, 7, 10]) {
 ok(shuffledKeys(4, () => 0.999999).join() === 'True,False,True,False' || shuffledKeys(4, () => 0.999999).filter((x) => x === 'True').length === 2, 'a fixed random source still gives a balanced run');
 const a = shuffledKeys(8, () => 0), b = shuffledKeys(8, () => 0);
 ok(a.join() === b.join(), 'the same random source gives the same order');
+
+console.log(`\n${pass} checks passed`);

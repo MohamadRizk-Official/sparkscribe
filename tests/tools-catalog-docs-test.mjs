@@ -34,3 +34,5 @@ for (const k of ARTIFACT_KINDS) {
 }
 ok(['flashcards', 'quiz'].every((k) => typeof TOOLS[k].itemsKey === 'string'), 'flashcards and quiz name the list their items live in');
 ok(ARTIFACT_KINDS.filter((k) => TOOLS[k].engine != null).join() === 'study_guide,flashcards,quiz', 'only the three study tools use a study engine');
+
+console.log(`\n${pass} checks passed`);
