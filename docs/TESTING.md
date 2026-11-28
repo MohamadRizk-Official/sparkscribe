@@ -76,3 +76,6 @@ Two tests look at the repository itself rather than at app code:
 
 ## Module guides
 Short explanations of tested modules are in `docs/modules/`.
+
+## Finding the test for a module
+[testing/test-index.md](testing/test-index.md) lists every test script with the first line of what it covers.

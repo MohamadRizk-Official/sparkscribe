@@ -1,0 +1,202 @@
+# Test index
+
+One line per test script in `tests/`: the first sentence of the comment at the top of each file. Every script is part of
+`npm test`. To refresh a line, change that comment. To see the list yourself: `head -n 1 tests/*-test.mjs`.
+
+How the tests are written and how to add one: [../TESTING.md](../TESTING.md). Stand-ins for Supabase, fetch and the DOM:
+[stand-ins.md](stand-ins.md). Repository checks (file layout, links, wiring): [repo-checks.md](repo-checks.md).
+
+190 scripts when this index was written.
+
+| script | what it covers |
+|---|---|
+| `tests/account-actions-test.mjs` | Account actions (src/lib/account.js): deleting an account, signing out, forgetting this browser, consent and email change. |
+| `tests/account-helpers-test.mjs` | Account helpers (src/lib/account.js): HTML escaping, the open-redirect guard safeNext, the consent check and URL. |
+| `tests/account-meter-test.mjs` | meterHtml (src/pages/account.js): the usage meter markup on /account. |
+| `tests/account-redirect-edges-test.mjs` | lib/account.js safeNext (open-redirect guard) and esc, on hostile inputs. |
+| `tests/account-session-configured-test.mjs` | Sign-in state with accounts on (src/lib/account.js: getSession, getUser, requireUser). |
+| `tests/account-session-unconfigured-test.mjs` | Sign-in state without accounts (src/lib/account.js: getSession, getUser, requireUser, changeEmail). |
+| `tests/across-cites-edges-test.mjs` | Citations in Ask-across answers (server/ai/across.js: parseCites, groundAcross) at their edges: which brackets are read as citations, which cited lines… |
+| `tests/across-digest-test.mjs` | digestOf and mapOf (server/ai/across.js) against a tiny fake database: which stored results count as current, what the digest keeps, and that mapOf picks… |
+| `tests/across-guide-grounding-test.mjs` | Combined study guide grounding (server/ai/across.js groundGuide, guideInstructions): every item must rest on concepts that exist, recordings are labelled by… |
+| `tests/across-guide-guards-test.mjs` | Combined study guide guards and prompt contract (server/ai/across.js: guideAcross, loadCollection, ACROSS_SYSTEM, GUIDE_SCHEMA). |
+| `tests/across-history-test.mjs` | Saved Thunder history (server/ai/across.js + lib/across-refs.js) with the in-memory store and the mock provider: what is stored (tokens, never names), how a… |
+| `tests/across-refs-helpers-test.mjs` | Helpers of src/lib/across-refs.js not covered by across-test.mjs: acrossSpeakers and mapStrings. |
+| `tests/across-render-edges-test.mjs` | lib/across-refs.js renderAcross / renderAcrossStreaming on unknown tokens, spacing, null input and half-written tokens. |
+| `tests/across-status-test.mjs` | collectionStatus (server/ai/across.js): what the "across recordings" page learns before anything is asked: the recordings in order with labels, and whether… |
+| `tests/across-test.mjs` | Across recordings (server/ai/across.js) with the in-memory store and the mock provider: who can read what, how passages are chosen within a budget, citation… |
+| `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
+| `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
+| `tests/anthropic-provider-test.mjs` | The Anthropic provider (server/ai/anthropic.js) against a stand-in for fetch: the request it sends, how it reads a reply, how it fails, and how it reads a… |
+| `tests/artifact-blocks-test.mjs` | How Create-tab results become text for Copy and Export (src/insights/tools.js artifactBlocks, blocksToText, toolsFor). |
+| `tests/ask-format-test.mjs` | Ask answers (src/insights/answer-format.js) and playback starts (src/lib/breath.js): safe rendering, citation numbering that is stable for saved answers,… |
+| `tests/audio-analysis-test.mjs` | Audio quality analysis and conservative preprocessing (src/engine/preprocess.js), on synthetic 16 kHz signals. |
+| `tests/audio-peaks-test.mjs` | peaks() in src/audio.js: the waveform the player draws. |
+| `tests/audio-store-idb-test.mjs` | Audio kept on this device (src/lib/audio-store.js): saving, reading, enriching, moving and deleting recordings. |
+| `tests/audio-store-test.mjs` | Local audio store helpers (src/lib/audio-store.js): the byte formatter and the keep-audio preference. |
+| `tests/billing-boundaries-test.mjs` | lib/billing.js display helpers at their boundaries: allowance labels, usage text, durations and usage level. |
+| `tests/billing-client-calls-test.mjs` | Billing calls from the browser (src/lib/billing.js): what is sent to /api/billing, how errors read, and the plan helpers. |
+| `tests/billing-config-test.mjs` | Billing gates and helpers (server/billing/config.js): paymentsEnabled, portalAllowed, checkoutAllowedFor, automaticTax, priceIdFor, introCouponFor,… |
+| `tests/billing-display-test.mjs` | What the browser shows about plans and usage (src/lib/billing.js): prices, allowance text, usage text and level, durations, reset dates, and the plan lookups. |
+| `tests/billing-plans-lookup-test.mjs` | Plan catalogue and price -> plan lookup (server/billing/config.js: loadPlans, planForPrice, planAndIntervalForPrice, clearPlansCache). |
+| `tests/billing-service-guards-test.mjs` | Billing service guards (server/billing/service.js): getStatus, createCheckout, createPortal and scheduledChange refuse or return early BEFORE any Stripe call. |
+| `tests/brand-markup-test.mjs` | The shared brand markup (src/lib/brand-markup.js): markSvg, BRAND_HTML, MARK_HTML, LEGAL_HTML. |
+| `tests/brand-pulse-test.mjs` | sparkPulse (src/lib/brand.js): replays the logo's one-off pulse by toggling the "is-sparking" class, and clears it when the last bar's light animation ends. |
+| `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
+| `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
+| `tests/card-counts-test.mjs` | How many cards / questions a tool asks for: cardCount (server/ai/tools.js) and quizQuestionCount (src/lib/tool-settings.js). |
+| `tests/clean-edges-test.mjs` | Edge cases of lib/clean.js cleanText: what is removed, what must be kept, and that nothing vanishes. |
+| `tests/clean-filler-test.mjs` | Clean reading view, hesitation sounds (src/lib/clean.js cleanText): fillers go, meaningful words and edge cases stay. |
+| `tests/clean-repeats-test.mjs` | Clean reading view, repetitions and stutters (src/lib/clean.js cleanText). |
+| `tests/cloudflare-worker-test.mjs` | cloudflare/worker.mjs: how a fetch Request is handed to the Vercel-style handlers and how their answer becomes a Response (runHandler), and how the Worker… |
+| `tests/combine-gate-test.mjs` | When the two speaker engines are combined (src/engine/combine.js): primaryCount counts people who really talk, and shouldCombine allows up to… |
+| `tests/combine-test.mjs` | The combined speaker engine (src/engine/combine.js) on small, exact cases: which model decides where, the merged- people split, a chosen speaker count, and… |
+| `tests/compat-test.mjs` | Browser-compatibility guards that can be checked in Node: behaviour with and without optional APIs. |
+| `tests/continuation-edges-test.mjs` | Speaker-change continuation marks (src/lib/continuation.js): sentence-end detection, the 0.05 s gap rule, chains. |
+| `tests/continuation-test.mjs` | "…" at a speaker change inside a sentence (src/lib/continuation.js): only the display is marked, words untouched. |
+| `tests/course-tone-edges-test.mjs` | courseTone (src/lib/course-tone.js): a course's accent colour, derived from its id. |
+| `tests/course-tone-test.mjs` | A course's accent colour (src/lib/course-tone.js): stable, one of five palette tones. |
+| `tests/ctc-align-test.mjs` | Word timing for sentence clicks (src/lib/ctc-align.js) on synthetic letter probabilities: forced alignment places known words, and a paragraph whose opening… |
+| `tests/ctc-letters-test.mjs` | lettersOf and the alignment settings in src/lib/ctc-align.js: which characters of a word reach the aligner. |
+| `tests/diarize-energy-test.mjs` | Speech-energy helpers in src/engine/diarize.js: frameEnergy, energyRuns, subtract. |
+| `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
+| `tests/electric-helpers-test.mjs` | Pure parts of the "Electric" UI modules: the speed options (src/electric/speed-menu.js) and Thunder's mark and Pricing link (src/electric/thunder.js). |
+| `tests/entitlements-edges-test.mjs` | server/entitlements.js requireCapability: unknown capability, plan unavailable, entitled, and refusals naming plans. |
+| `tests/entitlements-test.mjs` | Plan gating on the server (server/entitlements.js): CAPABILITIES and requireCapability. |
+| `tests/env-docs-test.mjs` | docs/ENVIRONMENT-VARIABLES.md stays complete (read-only): every variable the server and browser code reads (process.env.X in server/ and api/,… |
+| `tests/exam-plan-test.mjs` | Exam prep helpers (src/home/exam.js): countdown, topic parsing, the study plan built from a course's records, and the pace. |
+| `tests/export-doc-builders-test.mjs` | insights/export.js document builders: toText, toMarkdown, fileBase and the subtitle time format on small inputs. |
+| `tests/export-test.mjs` | Export builders (src/insights/export.js): every implemented format, Unicode, special characters, line breaks, long transcripts, empty input, subtitle timing. |
+| `tests/fetch-model-test.mjs` | Model downloads with a checksum (src/engine/fetch-model.js cachedModel, prefetchModel), without browser cache storage: progress reports, the SHA-256 check,… |
+| `tests/fetch-progress-test.mjs` | Converter download watchdog (src/lib/fetch-progress.js): progress, stalls, slow-but-moving downloads, timeouts. |
+| `tests/focus-review-state-test.mjs` | Focused Review's stored state (src/insights/focus-review.js): readState never trusts what it reads, compact keeps the state small by dropping cleared… |
+| `tests/focus-review-test.mjs` | Focused Review (src/insights/focus-review.js): which concepts a learner should review after a quiz, from what evidence, and how the state survives retries,… |
+| `tests/followups-test.mjs` | Focused Review follow-up questions (server/ai/service.js generateFollowups) with the in-memory store and the mock provider: written only for concepts of the… |
+| `tests/footer-links-test.mjs` | Links in the shared site chrome (src/lib/brand-markup.js: BRAND_HTML, LEGAL_HTML, and the nav in src/lib/account.js): every internal link on every page's… |
+| `tests/gpu-device-test.mjs` | ownGpuDevice (src/engine/gpu-device.js): the GPU device of its own that the second speaker model and the word timing use, with the browser's GPU replaced by… |
+| `tests/grounding-extra-test.mjs` | Extra cases for server/ai/grounding.js (beyond service-test.mjs): cleanRefs, quote checks, chapter rules, groundAnswer counts. |
+| `tests/hidden-input-test.mjs` | scripts/hidden-input.mjs and how stripe-live-setup.mjs uses it. |
+| `tests/html-pages-test.mjs` | The site's HTML pages (read-only): every page that the build lists has the basics a browser and a screen reader need (doctype, language, viewport, a title,… |
+| `tests/http-authenticate-test.mjs` | Who is calling? (server/http.js: authenticate, deploymentOrigin). |
+| `tests/http-helpers-test.mjs` | Small server helpers (server/http.js): isUuid, isRecoveryToken, sendJson, sendError. |
+| `tests/http-test.mjs` | server/http.js request parsing: size limit and malformed bodies, whether or not the platform pre-parsed the body. |
+| `tests/imports-resolve-test.mjs` | Import paths (read-only): every relative import in src/, server/ and api/ names a file that exists, and the server and API code never imports from the… |
+| `tests/insights-api-calls-test.mjs` | Browser side of the intelligence API (src/insights/api.js): requests, error shaping and the streamed answers (server-sent events). |
+| `tests/insights-api-unconfigured-test.mjs` | Browser side of the intelligence API (src/insights/api.js) when Supabase is not configured: there is no session to send, so every call fails as a "network"… |
+| `tests/lab-metrics-parts-test.mjs` | Building blocks of the accuracy lab's speaker metrics (accuracy/lab/metrics.mjs): normalize, evaluatedRegion, optimalMapping and standardMetrics. |
+| `tests/lab-reference-test.mjs` | Ground-truth readers for the accuracy lab (accuracy/lab/reference.mjs): readRttm, toSeconds, readSpans. |
+| `tests/lab-spans-diagnostics-test.mjs` | Accuracy-lab scoring of partial human labels and frame diagnostics: scoreSpans (accuracy/lab/extras.mjs), frames, hypRunsOf and summary… |
+| `tests/legal-guard-test.mjs` | The legal pages are published final (scripts/build-legal.mjs --final), and a production build refuses draft pages (vite.config.js legal-final-guard):… |
+| `tests/library-data-calls-test.mjs` | Library data calls (src/lib/library.js): the requests sent to the database and how replies are shaped. |
+| `tests/library-delete-calls-test.mjs` | Library deletes and "recently opened" (src/lib/library.js): deleteTranscripts, markOpened and deleteFolder. |
+| `tests/library-helpers-test.mjs` | Library helpers (src/lib/library.js): search-snippet highlighting (must stay HTML-safe) and the hours text. |
+| `tests/local-grade-test.mjs` | Instant short-answer checking in the browser (src/insights/tools.js localGrade, shortAnswerCorrect): the same words ignoring case, punctuation, filler… |
+| `tests/loops-edge-cases-test.mjs` | Runaway-repetition helpers (src/engine/loops.js): boundaries of the thresholds, token tails, and what is kept or cut. |
+| `tests/loops-test.mjs` | Runaway-repetition detection (src/engine/loops.js): thresholds, tail runs, text cutting, punctuation tidying. |
+| `tests/mascot-animator-test.mjs` | Mascot clips and animator (src/mascot/motion.js): sampleClip, climbRise, CYCLES, Animator base/clip handling. |
+| `tests/mascot-bus-test.mjs` | How the app talks to the mascot (src/mascot/bus.js): mascotSignal and mascotTravel never throw and never need a mascot. |
+| `tests/mascot-motion-test.mjs` | Mascot pose maths (src/mascot/motion.js): channels, pose/mirror/lerpPose, smoothstep, support height. |
+| `tests/merge-edges-test.mjs` | Edge cases of engine/merge.js mergeOverlap: empty sides, punctuation/case, fuzzy match, cut-off word, maxWords. |
+| `tests/merge-overlap-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap). |
+| `tests/metrics-normalize-test.mjs` | Text normalisation for the accuracy metrics (src/lib/metrics.js normalizeText, words). |
+| `tests/metrics-terms-speakers-test.mjs` | Key-term recall and word-level speaker attribution (src/lib/metrics.js termRecall, speakerAttribution). |
+| `tests/metrics-test.mjs` | Speaker metrics (accuracy/lab/metrics.mjs) on hand-computed cases. |
+| `tests/metrics-wer-test.mjs` | Word and character error rates (src/lib/metrics.js align, wer, cer, pct), checked against hand-counted cases. |
+| `tests/migration-rollbacks-test.mjs` | Migration rollbacks (read-only): from the AI usage limits migration on, every migration has a matching rollback file in supabase/proposed/rollback/, a… |
+| `tests/mock-provider-test.mjs` | The local mock AI provider (server/ai/mock.js): deterministic output, deliberate bad items for the grounding checks, the grade verdicts, failure injection… |
+| `tests/model-cache-test.mjs` | The model-file cache (src/engine/model-cache.js) with a broken browser Cache Storage: lookups count as not cached and stores are skipped, never an error… |
+| `tests/module-docs-links-test.mjs` | docs/modules/: every `src/…`, `server/…` or `tests/…` path a module guide names must exist, and every guide must be linked from docs/modules/README.md. |
+| `tests/nemotron-diarize-stub-test.mjs` | nemotronDiarize (src/engine/nemotron.js) with stand-in ONNX sessions: turns per-frame speaker logits into {start, end, speaker} segments (sigmoid > 0.5 per… |
+| `tests/nemotron-features-test.mjs` | Nemotron front end (src/engine/nemotron.js nemotronFeatures): frame count, log floor and where a tone's energy lands. |
+| `tests/nemotron-files-test.mjs` | Which second-model files a device uses (src/engine/nemotron-files.js): half precision first on GPUs that can run it, full precision only with plenty of… |
+| `tests/nemotron-pinned-test.mjs` | The second speaker model's pinned download list (src/engine/nemotron-files.js): every file has a SHA-256 to check, the base URL is pinned to one commit (not… |
+| `tests/notes-instructions-test.mjs` | notesInstructions and NOTE_TYPES (server/ai/prompts.js): the notes prompt for each kind of recording. |
+| `tests/onnx-output-test.mjs` | Appending an extra graph output to an ONNX file (src/lib/onnx-output.js): the exact protobuf bytes, idempotence, input handling. |
+| `tests/onset-head-shape-test.mjs` | Word-onset head (src/lib/onset-head.js): float16 decoding, the weight-file size check and the output shape. |
+| `tests/onset-test.mjs` | Sentence-click word starts (addendum 4 of accuracy/research/speaker-2026-10-30/PROTOCOL.md): the extra model output appended to an ONNX file… |
+| `tests/package-scripts-test.mjs` | package.json (read-only): every file a script runs exists, the SQL scenarios cover each migration that has a rollback, and the libraries that build… |
+| `tests/prefs-test.mjs` | Display preferences (src/lib/prefs.js): mascot mode and appearance, kept in localStorage, announced to the page, and adopted from the account. |
+| `tests/preprocess-invariants-test.mjs` | Properties of the audio preprocessing copy (src/engine/preprocess.js) that the pipeline relies on: same length (timestamps stay 1:1), no sample beyond full… |
+| `tests/pricing-catalog-test.mjs` | The four-plan pricing as the page writes it: allowances, prices and the comparisons it states, computed from the same values the database holds (the… |
+| `tests/pricing-lineup-test.mjs` | The four-tier lineup from docs/PROJECT-CONTEXT.md run through the price formatting helpers (src/lib/pricing-catalog.js): Free 30 min; Flash $5.99/mo ($1… |
+| `tests/pricing-yearly-edges-test.mjs` | lib/pricing-catalog.js formatting: money, allowance, yearly savings and the two price-line shapes, on boundary inputs. |
+| `tests/prompts-instructions-test.mjs` | The instruction builders in server/ai/prompts.js: overviewInstructions, expandInstructions, gradeInstructions, and the fallback for an unknown recording type. |
+| `tests/prompts-schemas-test.mjs` | The structured-output schemas in server/ai/prompts.js: every recording type has an insight spec, and every schema is strict (all properties required, no… |
+| `tests/prompts-system-test.mjs` | The system prompts in server/ai/prompts.js: the transcript analyst and the Ask prompt both carry the shared "exact meaning" and speaker rules verbatim, and… |
+| `tests/provider-test.mjs` | Model selection (server/ai/provider.js): taskConfig and getProvider. |
+| `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
+| `tests/quiz-run-flow-test.mjs` | Practice Quiz run lifecycle (src/insights/quiz-engine.js): start, answer, advance, summary, then retake only the missed. |
+| `tests/quiz-run-state-edges-test.mjs` | insights/quiz-engine.js: building a run, scoring, overriding and summarising, on small hand-made quizzes. |
+| `tests/quiz-sound-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js): the on/off setting kept in this browser, and that sounds are only made when they are on. |
+| `tests/recovery-age-test.mjs` | lib/recovery.js: how a password-reset session is recognised (recoveryAge / isFreshRecovery) and the one-time reset link kept in sessionStorage. |
+| `tests/recovery-guard-test.mjs` | Password-reset sessions (src/lib/recovery.js): endSession and guardRecovery, the parts that act on a session. |
+| `tests/recovery-session-test.mjs` | Password-reset sessions (src/lib/recovery.js): how old a reset session is, whether it is still fresh, and the one-tab, single-use hand-off of a reset link. |
+| `tests/related-material-brand-test.mjs` | "Add related material" row (src/lib/related-material.js) and the logo pulse (src/lib/brand.js), with small stand-ins for the page. |
+| `tests/repo-layout-test.mjs` | Repository layout (read-only checks): migrations are named and ordered the way the database tools expect, every function named in vercel.json exists, every… |
+| `tests/retrieve-chunks-test.mjs` | How a long transcript is prepared for Ask (server/ai/retrieve.js): tokenize and buildChunks. |
+| `tests/retrieve-select-test.mjs` | Choosing which lines of a long recording Ask sees (server/ai/retrieve.js): bm25, needsRetrieval, selectContext, formatExcerpts. |
+| `tests/seek-quiet-point-edges-test.mjs` | lib/seek.js quietPoint at its limits: windows too short, clamping to the samples, 16-bit scale, ties and window edges. |
+| `tests/seek-test.mjs` | Where playback starts for a sentence (src/lib/seek.js): sentenceAnchor, seekToSentence, quietPoint. |
+| `tests/segments-answers-test.mjs` | Answer classification in src/lib/segments.js: NOT_FOUND, isNotFound, isNegativeAnswer, refersToPlayback, isFollowUp (extra cases beyond service-test.mjs). |
+| `tests/segments-citations-edges-test.mjs` | lib/segments.js: citation parsing and the small question/answer classifiers, on awkward inputs. |
+| `tests/segments-citations-test.mjs` | Citation handling in src/lib/segments.js: citedIds, splitCitations, modelLine, estimateTokens. |
+| `tests/segments-clock-test.mjs` | Clock helpers of src/lib/segments.js: parseClock ("1:02:03" -> seconds) and fmtClock (seconds -> "m:ss" / "h:mm:ss"). |
+| `tests/segments-rows-test.mjs` | segmentsFromRow in src/lib/segments.js: stored segments, and the paragraph fallback for older saves. |
+| `tests/segments-stored-test.mjs` | The stored (compact) segment form in src/lib/segments.js: toStoredSegments, segmentsToStored, normalizeRecordingType. |
+| `tests/sentence-onsets-test.mjs` | sentenceOnsets and alignWords edge cases in src/lib/align-words.js (when each sentence of a paragraph starts). |
+| `tests/sentence-timing-test.mjs` | Sentence-click timing (src/lib/sentence-timing.js createSentenceTiming) without a worker: stored word times, the fallbacks while a paragraph is not timed,… |
+| `tests/seo-test.mjs` | SEO guarantees (scripts/seo.mjs, public/robots.txt, public/sitemap.xml, the pages' <head>): every sitemap URL is a real, indexable page with its own… |
+| `tests/server-db-store-test.mjs` | The server's database store (server/db.js): insights and tools ("artifacts") bookkeeping, as requests to the database. |
+| `tests/service-constants-test.mjs` | Constants of the AI service (server/ai/service.js) and the retrieval budgets (server/ai/retrieve.js). |
+| `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
+| `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
+| `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
+| `tests/speaker-names-test.mjs` | Speaker names in AI results after a rename (src/lib/speaker-names.js): name map and plain-text renaming. |
+| `tests/speaker-refs-orig-codes-test.mjs` | Stable codes for Ask answers (src/lib/speaker-refs.js origCodes / origResolver / renderAskSpeakers) and the transcript fingerprint (transcriptBasis /… |
+| `tests/speaker-refs-ranges-test.mjs` | Line ranges and the speaker table (src/lib/speaker-refs.js: toRanges, fromRanges, speakerTable, dominantSpeaker) at their edges. |
+| `tests/speaker-refs-render-test.mjs` | Showing speaker codes (src/lib/speaker-refs.js): hasTokens, codedLine, renderSpeakers, origCodes / origResolver. |
+| `tests/speaker-words-test.mjs` | Speaker labels after transcription (src/engine/speaker-words.js): lines keep their text; the checked speaker result relabels them, and splits a line at its… |
+| `tests/speaker-words-words-test.mjs` | wordsOf and the tuned constants in src/engine/speaker-words.js (the values were chosen on development recordings, so a change to them should be deliberate… |
+| `tests/split-sentences-test.mjs` | Sentence splitting and paragraph lookup in src/lib/breath.js: splitSentences and paragraphIndexAt. |
+| `tests/srs-readback-edges-test.mjs` | insights/srs.js: reading a stored schedule defensively, and the rating steps at the ends of the ladder. |
+| `tests/srs-schedule-test.mjs` | Flashcard spaced review (src/insights/srs.js) over a whole study history: the ladder is walked step by step, a lapse restarts it, and a full set stays… |
+| `tests/srs-test.mjs` | Spaced review for flashcards (src/insights/srs.js): interval ladder, rating rules, due cards, stored-shape cleaning. |
+| `tests/stripe-auth-test.mjs` | A key Stripe rejects (401) is reported as a key problem, never as missing permissions; Stripe's masked key echo is redacted; a setup key with the Production… |
+| `tests/stripe-key-edges-test.mjs` | resolveStripeKey edge cases (scripts/stripe-key.mjs): odd arguments, spacing, key shapes and where the key came from. |
+| `tests/stripe-key-test.mjs` | How scripts/stripe-setup.mjs gets its Stripe key (scripts/stripe-key.mjs), including the way stripe-live-setup.mjs starts it. |
+| `tests/stripe-permissions-helpers-test.mjs` | Small helpers of the Stripe key checker (scripts/stripe-permissions.mjs): isAuthError, classifyExcess, clean, report, reportExcess. |
+| `tests/stripe-permissions-test.mjs` | scripts/stripe-permissions.mjs: how Stripe's answers are read, with fake clients (no network, no Stripe account). |
+| `tests/study-fill-test.mjs` | fillInstructions and speakerNote (server/ai/study.js): the prompt that asks for one flashcard or question per concept that has none yet, and the speaker… |
+| `tests/study-helpers-test.mjs` | Small study-engine helpers (server/ai/study.js) not covered in study-test.mjs: contentWords, lecturerWord, sameQuestion, uncoveredConcepts, inheritRefs,… |
+| `tests/study-instructions-test.mjs` | Prompt builders for flashcards and quizzes (server/ai/study.js): the count ceiling, settings, speaker notes and shared rules. |
+| `tests/study-schemas-strict-test.mjs` | The schemas the study engines and the Create tools hand to the model (server/ai/study.js, studymap.js, tools.js) are strict: every object lists all its… |
+| `tests/study-test.mjs` | Study engine 2 checks (server/ai/study.js) and stable speaker references (src/lib/speaker-refs.js). |
+| `tests/study-true-false-test.mjs` | pickTrueFalse and shuffledKeys (server/ai/study.js): how true/false questions get their answer after the model has written each one TRUE with a false_statement. |
+| `tests/study-validate-quiz-test.mjs` | Quiz validation (server/ai/study.js validateQuiz): which model-written questions are kept, fixed or dropped, and why. |
+| `tests/studyguide-compose-test.mjs` | Study guide composition (server/ai/studyrun.js: studyGuide). |
+| `tests/studymap-helpers-test.mjs` | Study-map helpers (server/ai/studymap.js) not covered in studymap-test.mjs: cautionFor, lectureOverview, optionsLine, transcriptWordSet, and how… |
+| `tests/studymap-prompts-test.mjs` | Prompt builders and stored-map lookup for the study map pipeline (server/ai/studymap.js, server/ai/studyrun.js): sectionInstructions,… |
+| `tests/studymap-test.mjs` | Study engine 3, pure parts (server/ai/studymap.js): sections, the merged map, selection, checks, names. |
+| `tests/studyrun-map-reuse-test.mjs` | Reusing a stored study map (server/ai/studyrun.js: storedMap, studyMap, MAP_WAIT_MS, composeInstructions). |
+| `tests/supabase-configured-test.mjs` | The browser's Supabase module when the site HAS settings (src/lib/supabase.js): the shared client, the keepalive logout, the cached sign-in settings and the… |
+| `tests/supabase-unconfigured-test.mjs` | The browser's Supabase module when the site has no Supabase settings (src/lib/supabase.js): account features hide and nothing makes a network request. |
+| `tests/test-script-wiring-test.mjs` | Repo hygiene: every tests/*-test.mjs file is listed in the "test" script of package.json exactly once, and every file the script names exists. |
+| `tests/theme-boot-run-test.mjs` | The inline theme boot script (src/lib/theme.js: THEME_BOOT) actually run: the snippet is evaluated in an isolated context with a stand-in document,… |
+| `tests/theme-test.mjs` | Appearance preference (src/lib/theme.js): getThemePref, resolvedTheme, applyTheme, THEME_BOOT. |
+| `tests/timing-plan-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js). |
+| `tests/tool-settings-keys-test.mjs` | lib/tool-settings.js: the cache key a Create tool's settings produce, defaults left out, instruction fingerprints, engine-2 key prefix and the quiz length… |
+| `tests/tool-settings-spec-test.mjs` | The shape of TOOL_SETTINGS (src/lib/tool-settings.js): every setting has a label, a default that is one of its own options, and every default produces the… |
+| `tests/tool-settings-test.mjs` | Create-tab tool settings and cache keys (src/lib/tool-settings.js). |
+| `tests/tools-catalog-docs-test.mjs` | The Create tools catalog guide (docs/modules/create-tools-catalog.md) against the code (server/ai/tools.js): every tool has a section and appears in the… |
+| `tests/tools-test.mjs` | Phase 5 tool pipeline with the in-memory store + mock provider (no network, no key, no cost). |
+| `tests/tools-validators-test.mjs` | The checks each Create-tab tool runs after the model answers (server/ai/tools.js): Action Plan, Exam Points, Study Guide, Definitions, the exam wording test… |
+| `tests/transcripts-data-calls-test.mjs` | Saved transcripts (src/lib/transcripts.js): the save/update/delete requests, retry safety, and the sign-in hand-off. |
+| `tests/transcripts-fmtdate-test.mjs` | fmtDate (src/lib/transcripts.js): the "date · time" line shown on a recording. |
+| `tests/transcripts-format-edges-test.mjs` | lib/transcripts.js display helpers and the .txt parser at their edges. |
+| `tests/transcripts-helpers-test.mjs` | Transcript helpers (src/lib/transcripts.js): duration text, language names, the .txt parser and the "sign in to save" stash. |
+| `tests/usage-cost-test.mjs` | AI cost estimate (server/ai/usage.js estimateCost): per-model prices, cache rates, Haiku long-prompt tier, unknown models. |
+| `tests/usage-meter-test.mjs` | AI usage meter (server/ai/usage.js createMeter): what is logged per call, failed calls, cached results, ledger settling. |
+| `tests/voice-guard-constants-test.mjs` | The tuned limits in src/engine/voice-guard.js: sample lengths and the voice-matching threshold. |
+| `tests/voice-guard-test.mjs` | The same-voice check on the combined speaker result (src/engine/voice-guard.js): which stretches are fingerprinted, average voices, merging two names for… |
+| `tests/whisper-control-test.mjs` | WhisperControl and TokenLogprobRecorder (src/engine/decoding.js) driven by hand-made logits: forced language/task tokens, the no-speech probability, token… |
+| `tests/word-timing-test.mjs` | timeClip (src/engine/word-timing.js): word times for a transcript line from a speech model's letter scores, with the model and processor replaced by small… |
