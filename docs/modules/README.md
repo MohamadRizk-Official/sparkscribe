@@ -17,6 +17,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/lib/recovery.js` | [password-recovery.md](password-recovery.md) | `tests/recovery-session-test.mjs` |
 | `src/lib/course-tone.js` | a course's accent colour: one of cyan, violet, amber, blue, magenta, derived from the course id | `tests/course-tone-test.mjs` |
 | `cloudflare/worker.mjs` | [cloudflare-worker.md](cloudflare-worker.md) | `tests/cloudflare-worker-test.mjs` |
+| `scripts/stripe-key.mjs`, `scripts/hidden-input.mjs` | [stripe-key.md](stripe-key.md) | `tests/stripe-key-test.mjs`, `tests/stripe-key-edges-test.mjs`, `tests/hidden-input-test.mjs` |
 | `server/entitlements.js` | [entitlements.md](entitlements.md) | `tests/entitlements-test.mjs` |
 | `server/ai/provider.js` | [ai-provider.md](ai-provider.md) | `tests/provider-test.mjs` |
 | `server/billing/config.js` | [billing-config.md](billing-config.md) | `tests/billing-config-test.mjs` |
