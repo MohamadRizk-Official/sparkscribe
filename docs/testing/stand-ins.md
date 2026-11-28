@@ -71,6 +71,26 @@ After signing in, clear the recorded requests (`sent.length = 0`) so the sign-in
 `document.createTreeWalker` that walks them, and `NodeFilter` constants. Prefer this to adding a DOM library; if a function
 needs more than this, split its logic into a pure function first.
 
+## 5. Fake a worker's browser globals, a speech model or a database
+
+Some modules only run inside the transcription worker or on the server. They can still be tested by handing them small
+objects with the same shape:
+
+- **`self.navigator.gpu`** (`src/engine/gpu-device.js`, `tests/gpu-device-test.mjs`): set `globalThis.self = { navigator: { gpu: { requestAdapter: async () => adapter } } }`
+  where `adapter` has `features`, `limits` and `requestDevice(opts)`. The test then checks what was asked of the adapter.
+  Assign `globalThis.self` before each case; the module reads it on every call, never at load time. Note that without any
+  `self` the function throws a `ReferenceError`: it is meant for a worker.
+- **A speech model** (`src/engine/word-timing.js`, `tests/word-timing-test.mjs`): `timeClip` takes `{ processor, model, vocab }`.
+  A processor that returns its input and a model that returns `{ logits: { type, dims: [1, frames, V], data } }` is enough:
+  build `data` so one token has a high score in each 20 ms frame, and check where the words land. A `type: 'float16'`
+  object with a `to()` method covers the half-precision path.
+- **`Request`, `Response` and `TransformStream`** (`cloudflare/worker.mjs`, `tests/cloudflare-worker-test.mjs`): Node 22 has all
+  three, so the Worker adapter is exercised with real ones and a fake handler `async (req, res) => { … }`. Pass a `ctx`
+  of `{ waitUntil }` and an `env` of `{ ASSETS: { fetch } }`.
+- **The server database** (`server/ai/across.js`, `tests/across-status-test.mjs`): an object with just the methods the code
+  calls (`getTranscription`, `listInsights`, `listArtifacts`), each returning plain rows. A method that throws shows how
+  the code treats missing stored results.
+
 ## Do not
 
 - Do not point a stand-in at a real hostname, and never put a real key or token in a test.
@@ -90,5 +110,9 @@ needs more than this, split its logic into a pure function first.
 | `tests/insights-api-calls-test.mjs` | browser calls to `/api/insights`, `/api/ask`, `/api/across`, `/api/tools` |
 | `tests/recovery-guard-test.mjs` | ending sessions and guarding password-reset sessions |
 | `tests/speaker-names-dom-test.mjs` | renaming speakers in rendered results |
+| `tests/gpu-device-test.mjs` | the worker's own GPU device request |
+| `tests/word-timing-test.mjs` | word times from stand-in speech-model scores |
+| `tests/cloudflare-worker-test.mjs` | the Cloudflare Worker's request and response adapter |
+| `tests/across-status-test.mjs` | the across-recordings status, with a stand-in database |
 
 See also [indexeddb-stand-in.md](indexeddb-stand-in.md) for the in-memory IndexedDB used by `tests/audio-store-idb-test.mjs`.
