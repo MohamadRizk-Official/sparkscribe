@@ -69,3 +69,18 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** none on behaviour. Someone reading only the migration would not know a rollback is ready.
 - **Suggested fix (not applied):** add the usual "Rollback: …" line to the header. Migrations that were already applied are normally not edited, so a note in `docs/DATABASE-MIGRATIONS.md` (added) may be enough.
 - **Test status:** `tests/migration-rollbacks-test.mjs` requires the rollback file to exist for every migration from `20261012100000` on, and requires the header to name the right file only where it names one.
+
+## 6. `--expect-mode` with no value switches the key-mode check off instead of failing
+
+- **Where:** `resolveStripeKey` in `scripts/stripe-key.mjs`.
+- **What the code says it does:** `--expect-mode live|test`: "the key must be of that mode"; anything other than `live` or `test` gives `--expect-mode must be live or test`.
+- **What happens:** the value is read as `argv[argv.indexOf('--expect-mode') + 1]`. When the flag is the last argument that is `undefined`, which is treated as "no expected mode", so no error is returned and the key is accepted whatever its mode.
+- **Reproduce:**
+  ```js
+  import { resolveStripeKey } from './scripts/stripe-key.mjs';
+  resolveStripeKey({ argv: ['--expect-mode'], env: { STRIPE_SECRET_KEY: 'sk_live_abc' } });
+  // { key: 'sk_live_abc', live: true, restricted: false, source: 'environment' }   (expected: an error)
+  ```
+- **Impact:** low. `scripts/stripe-live-setup.mjs` always passes the mode after the flag, so the live setup is not affected. It only matters for someone running `scripts/stripe-setup.mjs` by hand and forgetting the value, who would lose the test-versus-live guard.
+- **Suggested fix (not applied):** when `argv.includes('--expect-mode')`, require `expect` to be `live` or `test`.
+- **Test status:** `tests/stripe-key-edges-test.mjs` covers wrong values (`prod`, `LIVE`) and leaves the missing-value case out.
