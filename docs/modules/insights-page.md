@@ -73,3 +73,28 @@ saved earlier for a voice message still show when nothing else exists.
   (`NOTE_ALWAYS_TIMED`), even when the model did not mark them as key.
 - A failed update keeps the previous notes on screen, with the error shown next to them.
 - Chips on an item link back to the transcript lines it came from (`ctx.seek`).
+
+## Ask tab
+
+One conversation per page, shown newest at the bottom. Each turn is a question and its answer.
+
+- **Starter questions** (`STARTERS`) depend on the recording type, for example meetings offer "What decisions were made?"
+  and lectures "Was anything mentioned about the exam?". Once playback is past zero a further starter appears:
+  "Explain the part at m:ss more simply".
+- **Input**: a textarea limited to 500 characters that grows up to 140 px. Enter sends, Shift+Enter adds a line, and an
+  IME composition never sends. The unsent draft is kept while the tab is redrawn (`st.askDraft`).
+- **Asking** (`ask`): ignores an empty question or one sent while another is still being answered, records consent, and
+  then calls `askQuestion` with the recording id, the question and a playback time. The playback time is passed only when
+  the question refers to the part being played (`refersToPlayback` in `src/lib/segments.js`, for example "this part" or
+  "right now"); otherwise it is `null`.
+- **While waiting**: the status first shows "Finding the moments that answer this…" (`searching`) and then the answer
+  streams in word by word. Redraws are batched to one per animation frame.
+- **When it fails**: the turn shows an error box with a retry button that asks the same question again. An error whose
+  code is `not_configured` marks AI as not set up on this deployment.
+- **Finished answers** are added to the thread with their line references and a `found` flag, tagged with the content
+  version (`sourceVersion`) they were answered from, so an answer made before the transcript was edited can be told apart.
+- **Citations**: each numbered citation opens a popover (a bottom sheet at 640 px wide or less) listing the cited moments
+  with time, speaker and the sentence that best matches the claim. Choosing a moment shows it in the transcript and
+  plays from just before it when the audio is on this device. Escape, a click outside, or the same number closes it.
+- **Across recordings**: a link opens `/across?ids=<id>`. On a plan without the `across_ask` feature the link opens the
+  Thunder upgrade dialog instead of a page that would refuse.
