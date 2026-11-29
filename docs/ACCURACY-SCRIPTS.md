@@ -117,3 +117,26 @@ These scripts exist for listening reviews of one private recording. They read an
 - **`switch-tool.mjs <recording.wav> [truth.json] [key.json]`**: builds a local tool for marking when the speaker changes
   inside the "changes part-way" moments: waveform, playback at 1x, 0.75x and 0.5x, and marks for a single switch instant,
   a hand-over, or "uncertain". Each save is a new dated JSON file.
+
+## Sentence-click playback: `seek-eval.mjs`
+
+```
+node accuracy/seek-eval.mjs <audio> <reference.words.json> <turns-run.json> [--methods current,tiny,ctc] [--max N] [--json out] [--only i,j]
+```
+
+Measures, for every sentence of the transcript lines, where playback would start when the sentence is clicked, against
+human word times (AMI). A sentence is scored only when its first word is found in the reference, so its true start is
+known. Each click is classified as:
+
+| result | meaning |
+|---|---|
+| good | in the gap before the first word, at most 0.45 s early and at most 0.08 s late |
+| previous | 0.08 s or more of the speech before is heard |
+| preroll | only silence before it, but more than 0.45 s |
+| late | clips the word by more than 0.08 s |
+
+`--methods` compares ways of timing a sentence: `current` (the app's breath-based estimate for the first sentence,
+word times from a small Whisper for the rest), `tiny` (those word times for every sentence), `ctc` (forced alignment of
+the line's own text), `est`, and the `ctcw`, `ctcg` and `ctc0` variants of the forced alignment. `--max N` limits the
+lines and `--only i,j` prints just those lines with their aligned word times. The seek rules being measured live in
+`src/lib/seek.js` and `src/lib/align-words.js`.
