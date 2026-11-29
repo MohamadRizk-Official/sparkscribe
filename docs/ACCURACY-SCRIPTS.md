@@ -98,3 +98,22 @@ use a fixed seed, so a rebuild gives the same files. Input WAVs that are not 16 
 | `five-speakers` | five people from two meetings |
 | `similar-voices` | two women whose voices are close, plus one man |
 | `noise-and-distance` | three people with steady background noise; one moves away from the microphone halfway |
+
+## Comparing and hand-labelling speaker runs
+
+These scripts exist for listening reviews of one private recording. They read and write files under
+`accuracy/testset/private/`, which is git-ignored, and none of them changes a truth file.
+
+- **`diarize-diff.mjs <audio> <before.json> <after.json> [--min 1.5] [--md out.md]`**: finds each stretch (at least
+  `--min` seconds) where two `diarize-eval.mjs --json` runs give different labels, transcribes it locally with Whisper
+  base, and lists both labels with the words, so a person who knows the voices can check which run is right.
+- **`diarize-review.mjs <v1-run.json> <candidate-run.json> [name]`**: builds a local listening page of the moments where
+  two runs disagree, with the words, the two labels and buttons to say who is really talking. Speaker numbers follow the
+  first run; moments already answered show that answer; the rest are marked unverified. Moments are grouped by review
+  priority. `--words-from <key.json>` reuses words from an earlier build; `--referee <run.json>` adds an independent
+  diarization, settling moments where it clearly sides with one run (a fixed 1-in-4 sample is kept as spot checks).
+- **`diarize-truth.mjs <reference-run.json> <run.json>`**: scores a run against the listening answers in
+  `coffee-truth.json`. A run's labels are first matched to the reference run's numbering by shared time.
+- **`switch-tool.mjs <recording.wav> [truth.json] [key.json]`**: builds a local tool for marking when the speaker changes
+  inside the "changes part-way" moments: waveform, playback at 1x, 0.75x and 0.5x, and marks for a single switch instant,
+  a hand-over, or "uncertain". Each save is a new dated JSON file.
