@@ -43,3 +43,35 @@ Compares `metrics.mjs` with pyannote on hand-made edge cases (collars, overlap, 
 mappings, empty sides), 300 seeded random annotations, and optionally real saved runs. `crosscheck.py` is the Python
 half; it needs `pyannote.metrics==4.1` in a separate virtual environment. The check writes nothing to the repository and
 exits 1 when any difference is larger than 1e-6 s (components) or 1e-9 (rates).
+
+## Extra diagnostics: `extras.mjs`
+
+`labExtras(segments, ref, hyp)` adds diagnostics on exact times, using the standard mapping above (Hungarian, no collar,
+overlap scored). Every threshold is exported as `EXTRAS_DEF` and written into the result, so a number is never read
+without its definition.
+
+| setting | value | meaning |
+|---|---|---|
+| `changeTolerancesS` | 0.5, 1.0 | how close a detected speaker change must be to a real one |
+| `shortBucketsS` | 0-0.5, 0.5-1, 1-2, 2-3 s | length buckets for short turns |
+| `refTurnJoinGapS` | 0.3 | reference segments of one person closer than this form one turn |
+| `shortMajority` | 0.5 | a short turn's outcome is the category covering at least half of it, otherwise "mixed" |
+| `splitShare` | 0.15 | a person is "split" when a second label carries at least 15 % of their single-speaker time |
+| `mergeShare` | 0.15 | a label "merges" people when at least 15 % of its single-speaker time belongs to a second person |
+| `minPersonS` | 5 | people and labels with less single-speaker time are not judged for splits or merges |
+| `driftWindowS` | 600 | identity drift compares the wrong-person rate in the first and last 10 minutes |
+
+It also reports where "Unknown" and "overlapping speech" landed (non-speech, single speaker, overlap) and, for
+single-speaker reference time, the share given to the correct person, to a wrong person, or to no named label.
+
+`scoreSpans(segments, spans)` scores partial human labels: each span takes the named label that covers most of it,
+mapped one-to-one to the span numbers by the same Hungarian rule. A span is `right`, `wrong` or `unsure` (Unknown,
+overlap or nothing named covers it). It returns the counts, the mapping and a per-span detail list.
+
+## The older internal diagnostics: `diagnostics.mjs`
+
+Code moved unchanged out of `diarize-eval.mjs` so saved runs can be rescored without the speech models; rescoring
+reproduces the numbers stored by earlier runs. These are **not** standard benchmark metrics: they use 10 ms frames
+(`FR`), "derPct" there covers single-speaker reference speech only, Unknown is counted separately, and at most 9 labels
+are mapped, by brute force. Report both families, never mix them. Exports: `frames`, `hypRunsOf`, `summary`
+(detected speakers, time per speaker, Unknown seconds) and `internalDiagnostics`.
