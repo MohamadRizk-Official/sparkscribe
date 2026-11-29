@@ -79,3 +79,8 @@ Short explanations of tested modules are in `docs/modules/`.
 
 ## Finding the test for a module
 [testing/test-index.md](testing/test-index.md) lists every test script with the first line of what it covers.
+
+## Accuracy tools (not part of `npm test`)
+The recording-based accuracy measurements are separate from the unit tests and need local audio. Guides:
+`docs/ACCURACY-SCRIPTS.md` (the command-line scripts), `docs/ACCURACY-LAB-METRICS.md` (the speaker-detection metrics) and
+`docs/ACCURACY-TEST-RECORDINGS.md` (the generated regression and synthetic recordings).
