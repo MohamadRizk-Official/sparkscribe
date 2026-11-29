@@ -78,3 +78,23 @@ uncommitted changes, so a result always belongs to a known version of the code.
 `diarize-eval.mjs` for each recording, Auto and with the true speaker count, and write one JSON per run into the output
 folder. `diarize-suite.sh` also prints a one-line summary per run (DER, confusion, Unknown, wrong turns, identity swaps,
 false and missed changes, elapsed seconds). `diarize-all.sh` covers the larger set, including all the scenarios.
+
+## Building labelled scenarios: `diarize-build.mjs`
+
+```
+node accuracy/diarize-build.mjs
+```
+
+Builds new conversations with a known "who spoke when" in `accuracy/testset/diar-scenarios/`, by cutting clean
+single-speaker turns out of the AMI meetings (`accuracy/testset/ami`, which must be downloaded first) and
+re-assembling them. It writes `<name>.wav` (16 kHz mono, 16-bit) and `<name>.rttm` for each scenario. The random choices
+use a fixed seed, so a rebuild gives the same files. Input WAVs that are not 16 kHz 16-bit are rejected.
+
+| scenario | what it checks |
+|---|---|
+| `one-speaker-variation` | one person; some turns pitched up or down, louder or quieter, one from further away |
+| `two-short-interruptions` | two people; many 0.5-1.5 s interjections ("yeah", "right") |
+| `three-long-return` | three people, about 20 minutes; one leaves for 7 minutes and comes back; long silences |
+| `five-speakers` | five people from two meetings |
+| `similar-voices` | two women whose voices are close, plus one man |
+| `noise-and-distance` | three people with steady background noise; one moves away from the microphone halfway |
