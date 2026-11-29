@@ -40,3 +40,41 @@ those exist, so the eval page can load the set from the dev server. It prints `i
 
 `copy-testset.mjs [out-dir]` (default `dist-eval`) copies `accuracy/testset` into `<out-dir>/accuracy/testset` when the
 folder exists. `npm run eval:build` runs it after building the eval bundle so `npm run eval:serve` can serve the sets.
+
+## Speaker detection on one recording: `diarize-eval.mjs`
+
+```
+node accuracy/diarize-eval.mjs <audio> [--speakers N] [--rttm ref.rttm] [--json out.json] [--label name] [--quiet]
+```
+
+Runs the app's own speaker code (`src/engine/diarize.js`, or another file given with `--module`) in Node on the CPU,
+with the same models, and scores it. Audio is decoded with the app's bundled ffmpeg (wasm).
+
+- `--speakers N` fixes the speaker count; `0` or omitted means Auto.
+- **With an RTTM reference** (for example the AMI meetings): speaker count, missed, false-alarm and confusion time
+  (DER-style), Unknown time, false and missed speaker changes, and identity swaps (a person's turns carried by someone
+  else's label, or one person's label changing part-way).
+- **Without a reference** (a private recording): a per-minute speaker timeline and a voice-consistency check that flags
+  turns that sound more like another speaker than the one they were given.
+- `--json` saves the full result; `--rescore <saved.json>` scores a saved run again without re-running the models.
+- `--features name=0,…` switches named features of the speaker module off for an experiment.
+- `--quiet` prints only the summary, which is what the shell wrappers use.
+- Exits with a usage line when no audio file is given.
+
+## Running the whole set: `diarize-run.mjs`, `diarize-suite.sh`, `diarize-all.sh`
+
+`diarize-run.mjs <out-dir>` runs the speaker test set **gently**: one recording at a time, CPU threads capped
+(`--cores`, default 8, never all CPUs; `--model-threads`, default 2), below-normal priority, a memory stop
+(`--max-rss-mb` 6000, `--min-free-mb` 4000) and a per-recording timeout (`--timeout-min`, default 20). A result is saved
+after every recording (`<out-dir>/<name>-v3.json`, plus a line in `progress.jsonl`), and a rerun skips results already
+saved for the same speaker code, so an interrupted run resumes. It refuses to start if `src/engine/diarize.js` has
+uncommitted changes, so a result always belongs to a known version of the code.
+
+- Job names are `<recording>-auto` and `<recording>-n<count>`; `--list` prints them and `--only a,b` selects some.
+- The recordings: the private 23-minute recording, `two-short-interruptions`, the AMI meetings (headset mix, the far
+  microphone of ES2004a, and held-out IS1009c and EN2002d), and the labelled scenarios.
+
+`diarize-suite.sh <out-dir> [tag]` and `diarize-all.sh <out-dir> <tag> [module]` are plain shell wrappers that call
+`diarize-eval.mjs` for each recording, Auto and with the true speaker count, and write one JSON per run into the output
+folder. `diarize-suite.sh` also prints a one-line summary per run (DER, confusion, Unknown, wrong turns, identity swaps,
+false and missed changes, elapsed seconds). `diarize-all.sh` covers the larger set, including all the scenarios.
