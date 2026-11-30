@@ -2,8 +2,9 @@
 
 The player under a transcript. `mountTransport` is used by the saved-recording page (`src/pages/transcript.js`); the
 player under a fresh transcript (`src/main.js`) has the same controls and look. Both attach the speed selector. They
-need a browser (`document`, an `<audio>` element), so only the constants are unit-tested
-(`tests/electric-helpers-test.mjs` covers `SPEED_OPTIONS`).
+need a browser (`document`, an `<audio>` element). `tests/electric-helpers-test.mjs` covers `SPEED_OPTIONS`;
+`tests/transport-controls-test.mjs` and `tests/transport-keyboard-test.mjs` run `mountTransport` against small stand-in
+elements and an audio object that fires events, so the controls and shortcuts below are checked without a browser.
 
 ## `mountTransport(root, audio, { duration })`
 The markup is found by role, not id: inside `root`, elements with `data-pb="play" | "back" | "fwd" | "seek" | "time" |

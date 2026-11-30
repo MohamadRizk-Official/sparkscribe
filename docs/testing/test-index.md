@@ -6,7 +6,7 @@ One line per test script in `tests/`: the first sentence of the comment at the t
 How the tests are written and how to add one: [../TESTING.md](../TESTING.md). Stand-ins for Supabase, fetch and the DOM:
 [stand-ins.md](stand-ins.md). Repository checks (file layout, links, wiring): [repo-checks.md](repo-checks.md).
 
-190 scripts when this index was written.
+190 scripts when this index was written (a few have been added since).
 
 | script | what it covers |
 |---|---|
@@ -28,6 +28,8 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
 | `tests/anthropic-provider-test.mjs` | The Anthropic provider (server/ai/anthropic.js) against a stand-in for fetch: the request it sends, how it reads a reply, how it fails, and how it reads a… |
+| `tests/api-input-validation-test.mjs` | What the /api handlers check after sign-in and before any AI or database work (api/ask.js, tools.js, insights.js, across.js): a bearer token, a well-formed transcript id, a known action. |
+| `tests/api-method-guards-test.mjs` | The /api handlers (api/*.js) refuse the wrong HTTP method before doing any work: nothing is read, no account is contacted. |
 | `tests/artifact-blocks-test.mjs` | How Create-tab results become text for Copy and Export (src/insights/tools.js artifactBlocks, blocksToText, toolsFor). |
 | `tests/ask-format-test.mjs` | Ask answers (src/insights/answer-format.js) and playback starts (src/lib/breath.js): safe rendering, citation numbering that is stable for saved answers,… |
 | `tests/audio-analysis-test.mjs` | Audio quality analysis and conservative preprocessing (src/engine/preprocess.js), on synthetic 16 kHz signals. |
@@ -194,6 +196,8 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/transcripts-fmtdate-test.mjs` | fmtDate (src/lib/transcripts.js): the "date · time" line shown on a recording. |
 | `tests/transcripts-format-edges-test.mjs` | lib/transcripts.js display helpers and the .txt parser at their edges. |
 | `tests/transcripts-helpers-test.mjs` | Transcript helpers (src/lib/transcripts.js): duration text, language names, the .txt parser and the "sign in to save" stash. |
+| `tests/transport-controls-test.mjs` | The saved-recording audio transport (src/electric/transport.js: mountTransport). |
+| `tests/transport-keyboard-test.mjs` | Keyboard shortcuts of the saved-recording transport (src/electric/transport.js): space plays/pauses, arrows jump five seconds, M mutes. |
 | `tests/usage-cost-test.mjs` | AI cost estimate (server/ai/usage.js estimateCost): per-model prices, cache rates, Haiku long-prompt tier, unknown models. |
 | `tests/usage-meter-test.mjs` | AI usage meter (server/ai/usage.js createMeter): what is logged per call, failed calls, cached results, ledger settling. |
 | `tests/voice-guard-constants-test.mjs` | The tuned limits in src/engine/voice-guard.js: sample lengths and the voice-matching threshold. |
