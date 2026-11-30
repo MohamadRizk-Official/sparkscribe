@@ -98,3 +98,43 @@ One conversation per page, shown newest at the bottom. Each turn is a question a
   plays from just before it when the audio is on this device. Escape, a click outside, or the same number closes it.
 - **Across recordings**: a link opens `/across?ids=<id>`. On a plan without the `across_ask` feature the link opens the
   Thunder upgrade dialog instead of a page that would refuse.
+
+## Loading and generating
+
+- **Loading** (`ensureLoaded`): needs a saved recording id and a signed-in user. It fetches the stored state once
+  (content version, analyses, earlier questions, Create results); a repeat call does nothing unless forced. Anything
+  that was still `generating` when the page opened is polled again. A failed load is kept as a state error and shown by
+  the gate instead of the panel.
+- **Automatic generation** (`maybeAuto`): after a fresh transcription on the live page, once consent exists, the overview is
+  made without a click, and the type-specific insights too when a recording type was chosen up front. It runs at most
+  once per transcription.
+- **Generating** (`generate(kind, { force })`): one request per kind and recording type at a time (a second click while one
+  is busy is ignored). The result is stored in the page state; if the server answers `generating`, the page polls.
+- Results are keyed by kind and recording type, so changing the type shows (or creates) a different set of notes
+  without discarding the first.
+- **Stale results**: when the transcript text or speakers are saved again, `transcriptChanged` re-fetches the state and
+  results made from the older text are marked out of date (the exports call them "(out of date)").
+
+## Create tab
+
+`renderCreate` hands the panel to the tools UI (`createToolsUI` in `src/insights/tools.js`). Opening Create also asks the
+server once per recording per page to build the recording's study map in the background (`prepareStudyMap`), so a quiz
+or flashcards started next skip that step. This is only a head start: if the request fails it is ignored and the tools
+build the map themselves.
+
+## What the returned object offers
+
+`mountInsights` returns the hooks the host page calls:
+
+| member | purpose |
+|---|---|
+| `showTab(name)` | switch tab |
+| `setTranscription()` | a transcript was saved or opened: clear everything and load what exists for it |
+| `transcriptChanged()` | text or speakers were saved: fetch the new content version so stale banners appear |
+| `refresh()` | redraw the current tab |
+| `openTool(kind)` | open a Create tool and show the Create tab |
+| `reset()` | forget all results and return to the Transcript tab (a new recording) |
+| `openExport(preselect)` | the page's own Export button; works signed out (transcript only) and adds saved results once loaded |
+| `refreshType()` | redraw the recording-type control after the page re-rendered its header |
+
+A click on a numbered citation opens its sources popover; a click on an element with `data-seek` calls `ctx.seek`.
