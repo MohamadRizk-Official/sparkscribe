@@ -138,3 +138,33 @@ build the map themselves.
 | `refreshType()` | redraw the recording-type control after the page re-rendered its header |
 
 A click on a numbered citation opens its sources popover; a click on an element with `data-seek` calls `ctx.seek`.
+
+## Summary tab
+
+- **Before anything exists**: an intro card with a "Summarize" button. It mentions chapters only for recordings of
+  `CHAPTER_MIN_S` or longer. A privacy line explains that the text is created once from the transcript and saved with it.
+- **The overview** shows "The short version", the key points with a count, and the chapters (each a button that seeks to
+  the chapter's first line, labelled with its time; a chapter whose start line no longer exists is skipped).
+- **A failed update keeps the previous summary** on screen, with the error and a retry beside it. A stale summary (made
+  from older text) shows an out-of-date box with a refresh action.
+- **Detailed summary** is on demand and only offered once the overview is ready (or one already exists). It is made per
+  recording type, so the heading carries the type's label when the type is not `general`. Its open or closed state is
+  remembered while the page is open.
+
+## Export from this page (no AI)
+
+`openExport(preselect)` builds the export dialog's list from what the page has already loaded, in the browser; nothing
+is requested from the server. The sources are:
+
+- **Original transcript** and **Clean transcript** (hesitations removed with `cleanText`). Consecutive lines by the same
+  speaker are joined under one `[m:ss] Speaker` heading.
+- **Summary** (overview plus detailed summary), **Notes** (topic notes and structured sections, in the same order as the
+  tab) and, for podcast, interview and general recordings with an overview, **Episode notes**: summary, chapter
+  outline, takeaways and quotes word for word, put together from results that already exist.
+- One entry per ready Create tool result. Flashcards and quizzes made before study engine 2 are kept and listed as
+  "(earlier version)"; results made from older text are labelled "(out of date)".
+- Results that store speaker codes have them replaced by each speaker's current name when exported; results already
+  resolved are not renamed a second time.
+
+The Export button works signed out too (transcript only); saved results are added once they have loaded. The dialog
+itself is described in [export-dialog.md](export-dialog.md).
