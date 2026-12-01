@@ -102,5 +102,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/lib/account.js` (`getSession`, `getUser`, `requireUser`) | [account-session.md](account-session.md) | `tests/account-session-unconfigured-test.mjs`, `tests/account-session-configured-test.mjs` |
 | `src/insights/insights.js` | [insights-page.md](insights-page.md) | none (needs a browser); data helpers are covered by the tests named in the guide |
 | `src/mascot/mascot.js`, `src/mascot/bus.js` | [mascot-behaviour.md](mascot-behaviour.md) | none (needs a browser) |
+| `src/electric/*.css`, `src/mascot/mascot.css` | [electric-styles.md](electric-styles.md) | none (CSS; needs a browser) |
+| `scripts/nemotron-fp16.py` | [nemotron-fp16-script.md](nemotron-fp16-script.md) | none (Python, run by hand) |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
