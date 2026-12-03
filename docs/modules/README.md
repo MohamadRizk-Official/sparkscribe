@@ -105,6 +105,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/electric/*.css`, `src/mascot/mascot.css` | [electric-styles.md](electric-styles.md) | none (CSS; needs a browser) |
 | `server/ai/studyrun.js` (studyItems, followupQuestions) | [study-items-run.md](study-items-run.md) | `tests/study-items-flashcards-test.mjs`, `tests/study-items-quiz-test.mjs`, `tests/followup-questions-test.mjs` |
 | `scripts/nemotron-fp16.py` | [nemotron-fp16-script.md](nemotron-fp16-script.md) | none (Python, run by hand) |
+| `src/lib/supabase.js` | [supabase-client.md](supabase-client.md) | `tests/supabase-configured-test.mjs`, `tests/supabase-unconfigured-test.mjs` |
 | `src/pages/callback.js` | [auth-callback.md](auth-callback.md) | `tests/recovery-session-test.mjs` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
