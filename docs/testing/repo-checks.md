@@ -16,6 +16,13 @@ anything and need no stand-ins. All are part of `npm test`.
 | `tests/env-docs-test.mjs` | `docs/ENVIRONMENT-VARIABLES.md` lists every variable the code reads and no variable it has stopped reading |
 | `tests/test-script-wiring-test.mjs` | every test file is wired into the `test` script in `package.json` |
 | `tests/seo-test.mjs` | sitemap, canonical URLs, `noindex` on private pages and prices in the structured data match the migrations |
+| `tests/secrets-hygiene-test.mjs` | no tracked file holds a secret-shaped string (Stripe, Supabase, Anthropic, GitHub, AWS keys, private key blocks), and no `.env` file other than `.env.example` is tracked |
+| `tests/env-example-safety-test.mjs` | `.env.example` keeps secrets behind server-only names (nothing secret behind `NEXT_PUBLIC_` / `VITE_`), has no filled-in key, and leaves the payment switches commented out |
+| `tests/ignore-files-test.mjs` | `.gitignore` and `.vercelignore` both keep `.env`, webhook secrets, private recordings and local state out (`vercel deploy` does not read `.gitignore`) |
+| `tests/csp-policy-test.mjs` | the report-only Content-Security-Policy and the framing headers in `vercel.json` stay locked down (no `unsafe-eval`, no plugins, one embedded frame) |
+| `tests/web-manifest-test.mjs` | `public/site.webmanifest` is valid, its icon exists and the home page links it |
+| `tests/module-guides-shape-test.mjs` | each module guide has a title, real content, names its code and has no drafting leftovers |
+| `tests/test-file-style-test.mjs` | each test file opens with a comment, can fail, reports a pass count, and never calls a remote URL |
 
 ## When one fails
 - **A moved or renamed file** is the usual cause: fix the link, import or doc reference, not the check.
