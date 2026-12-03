@@ -107,6 +107,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `scripts/nemotron-fp16.py` | [nemotron-fp16-script.md](nemotron-fp16-script.md) | none (Python, run by hand) |
 | `src/lib/supabase.js` | [supabase-client.md](supabase-client.md) | `tests/supabase-configured-test.mjs`, `tests/supabase-unconfigured-test.mjs` |
 | `src/pages/auth.js` | [auth-page.md](auth-page.md) | `tests/recovery-guard-test.mjs`, `tests/captcha-test.mjs` |
+| `src/align-worker.js` | [align-worker.md](align-worker.md) | `tests/timing-plan-test.mjs`, `tests/onnx-output-test.mjs`, `tests/onset-head-shape-test.mjs` (worker itself needs a browser) |
 | `src/pages/callback.js` | [auth-callback.md](auth-callback.md) | `tests/recovery-session-test.mjs` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
