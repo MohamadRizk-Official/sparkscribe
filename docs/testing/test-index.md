@@ -55,11 +55,13 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/clean-edges-test.mjs` | Edge cases of lib/clean.js cleanText: what is removed, what must be kept, and that nothing vanishes. |
 | `tests/clean-filler-test.mjs` | Clean reading view, hesitation sounds (src/lib/clean.js cleanText): fillers go, meaningful words and edge cases stay. |
 | `tests/clean-repeats-test.mjs` | Clean reading view, repetitions and stutters (src/lib/clean.js cleanText). |
+| `tests/clean-text-keeps-meaning-test.mjs` | The clean reading view (src/lib/clean.js cleanText): it removes hesitation sounds, immediate repeats and stutters, but keeps words that can carry meaning, emphasis, numbers and other languages, and never turns a line into nothing. |
 | `tests/cloudflare-worker-test.mjs` | cloudflare/worker.mjs: how a fetch Request is handed to the Vercel-style handlers and how their answer becomes a Response (runHandler), and how the Worker… |
 | `tests/combine-gate-test.mjs` | When the two speaker engines are combined (src/engine/combine.js): primaryCount counts people who really talk, and shouldCombine allows up to… |
 | `tests/combine-test.mjs` | The combined speaker engine (src/engine/combine.js) on small, exact cases: which model decides where, the merged- people split, a chosen speaker count, and… |
 | `tests/compat-test.mjs` | Browser-compatibility guards that can be checked in Node: behaviour with and without optional APIs. |
 | `tests/continuation-edges-test.mjs` | Speaker-change continuation marks (src/lib/continuation.js): sentence-end detection, the 0.05 s gap rule, chains. |
+| `tests/continuation-marks-test.mjs` | Speaker changes inside a sentence (src/lib/continuation.js continuationMarks): a cut and its continuation are marked only when a different speaker follows with no pause, the first part does not end a sentence and the next part starts in lower case. |
 | `tests/continuation-test.mjs` | "…" at a speaker change inside a sentence (src/lib/continuation.js): only the display is marked, words untouched. |
 | `tests/course-tone-edges-test.mjs` | courseTone (src/lib/course-tone.js): a course's accent colour, derived from its id. |
 | `tests/course-tone-spread-test.mjs` | courseTone (src/lib/course-tone.js): a course's colour comes from its id alone, so it is the same on every page, always one of the five Electric tones, and different courses do not all land on one colour. |
@@ -132,6 +134,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/pdf-font-ranges-test.mjs` | Shape of NOTO_RANGES in src/insights/pdf-font-coverage.js: the code-point ranges the embedded PDF font can show. |
 | `tests/prefs-test.mjs` | Display preferences (src/lib/prefs.js): mascot mode and appearance, kept in localStorage, announced to the page, and adopted from the account. |
 | `tests/preprocess-invariants-test.mjs` | Properties of the audio preprocessing copy (src/engine/preprocess.js) that the pipeline relies on: same length (timestamps stay 1:1), no sample beyond full… |
+| `tests/pricing-catalog-format-test.mjs` | Price and allowance wording (src/lib/pricing-catalog.js): money with and without cents, allowance units, the plan built from a database row, and the price lines that always show the first-month price together with the renewal price. |
 | `tests/pricing-catalog-test.mjs` | The four-plan pricing as the page writes it: allowances, prices and the comparisons it states, computed from the same values the database holds (the… |
 | `tests/pricing-lineup-test.mjs` | The four-tier lineup from docs/PROJECT-CONTEXT.md run through the price formatting helpers (src/lib/pricing-catalog.js): Free 30 min; Flash $5.99/mo ($1… |
 | `tests/pricing-yearly-edges-test.mjs` | lib/pricing-catalog.js formatting: money, allowance, yearly savings and the two price-line shapes, on boundary inputs. |
@@ -169,6 +172,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
 | `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
+| `tests/speaker-names-map-test.mjs` | Speaker renames in AI results (src/lib/speaker-names.js): the original-to-current name map only keeps unambiguous renames (70% rule), and renameInText replaces whole names only, longest first, with no regex or "$&" surprises. |
 | `tests/speaker-names-test.mjs` | Speaker names in AI results after a rename (src/lib/speaker-names.js): name map and plain-text renaming. |
 | `tests/speaker-refs-orig-codes-test.mjs` | Stable codes for Ask answers (src/lib/speaker-refs.js origCodes / origResolver / renderAskSpeakers) and the transcript fingerprint (transcriptBasis /… |
 | `tests/speaker-refs-ranges-test.mjs` | Line ranges and the speaker table (src/lib/speaker-refs.js: toRanges, fromRanges, speakerTable, dominantSpeaker) at their edges. |
@@ -207,6 +211,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/theme-toggle-mount-test.mjs` | mountThemeToggle (src/lib/theme-toggle.js): the top-bar button, its label, its place in the bar, and repainting. |
 | `tests/timing-plan-gpu-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js timingPlan): half precision on the GPU when it has shader-f16, full precision on the GPU when it does not, and the processor only when there is no usable GPU. |
 | `tests/timing-plan-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js). |
+| `tests/tool-settings-fallbacks-test.mjs` | Create-tool settings (src/lib/tool-settings.js): unknown values and unknown tools fall back safely, the cache key only names non-default choices, instructions are trimmed and capped, legacy keys map back, and the quiz length table covers short and long recordings. |
 | `tests/tool-settings-keys-test.mjs` | lib/tool-settings.js: the cache key a Create tool's settings produce, defaults left out, instruction fingerprints, engine-2 key prefix and the quiz length… |
 | `tests/tool-settings-spec-test.mjs` | The shape of TOOL_SETTINGS (src/lib/tool-settings.js): every setting has a label, a default that is one of its own options, and every default produces the… |
 | `tests/tool-settings-test.mjs` | Create-tab tool settings and cache keys (src/lib/tool-settings.js). |
