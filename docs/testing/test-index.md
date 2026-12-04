@@ -28,6 +28,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-test.mjs` | Across recordings (server/ai/across.js) with the in-memory store and the mock provider: who can read what, how passages are chosen within a budget, citation… |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
+| `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
 | `tests/anthropic-provider-test.mjs` | The Anthropic provider (server/ai/anthropic.js) against a stand-in for fetch: the request it sends, how it reads a reply, how it fails, and how it reads a… |
 | `tests/api-input-validation-test.mjs` | What the /api handlers check after sign-in and before any AI or database work (api/ask.js, tools.js, insights.js, across.js): a bearer token, a well-formed transcript id, a known action. |
@@ -138,6 +139,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/prompts-schemas-test.mjs` | The structured-output schemas in server/ai/prompts.js: every recording type has an insight spec, and every schema is strict (all properties required, no… |
 | `tests/prompts-system-test.mjs` | The system prompts in server/ai/prompts.js: the transcript analyst and the Ask prompt both carry the shared "exact meaning" and speaker rules verbatim, and… |
 | `tests/provider-test.mjs` | Model selection (server/ai/provider.js): taskConfig and getProvider. |
+| `tests/quiet-point-test.mjs` | Finding the pause between two sentences that follow each other closely (src/lib/seek.js quietPoint): the quietest 10 ms step of the span, for float and 16-bit samples, and null when the span is too short or outside the audio. |
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
 | `tests/quiz-run-flow-test.mjs` | Practice Quiz run lifecycle (src/insights/quiz-engine.js): start, answer, advance, summary, then retake only the missed. |
 | `tests/quiz-run-state-edges-test.mjs` | insights/quiz-engine.js: building a run, scoring, overriding and summarising, on small hand-made quizzes. |
@@ -150,6 +152,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/retrieve-chunks-test.mjs` | How a long transcript is prepared for Ask (server/ai/retrieve.js): tokenize and buildChunks. |
 | `tests/retrieve-select-test.mjs` | Choosing which lines of a long recording Ask sees (server/ai/retrieve.js): bm25, needsRetrieval, selectContext, formatExcerpts. |
 | `tests/secrets-hygiene-test.mjs` | Repo hygiene: nothing that looks like a real secret is committed, and no .env file other than .env.example is tracked. |
+| `tests/seek-anchor-test.mjs` | Where a sentence starts in the word times (src/lib/seek.js sentenceAnchor / seekToSentence): the onset of its first word, the floor that keeps out the speech before it, bias handling, and the null answers for missing word times. |
 | `tests/seek-quiet-point-edges-test.mjs` | lib/seek.js quietPoint at its limits: windows too short, clamping to the samples, 16-bit scale, ties and window edges. |
 | `tests/seek-test.mjs` | Where playback starts for a sentence (src/lib/seek.js): sentenceAnchor, seekToSentence, quietPoint. |
 | `tests/segments-answers-test.mjs` | Answer classification in src/lib/segments.js: NOT_FOUND, isNotFound, isNegativeAnswer, refersToPlayback, isFollowUp (extra cases beyond service-test.mjs). |
@@ -202,6 +205,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/theme-switch-test.mjs` | The Light / Dark switch (src/lib/theme-toggle.js switchTheme): instant when it can't animate, otherwise inside a view transition that applies the theme synchronously. |
 | `tests/theme-test.mjs` | Appearance preference (src/lib/theme.js): getThemePref, resolvedTheme, applyTheme, THEME_BOOT. |
 | `tests/theme-toggle-mount-test.mjs` | mountThemeToggle (src/lib/theme-toggle.js): the top-bar button, its label, its place in the bar, and repainting. |
+| `tests/timing-plan-gpu-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js timingPlan): half precision on the GPU when it has shader-f16, full precision on the GPU when it does not, and the processor only when there is no usable GPU. |
 | `tests/timing-plan-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js). |
 | `tests/tool-settings-keys-test.mjs` | lib/tool-settings.js: the cache key a Create tool's settings produce, defaults left out, instruction fingerprints, engine-2 key prefix and the quiz length… |
 | `tests/tool-settings-spec-test.mjs` | The shape of TOOL_SETTINGS (src/lib/tool-settings.js): every setting has a label, a default that is one of its own options, and every default produces the… |
