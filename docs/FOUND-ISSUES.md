@@ -84,3 +84,17 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** low. `scripts/stripe-live-setup.mjs` always passes the mode after the flag, so the live setup is not affected. It only matters for someone running `scripts/stripe-setup.mjs` by hand and forgetting the value, who would lose the test-versus-live guard.
 - **Suggested fix (not applied):** when `argv.includes('--expect-mode')`, require `expect` to be `live` or `test`.
 - **Test status:** `tests/stripe-key-edges-test.mjs` covers wrong values (`prod`, `LIVE`) and leaves the missing-value case out.
+
+## 7. `allowance` writes "1 minutes" for a one-minute allowance
+
+- **Where:** `allowance` in `src/lib/pricing-catalog.js`, used by the pricing and account pages and by the yearly renewal sentence.
+- **What the code says it does:** the comment gives `1800 → "30 minutes"` and `32400 → "9 hours"`. The hours branch has a singular form (`1 hour`); the minutes branch does not.
+- **What happens:** the minutes branch always builds `` `${m} minutes` ``, so an allowance that rounds to one minute (anything from 30 to 89 seconds) reads `1 minutes`.
+- **Reproduce:**
+  ```js
+  import { allowance } from './src/lib/pricing-catalog.js';
+  allowance(60).long; // "1 minutes"   (expected "1 minute")
+  ```
+- **Impact:** none today. No plan has an allowance that short (the smallest is the Free plan's 30 minutes), so the text never appears. It would only show if a plan row were ever set to about a minute.
+- **Suggested fix (not applied):** use `m === 1 ? 'minute' : 'minutes'` in `long`, the way the hours branch already does, and give `unit` the same treatment if it is ever spelled out.
+- **Test status:** `tests/pricing-catalog-format-test.mjs` covers 30 and 59 minutes and the hour cases, and leaves the one-minute case out.
