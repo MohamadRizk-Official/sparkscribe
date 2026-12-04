@@ -6,13 +6,13 @@ Short explanations of how individual modules behave, written from the code. Each
 |---|---|---|
 | `src/insights/srs.js` | [srs.md](srs.md) | `tests/srs-test.mjs` |
 | `src/insights/quiz-engine.js` | [quiz-engine.md](quiz-engine.md) | `tests/quiz-engine-test.mjs` |
-| `src/lib/clean.js` | [clean-text.md](clean-text.md) | `tests/clean-filler-test.mjs`, `tests/clean-repeats-test.mjs` |
+| `src/lib/clean.js` | [clean-text.md](clean-text.md) | `tests/clean-filler-test.mjs`, `tests/clean-repeats-test.mjs`, `tests/clean-text-keeps-meaning-test.mjs` |
 | `src/engine/merge.js` | [chunk-merge.md](chunk-merge.md) | `tests/merge-overlap-test.mjs` |
 | `src/engine/loops.js` | [loop-detection.md](loop-detection.md) | `tests/loops-test.mjs` |
-| `src/lib/speaker-names.js` | [speaker-names.md](speaker-names.md) | `tests/speaker-names-test.mjs` |
-| `src/lib/tool-settings.js` | [tool-settings.md](tool-settings.md) | `tests/tool-settings-test.mjs` |
+| `src/lib/speaker-names.js` | [speaker-names.md](speaker-names.md) | `tests/speaker-names-test.mjs`, `tests/speaker-names-map-test.mjs` |
+| `src/lib/tool-settings.js` | [tool-settings.md](tool-settings.md) | `tests/tool-settings-test.mjs`, `tests/tool-settings-fallbacks-test.mjs` |
 | `src/engine/preprocess.js` | [audio-analysis.md](audio-analysis.md) | `tests/audio-analysis-test.mjs` |
-| `src/lib/seek.js` | [seek.md](seek.md) | `tests/seek-test.mjs` |
+| `src/lib/seek.js` | [seek.md](seek.md) | `tests/seek-test.mjs`, `tests/seek-anchor-test.mjs`, `tests/quiet-point-test.mjs` |
 | `src/lib/billing.js` | [billing-display.md](billing-display.md) | `tests/billing-display-test.mjs` |
 | `src/lib/recovery.js` | [password-recovery.md](password-recovery.md) | `tests/recovery-session-test.mjs` |
 | `src/lib/course-tone.js` | a course's accent colour: one of cyan, violet, amber, blue, magenta, derived from the course id | `tests/course-tone-test.mjs` |
@@ -27,7 +27,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/lib/segments.js` | [segments.md](segments.md) | `tests/segments-clock-test.mjs`, `tests/segments-stored-test.mjs`, `tests/segments-rows-test.mjs`, `tests/segments-citations-test.mjs`, `tests/segments-answers-test.mjs` |
 | `src/lib/speaker-refs.js` | [speaker-refs.md](speaker-refs.md) | `tests/speaker-refs-render-test.mjs`, `tests/speaker-refs-orig-codes-test.mjs` |
 | `src/lib/across-refs.js` | [across-refs.md](across-refs.md) | `tests/across-test.mjs`, `tests/across-refs-helpers-test.mjs` |
-| `src/lib/breath.js`, `src/lib/align-words.js` | [sentences.md](sentences.md) | `tests/split-sentences-test.mjs`, `tests/sentence-onsets-test.mjs` |
+| `src/lib/breath.js`, `src/lib/align-words.js` | [sentences.md](sentences.md) | `tests/split-sentences-test.mjs`, `tests/sentence-onsets-test.mjs`, `tests/align-words-onsets-test.mjs` |
 | `server/ai/retrieve.js` | [retrieve.md](retrieve.md) | `tests/retrieve-chunks-test.mjs`, `tests/retrieve-select-test.mjs` |
 | `server/ai/grounding.js` | [grounding.md](grounding.md) | `tests/grounding-extra-test.mjs` |
 | `server/ai/prompts.js` | [prompts.md](prompts.md) | `tests/prompts-schemas-test.mjs`, `tests/prompts-instructions-test.mjs` |
@@ -52,11 +52,11 @@ Short explanations of how individual modules behave, written from the code. Each
 | `server/ai/studymap.js`, `server/ai/studyrun.js` | [studymap-pipeline.md](studymap-pipeline.md) | `tests/studymap-test.mjs`, `tests/studymap-helpers-test.mjs`, `tests/studymap-prompts-test.mjs`, `tests/studyrun-map-reuse-test.mjs` |
 | `src/engine/voice-guard.js` | [voice-guard.md](voice-guard.md) | `tests/voice-guard-test.mjs` |
 | `src/engine/speaker-words.js` | [speaker-words-overview.md](speaker-words-overview.md) | `tests/speaker-words-test.mjs` |
-| `src/lib/continuation.js` | [continuation.md](continuation.md) | `tests/continuation-test.mjs` |
+| `src/lib/continuation.js` | [continuation.md](continuation.md) | `tests/continuation-test.mjs`, `tests/continuation-marks-test.mjs` |
 | `src/lib/fetch-progress.js` | [fetch-progress.md](fetch-progress.md) | `tests/fetch-progress-test.mjs` |
-| `src/lib/timing-plan.js` | [timing-plan.md](timing-plan.md) | `tests/timing-plan-test.mjs` |
+| `src/lib/timing-plan.js` | [timing-plan.md](timing-plan.md) | `tests/timing-plan-test.mjs`, `tests/timing-plan-gpu-test.mjs` |
 | `src/lib/metrics.js` | [metrics.md](metrics.md) | `tests/metrics-normalize-test.mjs`, `tests/metrics-wer-test.mjs`, `tests/metrics-terms-speakers-test.mjs` (`tests/metrics-test.mjs` tests the speaker metrics in `accuracy/lab/metrics.mjs`, not this file) |
-| `src/lib/pricing-catalog.js` | [pricing-catalog.md](pricing-catalog.md) | `tests/pricing-catalog-test.mjs` |
+| `src/lib/pricing-catalog.js` | [pricing-catalog.md](pricing-catalog.md) | `tests/pricing-catalog-test.mjs`, `tests/pricing-catalog-format-test.mjs` |
 | `src/insights/answer-format.js` | [answer-format.md](answer-format.md) | `tests/ask-format-test.mjs` |
 | `src/insights/focus-review.js` | [focus-review.md](focus-review.md) | `tests/focus-review-test.mjs` |
 | `src/home/dashboard.js` | [dashboard.md](dashboard.md) | none (needs a browser and Supabase) |
