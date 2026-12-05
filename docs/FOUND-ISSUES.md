@@ -98,3 +98,31 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** none today. No plan has an allowance that short (the smallest is the Free plan's 30 minutes), so the text never appears. It would only show if a plan row were ever set to about a minute.
 - **Suggested fix (not applied):** use `m === 1 ? 'minute' : 'minutes'` in `long`, the way the hours branch already does, and give `unit` the same treatment if it is ever spelled out.
 - **Test status:** `tests/pricing-catalog-format-test.mjs` covers 30 and 59 minutes and the hour cases, and leaves the one-minute case out.
+
+## 8. A dropped Across citation leaves a double space inside the sentence
+
+- **Where:** `groundAcross` in `server/ai/across.js`.
+- **What the code says it does:** it keeps only citations of lines the model was given and tidies the spaces left before punctuation.
+- **What happens:** the tidy step only removes whitespace *before* `. , ; : ! ?`. When a citation with no valid lines is removed in the middle of a sentence, the spaces on both sides stay, so two spaces remain.
+- **Reproduce:**
+  ```js
+  import { groundAcross } from './server/ai/across.js';
+  groundAcross('A [R1:5, R1:99] and [R2:1] ok.', new Map([['R1', new Set([5])]])).answer;
+  // "A [R1:5] and  ok."   (two spaces between "and" and "ok")
+  ```
+- **Impact:** cosmetic. HTML collapses the double space when the answer is shown; the text, the kept citations and the `invalid` count are right.
+- **Suggested fix (not applied):** also collapse runs of spaces (`/ {2,}/g`) in the tidy step.
+- **Test status:** `tests/across-select-retrieval-test.mjs` and the other Across tests do not assert the spacing, so nothing is pinned to the current output.
+
+## 9. `fmtHours` shows "10.0 hours" just under ten hours
+
+- **Where:** `fmtHours` in `src/lib/library.js`.
+- **What the code says it does:** one decimal below ten hours, whole hours from ten up.
+- **What happens:** the branch is chosen on the unrounded value, so anything from 9.95 to 9.9999 hours is formatted with `toFixed(1)` and rounds up to `10.0`.
+- **Reproduce:**
+  ```js
+  fmtHours(35999); // "10.0 hours"   (9.9997 hours; "10 hours" would match the rule for ten and over)
+  ```
+- **Impact:** cosmetic and rare (a library total within about three minutes below ten hours).
+- **Suggested fix (not applied):** round to one decimal first, then choose the format.
+- **Test status:** `tests/library-helpers-test.mjs` does not cover this boundary.
