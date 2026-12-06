@@ -32,6 +32,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `server/ai/grounding.js` | [grounding.md](grounding.md) | `tests/grounding-extra-test.mjs` |
 | `server/ai/prompts.js` | [prompts.md](prompts.md) | `tests/prompts-schemas-test.mjs`, `tests/prompts-instructions-test.mjs` |
 | `src/home/exam.js` | [exam.md](exam.md) | `tests/exam-plan-test.mjs` |
+| `src/lib/ctc-align.js` | [ctc-forced-alignment.md](ctc-forced-alignment.md) | `tests/ctc-align-test.mjs`, `tests/ctc-letters-test.mjs`, `tests/ctc-hand-built-alignment-test.mjs` |
 | `src/lib/onnx-output.js` | [onnx-output.md](onnx-output.md) | `tests/onnx-output-test.mjs` |
 | `server/ai/usage.js` | [ai-usage.md](ai-usage.md) | `tests/usage-cost-test.mjs`, `tests/usage-meter-test.mjs` |
 | `src/lib/audio-store.js` | [audio-store.md](audio-store.md) | `tests/audio-store-test.mjs` |
