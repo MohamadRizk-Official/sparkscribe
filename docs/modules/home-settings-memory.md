@@ -10,6 +10,7 @@ covers it (needs a DOM and storage); the account-synced display preferences are 
 | `sparkscribe.prefs` | `localStorage` | `{ v: 2, mode, model, speakers, vocab }` |
 | `sparkscribe.modelsCached` | `localStorage` | JSON list of `"<model or mode>|<device>"` keys whose models finished a run here |
 | `sparkscribe.volume` | `sessionStorage` | `{ level, muted }` for the player |
+| `sparkscribe.nextSteps.done` | `localStorage` | `'1'` once the "Your recording is ready" suggestions were used or closed |
 
 ## Preferences (`savePrefs`, load at start)
 - `mode` (`fast` or `best`, default `best`), `model` (`''` = automatic, otherwise `tiny`/`base`/`small`/`turbo`), `speakers`
@@ -37,6 +38,13 @@ the background after the first transcript. These are estimates for the note, not
 The player volume (0–100, default 100) and mute flag are stored per **tab session**. It only changes how loud playback is;
 the samples used for transcription were read from the file before playback and are never affected. Clicking mute when the
 level is 0 restores 50; moving the slider to 0 mutes; the `M` key toggles mute.
+
+## The "next steps" card
+After the first transcript the home page shows "Your recording is ready. The transcript is step one." with three buttons:
+**Get the key points** (Summary), **Turn it into study material** (Create: Quiz · Flashcards · Study guide) and **Ask
+anything about it** (Ask). Clicking one opens that tab and scrolls to the tab bar (instantly when the person prefers
+reduced motion); the close button hides it. Either way `sparkscribe.nextSteps.done` is set, so the card never returns in
+this browser. It is also not shown when there are no lines.
 
 ## What is never stored here
 The audio, the transcript text and the file name are not written to `localStorage`. A transcript made while signed out can
