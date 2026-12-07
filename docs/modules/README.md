@@ -123,5 +123,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `scripts/og-image.mjs` | [og-image.md](og-image.md) | none: needs Chrome and `sharp` |
 | `src/pages/transcript.js` (speaker edits) | [transcript-speaker-edits.md](transcript-speaker-edits.md) | none: needs a DOM; names in `tests/speaker-names-test.mjs` |
 | `src/pages/transcript.js` (play along) | [transcript-play-along.md](transcript-play-along.md) | none: needs a DOM; `tests/sentence-timing-test.mjs`, `tests/audio-store-test.mjs` |
+| `src/pages/transcript.js` (page) | [transcript-page.md](transcript-page.md) | none: needs a DOM and Supabase |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
