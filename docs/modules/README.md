@@ -126,5 +126,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/pages/transcript.js` (page) | [transcript-page.md](transcript-page.md) | none: needs a DOM and Supabase |
 | `src/main.js` (file intake, plan limits) | [home-intake-and-limits.md](home-intake-and-limits.md) | none: needs a DOM and a worker |
 | `src/main.js` (saving) | [home-save-flow.md](home-save-flow.md) | none: needs a DOM and Supabase |
+| `src/main.js` (progress) | [home-progress.md](home-progress.md) | none: needs a DOM and a worker |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
