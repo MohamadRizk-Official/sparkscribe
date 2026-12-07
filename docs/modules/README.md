@@ -120,5 +120,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/worker.js` (messages) | [worker-messages.md](worker-messages.md) | none: needs a browser |
 | `scripts/seo.mjs` | [seo-build.md](seo-build.md) | `tests/seo-test.mjs`, `tests/pricing-catalog-test.mjs` |
 | `scripts/check-email-dns.mjs` | [check-email-dns.md](check-email-dns.md) | none: needs live DNS |
+| `scripts/og-image.mjs` | [og-image.md](og-image.md) | none: needs Chrome and `sharp` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
