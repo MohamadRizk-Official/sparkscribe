@@ -129,5 +129,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/main.js` (progress) | [home-progress.md](home-progress.md) | none: needs a DOM and a worker |
 | `src/main.js` (results) | [home-results.md](home-results.md) | none: needs a DOM |
 | `src/main.js` (settings memory) | [home-settings-memory.md](home-settings-memory.md) | none: needs a DOM and storage |
+| `src/main.js` (timeline, search, splitting) | [home-timeline-and-speakers.md](home-timeline-and-speakers.md) | none: needs a DOM and a canvas |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
