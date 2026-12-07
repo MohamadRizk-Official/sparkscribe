@@ -126,3 +126,12 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** cosmetic and rare (a library total within about three minutes below ten hours).
 - **Suggested fix (not applied):** round to one decimal first, then choose the format.
 - **Test status:** `tests/library-helpers-test.mjs` does not cover this boundary.
+
+## 10. `scripts/stripe-test-flows.mjs` still uses the old two-plan model
+
+- **Where:** `scripts/stripe-test-flows.mjs` (the `PRICE` map and the `subscribe`, `decline`, `upgrade`, `downgrade` steps).
+- **What happens:** the script reads `STRIPE_PLUS_PRICE_ID` and `STRIPE_PRO_PRICE_ID` and only accepts the plans `plus` and `pro`. Production has four tiers (Free, Flash, Bolt, Thunder) with one price variable per paid plan (`STRIPE_<PLAN>_PRICE_ID`, plus a yearly one), as `scripts/billing-check.mjs` checks. With those variables unset, `PRICE.plus` and `PRICE.pro` are `undefined`, so `subscribe`/`decline` stop with "plus or pro" at best, and `upgrade`/`downgrade` would pass an undefined price to Stripe. `planOf` also reports every subscription as `unknown`.
+- **Impact:** a developer tool only; nothing in the deployed app calls it. The manual test flows in `docs/phase6-billing-resume.md` that name it are out of date for the same reason.
+- **Suggested fix (not applied):** build the price map from `billing_plans` or from `STRIPE_<PLAN>_PRICE_ID` for flash, bolt and thunder, and let `upgrade`/`downgrade` take a target plan.
+- **Test status:** no test; the script needs live Stripe access.
+
