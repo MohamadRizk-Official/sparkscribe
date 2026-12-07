@@ -114,5 +114,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `server/ai/across.js` (selection, saved items) | [across-selection-and-saved-items.md](across-selection-and-saved-items.md) | `tests/across-select-retrieval-test.mjs`, `tests/across-resolve-excerpts-test.mjs` |
 | `src/library/dialogs.js` | [library-dialogs.md](library-dialogs.md) | none: needs a DOM |
 | `src/worker.js` (device and model loading) | [worker-model-loading.md](worker-model-loading.md) | none: needs WebGPU or a browser |
+| `src/worker.js` (decoding and retries) | [worker-whisper-decoding.md](worker-whisper-decoding.md) | `tests/whisper-control-test.mjs` (control logic only) |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
