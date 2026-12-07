@@ -118,5 +118,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/worker.js` (turn building) | [worker-turn-building.md](worker-turn-building.md) | none: internal; energy helpers in `tests/diarize-energy-test.mjs` |
 | `src/worker.js` (`assignSpeakers`) | [worker-speaker-assignment.md](worker-speaker-assignment.md) | none: needs a browser; planning in `tests/speaker-words-test.mjs` |
 | `src/worker.js` (messages) | [worker-messages.md](worker-messages.md) | none: needs a browser |
+| `scripts/seo.mjs` | [seo-build.md](seo-build.md) | `tests/seo-test.mjs`, `tests/pricing-catalog-test.mjs` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
