@@ -132,5 +132,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/main.js` (timeline, search, splitting) | [home-timeline-and-speakers.md](home-timeline-and-speakers.md) | none: needs a DOM and a canvas |
 | `src/main.js` (drop, start over, landing) | [home-drop-and-start-over.md](home-drop-and-start-over.md) | none: needs a DOM and a worker |
 | `src/main.js` (transcript view) | [home-transcript-view.md](home-transcript-view.md) | none: needs a DOM |
+| `scripts/billing-check.mjs` | [billing-check.md](billing-check.md) | none: needs live Stripe and Supabase |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
