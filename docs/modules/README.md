@@ -112,5 +112,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/pages/callback.js` | [auth-callback.md](auth-callback.md) | `tests/recovery-session-test.mjs` |
 | `server/ai/study.js` (item guards) | [study-item-guards.md](study-item-guards.md) | `tests/study-wording-guards-test.mjs`, `tests/study-attribution-coverage-test.mjs`, `tests/study-shuffle-truefalse-test.mjs` |
 | `server/ai/across.js` (selection, saved items) | [across-selection-and-saved-items.md](across-selection-and-saved-items.md) | `tests/across-select-retrieval-test.mjs`, `tests/across-resolve-excerpts-test.mjs` |
+| `src/library/dialogs.js` | [library-dialogs.md](library-dialogs.md) | none: needs a DOM |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
