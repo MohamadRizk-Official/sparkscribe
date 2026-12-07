@@ -130,5 +130,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/main.js` (results) | [home-results.md](home-results.md) | none: needs a DOM |
 | `src/main.js` (settings memory) | [home-settings-memory.md](home-settings-memory.md) | none: needs a DOM and storage |
 | `src/main.js` (timeline, search, splitting) | [home-timeline-and-speakers.md](home-timeline-and-speakers.md) | none: needs a DOM and a canvas |
+| `src/main.js` (drop, start over, landing) | [home-drop-and-start-over.md](home-drop-and-start-over.md) | none: needs a DOM and a worker |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
