@@ -115,5 +115,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/library/dialogs.js` | [library-dialogs.md](library-dialogs.md) | none: needs a DOM |
 | `src/worker.js` (device and model loading) | [worker-model-loading.md](worker-model-loading.md) | none: needs WebGPU or a browser |
 | `src/worker.js` (decoding and retries) | [worker-whisper-decoding.md](worker-whisper-decoding.md) | `tests/whisper-control-test.mjs` (control logic only) |
+| `src/worker.js` (turn building) | [worker-turn-building.md](worker-turn-building.md) | none: internal; energy helpers in `tests/diarize-energy-test.mjs` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
