@@ -124,5 +124,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/pages/transcript.js` (speaker edits) | [transcript-speaker-edits.md](transcript-speaker-edits.md) | none: needs a DOM; names in `tests/speaker-names-test.mjs` |
 | `src/pages/transcript.js` (play along) | [transcript-play-along.md](transcript-play-along.md) | none: needs a DOM; `tests/sentence-timing-test.mjs`, `tests/audio-store-test.mjs` |
 | `src/pages/transcript.js` (page) | [transcript-page.md](transcript-page.md) | none: needs a DOM and Supabase |
+| `src/main.js` (file intake, plan limits) | [home-intake-and-limits.md](home-intake-and-limits.md) | none: needs a DOM and a worker |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
