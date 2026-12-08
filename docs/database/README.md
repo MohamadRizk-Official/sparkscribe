@@ -7,3 +7,4 @@ into the logic of the larger ones.
 | guide | migration |
 |---|---|
 | [ai-usage-limits.md](ai-usage-limits.md) | `20261012100000_ai_usage_limits` |
+| [account-deletion.md](account-deletion.md) | `20261012110000_account_deletion` |
