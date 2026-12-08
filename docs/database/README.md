@@ -9,3 +9,4 @@ into the logic of the larger ones.
 | [ai-usage-limits.md](ai-usage-limits.md) | `20261012100000_ai_usage_limits` |
 | [account-deletion.md](account-deletion.md) | `20261012110000_account_deletion` |
 | [billing-usage-and-quota.md](billing-usage-and-quota.md) | `20261011000000_phase6_billing` (usage, billable seconds, entitlement, quota) |
+| [billing-webhook-functions.md](billing-webhook-functions.md) | `20261011000000_phase6_billing` and `20261011010000_phase6_billing_hardening` (the `billing_*` write functions) |
