@@ -18,3 +18,4 @@ into the logic of the larger ones.
 | [yearly-allowance-windows.md](yearly-allowance-windows.md) | `20261017300000_yearly_billing` |
 | [saved-results-artifacts.md](saved-results-artifacts.md) | `20261010010000_phase5_artifacts` and `20261027110000_study_map_kind` |
 | [accounts-and-recordings.md](accounts-and-recordings.md) | `20261007200000_phase1_accounts` |
+| [insights-and-questions.md](insights-and-questions.md) | `20261008000000_phase3_insights` and `20261008120000_phase3_notes` |
