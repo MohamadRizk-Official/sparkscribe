@@ -13,3 +13,5 @@ into the logic of the larger ones.
 | [four-tier-plans.md](four-tier-plans.md) | `20261016100000_four_tier` (plan catalogue, tiers, features, AI limits) |
 | [across-items.md](across-items.md) | `20261016100000_four_tier` (saved Thunder history, `across_save`) |
 | [flash-intro-offer.md](flash-intro-offer.md) | `20261017100000_flash_intro` |
+| [launch-integrity.md](launch-integrity.md) | `20261015100000_launch_integrity` |
+| [library-search.md](library-search.md) | `20261015100000_launch_integrity` (latest `search_library`) |
