@@ -1,0 +1,9 @@
+# Database guides
+
+Walk-throughs of how the database functions and tables behave, written from the SQL in `supabase/migrations/`. The
+one-line summary of every migration is in [../DATABASE-MIGRATIONS.md](../DATABASE-MIGRATIONS.md); these pages go
+into the logic of the larger ones.
+
+| guide | migration |
+|---|---|
+| [ai-usage-limits.md](ai-usage-limits.md) | `20261012100000_ai_usage_limits` |
