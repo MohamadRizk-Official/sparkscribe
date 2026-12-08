@@ -12,3 +12,4 @@ into the logic of the larger ones.
 | [billing-webhook-functions.md](billing-webhook-functions.md) | `20261011000000_phase6_billing` and `20261011010000_phase6_billing_hardening` (the `billing_*` write functions) |
 | [four-tier-plans.md](four-tier-plans.md) | `20261016100000_four_tier` (plan catalogue, tiers, features, AI limits) |
 | [across-items.md](across-items.md) | `20261016100000_four_tier` (saved Thunder history, `across_save`) |
+| [flash-intro-offer.md](flash-intro-offer.md) | `20261017100000_flash_intro` |
