@@ -15,3 +15,4 @@ into the logic of the larger ones.
 | [flash-intro-offer.md](flash-intro-offer.md) | `20261017100000_flash_intro` |
 | [launch-integrity.md](launch-integrity.md) | `20261015100000_launch_integrity` |
 | [library-search.md](library-search.md) | `20261015100000_launch_integrity` (latest `search_library`) |
+| [yearly-allowance-windows.md](yearly-allowance-windows.md) | `20261017300000_yearly_billing` |
