@@ -29,14 +29,18 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-select-retrieval-test.mjs` | Choosing passages across recordings (server/ai/across.js selectAcross) once the collection is too big to send whole. |
 | `tests/across-status-test.mjs` | collectionStatus (server/ai/across.js): what the "across recordings" page learns before anything is asked: the recordings in order with labels, and whether… |
 | `tests/across-test.mjs` | Across recordings (server/ai/across.js) with the in-memory store and the mock provider: who can read what, how passages are chosen within a budget, citation… |
+| `tests/across-token-variants-test.mjs` | tokenizeAcross, renderAcross and renderAcrossStreaming (src/lib/across-refs.js): the spellings of a recording or speaker reference that become {{R1}} tokens, reference… |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
 | `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |
+| `tests/answer-claim-before-test.mjs` | claimBefore (src/insights/answer-format.js): the claim a citation marker supports is the last sentence of its block before the marker. |
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
 | `tests/anthropic-provider-test.mjs` | The Anthropic provider (server/ai/anthropic.js) against a stand-in for fetch: the request it sends, how it reads a reply, how it fails, and how it reads a… |
+| `tests/api-docs-coverage-test.mjs` | docs/api/ (read-only): every serverless function in api/ has its own guide page, linked from docs/api/README.md, and that page names its source file; every guide page… |
 | `tests/api-input-validation-test.mjs` | What the /api handlers check after sign-in and before any AI or database work (api/ask.js, tools.js, insights.js, across.js): a bearer token, a well-formed transcript id, a known action. |
 | `tests/api-method-guards-test.mjs` | The /api handlers (api/*.js) refuse the wrong HTTP method before doing any work: nothing is read, no account is contacted. |
 | `tests/artifact-blocks-test.mjs` | How Create-tab results become text for Copy and Export (src/insights/tools.js artifactBlocks, blocksToText, toolsFor). |
+| `tests/artifact-kinds-db-test.mjs` | Saved result kinds vs the database (read-only): every Create tool in server/ai/tools.js, and the study map's own kind, is allowed by the latest transcription_artifacts… |
 | `tests/ask-format-test.mjs` | Ask answers (src/insights/answer-format.js) and playback starts (src/lib/breath.js): safe rendering, citation numbering that is stable for saved answers,… |
 | `tests/audio-analysis-test.mjs` | Audio quality analysis and conservative preprocessing (src/engine/preprocess.js), on synthetic 16 kHz signals. |
 | `tests/audio-peaks-test.mjs` | peaks() in src/audio.js: the waveform the player draws. |
@@ -54,6 +58,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/billing-handler-guards-test.mjs` | POST /api/billing (api/billing.js): the checks that come before any billing work. |
 | `tests/billing-plans-lookup-test.mjs` | Plan catalogue and price -> plan lookup (server/billing/config.js: loadPlans, planForPrice, planAndIntervalForPrice, clearPlansCache). |
 | `tests/billing-service-guards-test.mjs` | Billing service guards (server/billing/service.js): getStatus, createCheckout, createPortal and scheduledChange refuse or return early BEFORE any Stripe call. |
+| `tests/brand-mark-parts-test.mjs` | The brand mark builder (src/lib/brand-markup.js): markSvg adds the gradient definitions only when asked, keeps the five bars with the bolt in the middle, and BRAND_HTM… |
 | `tests/brand-markup-test.mjs` | The shared brand markup (src/lib/brand-markup.js): markSvg, BRAND_HTML, MARK_HTML, LEGAL_HTML. |
 | `tests/brand-pulse-test.mjs` | sparkPulse (src/lib/brand.js): replays the logo's one-off pulse by toggling the "is-sparking" class, and clears it when the last bar's light animation ends. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
@@ -86,6 +91,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/diarize-embed-clips-test.mjs` | embedClips (src/engine/diarize.js): voice fingerprints for stretches of audio, with small stand-ins for the feature extractor and the voice model (configureDiarizer hands them over). |
 | `tests/diarize-energy-test.mjs` | Speech-energy helpers in src/engine/diarize.js: frameEnergy, energyRuns, subtract. |
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
+| `tests/docs-subfolder-paths-test.mjs` | Every source, test, script or migration path written in backticks in docs/testing, docs/database, docs/api, docs/auth and docs/seo must exist. |
 | `tests/electric-helpers-test.mjs` | Pure parts of the "Electric" UI modules: the speed options (src/electric/speed-menu.js) and Thunder's mark and Pricing link (src/electric/thunder.js). |
 | `tests/email-templates-apply-map-test.mjs` | scripts/apply-email-templates.mjs sends each generated template to Supabase under fixed configuration keys. |
 | `tests/email-templates-rules-test.mjs` | The generated auth email templates (docs/auth/email-templates, built by scripts/build-email-templates.mjs) follow the layout rules the script states: email-client HTML only, links to our own callback page, only Supabase's documented variables, and every template listed in subjects.json. |
@@ -114,6 +120,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/http-test.mjs` | server/http.js request parsing: size limit and malformed bodies, whether or not the platform pre-parsed the body. |
 | `tests/ignore-files-test.mjs` | .gitignore and .vercelignore: both keep private material out. |
 | `tests/imports-resolve-test.mjs` | Import paths (read-only): every relative import in src/, server/ and api/ names a file that exists, and the server and API code never imports from the… |
+| `tests/insight-kinds-db-test.mjs` | Analysis kinds vs the database (read-only): the four kinds the server can generate and store (server/ai/service.js KINDS: overview, detailed summary, notes, insights)… |
 | `tests/insights-api-calls-test.mjs` | Browser side of the intelligence API (src/insights/api.js): requests, error shaping and the streamed answers (server-sent events). |
 | `tests/insights-api-unconfigured-test.mjs` | Browser side of the intelligence API (src/insights/api.js) when Supabase is not configured: there is no session to send, so every call fails as a "network"… |
 | `tests/insights-page-docs-test.mjs` | docs/modules/insights-page.md quotes constants from src/insights/insights.js (which needs a browser, so it is read as text, not imported). |
@@ -143,6 +150,10 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/metrics-test.mjs` | Speaker metrics (accuracy/lab/metrics.mjs) on hand-computed cases. |
 | `tests/metrics-wer-test.mjs` | Word and character error rates (src/lib/metrics.js align, wer, cer, pct), checked against hand-counted cases. |
 | `tests/migration-rollbacks-test.mjs` | Migration rollbacks (read-only): from the AI usage limits migration on, every migration has a matching rollback file in supabase/proposed/rollback/, a… |
+| `tests/migrations-column-grants-test.mjs` | Migrations (read-only): the browser can never choose who owns a row or change billing state. |
+| `tests/migrations-definer-test.mjs` | Migrations (read-only): every function declared `security definer` pins its search_path in the same statement (the security advisor's rule), and no migration drops or… |
+| `tests/migrations-headers-test.mjs` | Migrations (read-only): every migration file has a 14-digit timestamp name, starts with a comment that says what it does, has a unique timestamp, holds at least one st… |
+| `tests/migrations-rls-test.mjs` | Migrations (read-only): every table created in the public schema has row-level security switched on somewhere in the migrations, and every table created in the private… |
 | `tests/mock-provider-test.mjs` | The local mock AI provider (server/ai/mock.js): deterministic output, deliberate bad items for the grounding checks, the grade verdicts, failure injection… |
 | `tests/model-cache-part-size-test.mjs` | Model cache part size (src/engine/model-cache.js): large files are stored in parts that stay under Chromium's 256 MiB single-entry limit, so the 353 MiB Whisper encoder is cached instead of downloaded on every visit. |
 | `tests/model-cache-test.mjs` | The model-file cache (src/engine/model-cache.js) with a broken browser Cache Storage: lookups count as not cached and stores are skipped, never an error… |
@@ -161,6 +172,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/onset-test.mjs` | Sentence-click word starts (addendum 4 of accuracy/research/speaker-2026-10-30/PROTOCOL.md): the extra model output appended to an ONNX file… |
 | `tests/package-scripts-test.mjs` | package.json (read-only): every file a script runs exists, the SQL scenarios cover each migration that has a rollback, and the libraries that build… |
 | `tests/pdf-font-ranges-test.mjs` | Shape of NOTO_RANGES in src/insights/pdf-font-coverage.js: the code-point ranges the embedded PDF font can show. |
+| `tests/plan-seeds-match-docs-test.mjs` | Plan seed values (read-only): the prices, allowances and yearly prices the migrations insert for Flash, Bolt and Thunder match the lineup written in docs/PROJECT-CONTE… |
 | `tests/prefs-test.mjs` | Display preferences (src/lib/prefs.js): mascot mode and appearance, kept in localStorage, announced to the page, and adopted from the account. |
 | `tests/preprocess-invariants-test.mjs` | Properties of the audio preprocessing copy (src/engine/preprocess.js) that the pipeline relies on: same length (timestamps stay 1:1), no sample beyond full… |
 | `tests/pricing-catalog-format-test.mjs` | Price and allowance wording (src/lib/pricing-catalog.js): money with and without cents, allowance units, the plan built from a database row, and the price lines that always show the first-month price together with the renewal price. |
@@ -197,6 +209,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/segments-citations-edges-test.mjs` | lib/segments.js: citation parsing and the small question/answer classifiers, on awkward inputs. |
 | `tests/segments-citations-test.mjs` | Citation handling in src/lib/segments.js: citedIds, splitCitations, modelLine, estimateTokens. |
 | `tests/segments-clock-test.mjs` | Clock helpers of src/lib/segments.js: parseClock ("1:02:03" -> seconds) and fmtClock (seconds -> "m:ss" / "h:mm:ss"). |
+| `tests/segments-row-filtering-test.mjs` | segmentsFromRow and toStoredSegments (src/lib/segments.js): which saved lines are kept, how missing fields are filled in, the older text-only format, and the stored sh… |
 | `tests/segments-rows-test.mjs` | segmentsFromRow in src/lib/segments.js: stored segments, and the paragraph fallback for older saves. |
 | `tests/segments-stored-test.mjs` | The stored (compact) segment form in src/lib/segments.js: toStoredSegments, segmentsToStored, normalizeRecordingType. |
 | `tests/segments-text-classifiers-test.mjs` | Small text helpers in src/lib/segments.js: parseClock and fmtClock round trips and bad input, citedIds, estimateTokens, normalizeRecordingType, and the question/answer classifiers (isFollowUp, refersToPlayback, isNegativeAnswer). |
@@ -280,6 +293,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/unseen-names-edges-test.mjs` | unseenNames (server/ai/studymap.js): finds names in a written item that the transcript never contains, so the item can carry a "spelled differently in the transcript" caution. |
 | `tests/usage-cost-test.mjs` | AI cost estimate (server/ai/usage.js estimateCost): per-model prices, cache rates, Haiku long-prompt tier, unknown models. |
 | `tests/usage-meter-test.mjs` | AI usage meter (server/ai/usage.js createMeter): what is logged per call, failed calls, cached results, ledger settling. |
+| `tests/vercel-functions-config-test.mjs` | vercel.json functions (read-only): every function pattern names api files that exist, each AI endpoint (ask, insights, tools, across) has a time limit, the limits are… |
 | `tests/voice-guard-constants-test.mjs` | The tuned limits in src/engine/voice-guard.js: sample lengths and the voice-matching threshold. |
 | `tests/voice-guard-merge-chains-test.mjs` | mergeSameVoices and centroidsOf (src/engine/voice-guard.js) on the cases that are easy to get wrong: a chain of similar voices, the threshold itself, who keeps the name, and speakers with no fingerprint. |
 | `tests/voice-guard-samples-test.mjs` | Voice fingerprint sampling in src/engine/voice-guard.js: voiceSamples (which stretches), centroidsOf (average voice), constants. |
