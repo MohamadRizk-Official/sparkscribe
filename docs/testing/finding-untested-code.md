@@ -30,7 +30,7 @@ that were never called by any test.
    for (const o of seen.values()) if (!o.called && o.name) (by[o.file] ??= []).push(o.name);
    for (const [f, n] of Object.entries(by).sort((a, b) => b[1].length - a[1].length)) console.log(f, n.length, n.join(','));
    ```
-   Each scripts's result lists every function it loaded; a function counts as covered if **any** script called it. Only
+   Each script's result lists every function it loaded; a function counts as covered if **any** script called it. Only
    named functions are listed, so arrow functions assigned to nothing are not.
 3. Ignore what a test cannot reach (below), and write tests for the rest.
 
