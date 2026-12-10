@@ -135,3 +135,17 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Suggested fix (not applied):** build the price map from `billing_plans` or from `STRIPE_<PLAN>_PRICE_ID` for flash, bolt and thunder, and let `upgrade`/`downgrade` take a target plan.
 - **Test status:** no test; the script needs live Stripe access.
 
+
+## 11. Comments and launch notes still point at `supabase/proposed/` for two migrations that now live in `supabase/migrations/`
+
+- **Where:** the comments in `server/db.js` (lines about the AI usage ledger), `server/ai/service.js` (the usage-limits comment) and `src/pages/settings.js` (the account-deletion switch); and `docs/launch/02-ai-cost-controls.md`, `03-account-deletion-and-data.md`, `19-four-tier-entitlements.md`, `21-release-runbook.md`, `24-student-v2-release.md`, `LAUNCH-READINESS.md` and `PRELAUNCH-REPORT.md`.
+- **What happens:** they name the old locations (written here without code formatting, because the files are no longer there): supabase/proposed/20261012100000_ai_usage_limits.sql and supabase/proposed/20261012110000_account_deletion.sql. Neither file is in `supabase/proposed/` any more (it holds only `20261016110000_four_tier_cutover.sql` and `rollback/`); both are in `supabase/migrations/` under the same names.
+- **Reproduce:**
+  ```bash
+  ls supabase/proposed                                  # four_tier_cutover.sql, rollback
+  ls supabase/migrations | grep -E '2026101210|2026101211'
+  grep -rn "supabase/proposed/2026101210" docs/launch server | head
+  ```
+- **Impact:** documentation only. A reader who follows the path from a comment or a launch note finds nothing, and may think the migration was never added. Nothing in the running app depends on the folder name.
+- **Suggested fix (not applied):** change the paths to `supabase/migrations/…` where the text means "the migration", and leave the dated launch notes as records with a one-line "since moved" remark.
+- **Test status:** `tests/docs-subfolder-paths-test.mjs` checks the guide folders (`docs/testing`, `docs/database`, `docs/api`, `docs/auth`, `docs/seo`) and leaves `docs/launch` out for this reason. `tests/docs-links-test.mjs` does not look at `docs/launch` either.
