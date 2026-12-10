@@ -24,8 +24,9 @@ page lists what each billing test stands in for and the traps that come with it.
    `createClient`. It cannot be handed in, so the test replaces `globalThis.fetch`. A call to
    `db.call('billing_event_begin', args)` arrives as `POST <SUPABASE_URL>/rest/v1/rpc/billing_event_begin` with
    `{ p_secret, ...args }` as its JSON body; the stand-in reads the function name from the URL and answers with a JSON
-   value. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `BILLING_DB_SECRET` **before** the dynamic `import()` of the
-   service, because the config reads them when it is called but the test must not leak a real value in.
+   value. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `BILLING_DB_SECRET` at the top of the test: `billingDb()`
+   refuses with `billing_not_configured` when any of them is missing, and a made-up address such as `http://db.invalid`
+   guarantees nothing real can be reached even if the `fetch` stand-in were forgotten.
 
 ## Traps
 - **Environment.** Billing reads `STRIPE_*` and `BILLING_*` variables. Delete them at the top of each test
