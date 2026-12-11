@@ -41,7 +41,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `server/ai/study.js`, `server/ai/studymap.js` (helpers) | the header comments in each file | `tests/study-helpers-test.mjs`, `tests/studymap-helpers-test.mjs` |
 | `server/ai/study.js` (prompts, validation) | [study-validation.md](study-validation.md) | `tests/study-instructions-test.mjs`, `tests/study-validate-quiz-test.mjs` |
 | `server/ai/tools.js` (what each tool asks for) | [create-tools-catalog.md](create-tools-catalog.md) | `tests/tools-test.mjs`, `tests/tools-validators-test.mjs` |
-| `src/engine/model-cache.js`, `src/engine/fetch-model.js` | [model-cache.md](model-cache.md), [fetch-model.md](fetch-model.md) | `tests/model-cache-test.mjs` |
+| `src/engine/model-cache.js`, `src/engine/fetch-model.js` | [model-cache.md](model-cache.md), [fetch-model.md](fetch-model.md) | `tests/model-cache-test.mjs`, `tests/model-cache-has-test.mjs` |
 | `src/engine/nemotron-files.js`, `speaker-check.js`, `gpu-device.js` | [nemotron-files.md](nemotron-files.md), [speaker-check.md](speaker-check.md), [gpu-device.md](gpu-device.md) | `tests/nemotron-files-test.mjs` |
 | `src/engine/word-timing.js` | [word-timing.md](word-timing.md) | none (needs a browser; alignment is covered by `tests/ctc-align-test.mjs`) |
 | `src/mascot/motion.js` | [mascot-motion.md](mascot-motion.md) | `tests/mascot-motion-test.mjs`, `tests/mascot-animator-test.mjs` |
@@ -67,7 +67,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/insights/tools.js` (`localGrade`) | [short-answer-grading.md](short-answer-grading.md) | `tests/local-grade-test.mjs` |
 | `src/insights/tools.js` (`artifactBlocks`, `blocksToText`, `toolsFor`) | [create-export-text.md](create-export-text.md) | `tests/artifact-blocks-test.mjs` |
 | `server/http.js` | [server-http.md](server-http.md) | `tests/http-test.mjs`, `tests/http-helpers-test.mjs` |
-| `server/db.js` | [server-db.md](server-db.md) | none: needs a database (in-memory stores in `tests/service-test.mjs`) |
+| `server/db.js` | [server-db.md](server-db.md) | `tests/server-db-store-test.mjs`, `tests/server-db-save-question-test.mjs` (database stand-in); in-memory stores in `tests/service-test.mjs` |
 | `server/ai/anthropic.js` | [anthropic-provider.md](anthropic-provider.md) | `tests/anthropic-provider-test.mjs` |
 | `src/lib/breath.js` (envelope, start points) | [breath-envelope.md](breath-envelope.md) | `tests/breath-envelope-test.mjs` |
 | `src/lib/supabase.js` (unconfigured) | the header comment in the file | `tests/supabase-unconfigured-test.mjs` |
@@ -78,13 +78,13 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/lib/captcha.js` | [captcha.md](captcha.md) | `tests/captcha-test.mjs` |
 | `src/lib/prefs.js` | [prefs.md](prefs.md) | `tests/prefs-test.mjs` |
 | `src/lib/quiz-sound.js` | [quiz-sound.md](quiz-sound.md) | `tests/quiz-sound-test.mjs` |
-| `src/lib/related-material.js` | [related-material.md](related-material.md) | `tests/related-material-brand-test.mjs` |
+| `src/lib/related-material.js` | [related-material.md](related-material.md) | `tests/related-material-brand-test.mjs`, `tests/related-material-html-test.mjs` |
 | `src/lib/onset-head.js` | [onset-head.md](onset-head.md) | `tests/onset-test.mjs`, `tests/onset-head-shape-test.mjs` |
-| `src/lib/theme-toggle.js`, `src/lib/details-pop.js`, `src/lib/brand.js` | [small-ui-widgets.md](small-ui-widgets.md) | none: browser-only |
+| `src/lib/theme-toggle.js`, `src/lib/details-pop.js`, `src/lib/brand.js` | [small-ui-widgets.md](small-ui-widgets.md) | `tests/brand-spark-pulse-test.mjs` (`sparkPulse`), `tests/details-pop-test.mjs`, `tests/theme-toggle-mount-test.mjs` |
 | `server/billing/service.js` | [billing-service.md](billing-service.md) | none: needs Stripe and Supabase (see `qa/`) |
 | `server/ai/service.js` | [ai-service.md](ai-service.md) | `tests/service-test.mjs`, `tests/service-constants-test.mjs`, `tests/ai-limits-test.mjs` |
 | `src/engine/nemotron.js` | [nemotron-diarization.md](nemotron-diarization.md) | `tests/nemotron-features-test.mjs`, `tests/nemotron-diarize-stub-test.mjs` |
-| `src/electric/transport.js`, `src/electric/speed-menu.js` | [audio-player-controls.md](audio-player-controls.md) | `tests/electric-helpers-test.mjs` (speed options), `tests/transport-controls-test.mjs`, `tests/transport-keyboard-test.mjs` |
+| `src/electric/transport.js`, `src/electric/speed-menu.js` | [audio-player-controls.md](audio-player-controls.md) | `tests/electric-helpers-test.mjs` (speed options), `tests/speed-menu-test.mjs`, `tests/transport-controls-test.mjs`, `tests/transport-duration-fallback-test.mjs`, `tests/transport-keyboard-test.mjs` |
 | `src/audio.js` | [audio-decoding.md](audio-decoding.md) | `tests/audio-peaks-test.mjs` (peaks only) |
 | `src/electric/thunder.js` | [thunder-upgrade-dialog.md](thunder-upgrade-dialog.md) | none: browser-only |
 | `src/electric/chrome.js` | [electric-chrome.md](electric-chrome.md) | none: browser-only |
@@ -114,7 +114,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/pages/callback.js` | [auth-callback.md](auth-callback.md) | `tests/recovery-session-test.mjs` |
 | `server/ai/study.js` (item guards) | [study-item-guards.md](study-item-guards.md) | `tests/study-wording-guards-test.mjs`, `tests/study-attribution-coverage-test.mjs`, `tests/study-shuffle-truefalse-test.mjs` |
 | `server/ai/across.js` (selection, saved items) | [across-selection-and-saved-items.md](across-selection-and-saved-items.md) | `tests/across-select-retrieval-test.mjs`, `tests/across-resolve-excerpts-test.mjs` |
-| `src/library/dialogs.js` | [library-dialogs.md](library-dialogs.md) | none: needs a DOM |
+| `src/library/dialogs.js` | [library-dialogs.md](library-dialogs.md) | `tests/dialogs-make-confirm-test.mjs`, `tests/dialogs-prompt-test.mjs`, `tests/dialogs-delete-toast-test.mjs`, `tests/dialogs-add-recordings-test.mjs` (stand-in `<dialog>`; `folderPicker` is not covered) |
 | `src/worker.js` (device and model loading) | [worker-model-loading.md](worker-model-loading.md) | none: needs WebGPU or a browser |
 | `src/worker.js` (decoding and retries) | [worker-whisper-decoding.md](worker-whisper-decoding.md) | `tests/whisper-control-test.mjs` (control logic only) |
 | `src/worker.js` (turn building) | [worker-turn-building.md](worker-turn-building.md) | none: internal; energy helpers in `tests/diarize-energy-test.mjs` |
