@@ -71,6 +71,31 @@ After signing in, clear the recorded requests (`sent.length = 0`) so the sign-in
 `document.createTreeWalker` that walks them, and `NodeFilter` constants. Prefer this to adding a DOM library; if a function
 needs more than this, split its logic into a pure function first.
 
+### Dialogs, menus and toasts
+
+The modules that build `<dialog>` sheets, popup menus and the toast (`src/library/dialogs.js`, `src/electric/speed-menu.js`,
+`src/lib/details-pop.js`) only need a few members of an element, so each test defines them in a small factory instead of
+using a DOM library. What has worked, and where to copy it from:
+
+- **`document.createElement` returns a factory object.** For `<dialog>` give it `open`, `showModal()`, `close()`, `remove()`
+  and `addEventListener(type, fn)` that stores the handler in `listeners[type]`; then a test can call
+  `dlg.listeners.cancel({ preventDefault() {} })` for Esc, or `dlg.listeners.click({ target: dlg })` for a backdrop click
+  (`tests/dialogs-make-confirm-test.mjs`).
+- **`querySelector(selector)` creates and remembers a part per selector.** `parts[selector] ||= { listeners: {}, value: '',
+  disabled: false, … }` gives the code its inputs and buttons, and the test reaches the same object by the same selector
+  (`d.parts['[data-act=cancel]'].listeners.click()`, `tests/dialogs-prompt-test.mjs`).
+- **Keep the markup the code writes.** `innerHTML` is just a string here, so tests assert on it (escaped titles, the
+  `btn-danger` class, button labels). Where the code reads parts of it back (the speed menu's `data-r` buttons, the
+  recordings list), `tests/speed-menu-test.mjs` and `tests/dialogs-add-recordings-test.mjs` show a setter that parses the
+  string into item objects.
+- **Replace `setTimeout` before importing the module** when it delays removal or hides a toast
+  (`globalThis.setTimeout = (fn, ms) => { timers.push([fn, ms]); … }`), then call the stored function to "let time pass".
+  `clearTimeout` can be replaced the same way to see that an earlier timer was cancelled (`tests/dialogs-delete-toast-test.mjs`).
+- **Modules that import `supabase.js` need the module hook** from section 1 (`register('./vite-env-hook.mjs', import.meta.url)`),
+  even when the function under test never calls the database: importing `src/library/dialogs.js` loads `src/lib/library.js`.
+- **Await a tick for work started on open** (`await new Promise((r) => setImmediate(r))`): the recordings list loads
+  through promises after the dialog is built.
+
 ## 5. Fake a worker's browser globals, a speech model or a database
 
 Some modules only run inside the transcription worker or on the server. They can still be tested by handing them small
