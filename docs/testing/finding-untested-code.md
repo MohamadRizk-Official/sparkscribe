@@ -52,6 +52,29 @@ more than Node alone.
 were written from this list; before them, `activeAi`, `settleAi`, `entitlements`, `saveAcross`, `listAcross`,
 `acrossItemsFor`, `deleteAcross`, `transcriptionTitles`, `authorize` and `deleteAccount` were on it.
 
+## Update: what changed since that list
+Tests added after the table above now call these, so they no longer appear in a fresh run:
+
+| code | test |
+|---|---|
+| `makeDialog`, `promptDialog`, `confirmDialog`, `confirmDeleteRecordings`, `toast`, `folderPicker`, `addRecordingsDialog` in `src/library/dialogs.js` | `tests/dialogs-make-confirm-test.mjs`, `tests/dialogs-prompt-test.mjs`, `tests/dialogs-delete-toast-test.mjs`, `tests/dialogs-folder-picker-test.mjs`, `tests/dialogs-add-recordings-test.mjs` |
+| `attachSpeedMenu` (including the `outside` handler) in `src/electric/speed-menu.js` | `tests/speed-menu-test.mjs` |
+| `saveQuestion` in `server/db.js` | `tests/server-db-save-question-test.mjs` |
+| `has` in `src/engine/model-cache.js` | `tests/model-cache-has-test.mjs` |
+| the default `duration` of `mountTransport` in `src/electric/transport.js` | `tests/transport-duration-fallback-test.mjs` |
+| `relatedMaterialHtml`, `bindRelatedMaterial`, `sparkPulse` | `tests/related-material-html-test.mjs`, `tests/brand-spark-pulse-test.mjs` |
+
+So "pages and widgets" in the table now means the page scripts, the mascot, the canvas parts of `src/electric/*` and the
+dashboard, not the dialogs. Still open: `initialsOf` and `loadProfile` in `src/lib/account.js` (private; reached only
+through `mountAccountMenu`), the helpers inside `src/engine/nemotron.js` (`byScoreDesc`, `frameScores`, `boost`,
+`compress`), and the Stripe-calling functions in `server/billing/service.js`.
+
+Two practical notes when you run the steps above:
+- Some tests import a module with a query string (for example `src/lib/audio-store.js?case=1`) to get a fresh copy. The
+  coverage URL then ends in `?case=1`, so strip anything after `?` before reading the file or you get `ENOENT`.
+- In a sandbox where downloads from outside the package registry are blocked, `npm ci` can fail while installing
+  `onnxruntime-node` (its install script fetches binaries). `npm ci --ignore-scripts` installs everything the tests use.
+
 ## Caveats
 - "Called" is not "checked": a function can run in a test that asserts nothing about it. Use the list to find holes, not
   to prove coverage.

@@ -91,6 +91,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/details-pop-test.mjs` | The "Details" panel (src/lib/details-pop.js): builds an escaped definition list, toggles on its button, and closes on Escape or scroll. |
 | `tests/dialogs-add-recordings-test.mjs` | addRecordingsDialog (src/library/dialogs.js): the searchable list for adding recordings to a course: locked members, filter, pick count, load errors. |
 | `tests/dialogs-delete-toast-test.mjs` | confirmDeleteRecordings and toast (src/library/dialogs.js): the delete warning wording for one or many recordings, and the single reusable toast. |
+| `tests/dialogs-folder-picker-test.mjs` | folderPicker (src/library/dialogs.js): the course checklist for one or several recordings: add and remove, undo on failure, creating a course, onChange only on change. |
 | `tests/dialogs-make-confirm-test.mjs` | makeDialog and confirmDialog (src/library/dialogs.js): Esc, backdrop and Cancel all go through one dismiss that runs onClose exactly once. |
 | `tests/dialogs-prompt-test.mjs` | promptDialog (src/library/dialogs.js): resolves the trimmed text on submit, null when cancelled; an optional submit hook can reject and keep the dialog open. |
 | `tests/diarize-embed-clips-test.mjs` | embedClips (src/engine/diarize.js): voice fingerprints for stretches of audio, with small stand-ins for the feature extractor and the voice model (configureDiarizer hands them over). |
