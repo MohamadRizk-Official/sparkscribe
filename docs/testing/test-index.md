@@ -61,6 +61,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/brand-mark-parts-test.mjs` | The brand mark builder (src/lib/brand-markup.js): markSvg adds the gradient definitions only when asked, keeps the five bars with the bolt in the middle, and BRAND_HTM… |
 | `tests/brand-markup-test.mjs` | The shared brand markup (src/lib/brand-markup.js): markSvg, BRAND_HTML, MARK_HTML, LEGAL_HTML. |
 | `tests/brand-pulse-test.mjs` | sparkPulse (src/lib/brand.js): replays the logo's one-off pulse by toggling the "is-sparking" class, and clears it when the last bar's light animation ends. |
+| `tests/brand-spark-pulse-test.mjs` | The logo pulse (src/lib/brand.js): sparkPulse restarts the "is-sparking" class on every mark, and the last step of the animation removes it again. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
 | `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
 | `tests/captcha-widget-states-test.mjs` | The Turnstile widget wrapper (src/lib/captcha.js createCaptcha) with a site key, driven by a stand-in for Cloudflare's script (window.turnstile). |
@@ -88,6 +89,10 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ctc-letters-test.mjs` | lettersOf and the alignment settings in src/lib/ctc-align.js: which characters of a word reach the aligner. |
 | `tests/details-pop-outside-placement-test.mjs` | The "Details" panel (src/lib/details-pop.js): closing on a click outside it, and where it is placed near the edges of the window. |
 | `tests/details-pop-test.mjs` | The "Details" panel (src/lib/details-pop.js): builds an escaped definition list, toggles on its button, and closes on Escape or scroll. |
+| `tests/dialogs-add-recordings-test.mjs` | addRecordingsDialog (src/library/dialogs.js): the searchable list for adding recordings to a course: locked members, filter, pick count, load errors. |
+| `tests/dialogs-delete-toast-test.mjs` | confirmDeleteRecordings and toast (src/library/dialogs.js): the delete warning wording for one or many recordings, and the single reusable toast. |
+| `tests/dialogs-make-confirm-test.mjs` | makeDialog and confirmDialog (src/library/dialogs.js): Esc, backdrop and Cancel all go through one dismiss that runs onClose exactly once. |
+| `tests/dialogs-prompt-test.mjs` | promptDialog (src/library/dialogs.js): resolves the trimmed text on submit, null when cancelled; an optional submit hook can reject and keep the dialog open. |
 | `tests/diarize-embed-clips-test.mjs` | embedClips (src/engine/diarize.js): voice fingerprints for stretches of audio, with small stand-ins for the feature extractor and the voice model (configureDiarizer hands them over). |
 | `tests/diarize-energy-test.mjs` | Speech-energy helpers in src/engine/diarize.js: frameEnergy, energyRuns, subtract. |
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
@@ -155,6 +160,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/migrations-headers-test.mjs` | Migrations (read-only): every migration file has a 14-digit timestamp name, starts with a comment that says what it does, has a unique timestamp, holds at least one st… |
 | `tests/migrations-rls-test.mjs` | Migrations (read-only): every table created in the public schema has row-level security switched on somewhere in the migrations, and every table created in the private… |
 | `tests/mock-provider-test.mjs` | The local mock AI provider (server/ai/mock.js): deterministic output, deliberate bad items for the grounding checks, the grade verdicts, failure injection… |
+| `tests/model-cache-has-test.mjs` | chunkedCache(...).has (src/engine/model-cache.js): "stored already?" answered from the entry without reading it, and false when Cache Storage is broken. |
 | `tests/model-cache-part-size-test.mjs` | Model cache part size (src/engine/model-cache.js): large files are stored in parts that stay under Chromium's 256 MiB single-entry limit, so the 353 MiB Whisper encoder is cached instead of downloaded on every visit. |
 | `tests/model-cache-test.mjs` | The model-file cache (src/engine/model-cache.js) with a broken browser Cache Storage: lookups count as not cached and stores are skipped, never an error… |
 | `tests/module-docs-links-test.mjs` | docs/modules/: every `src/…`, `server/…` or `tests/…` path a module guide names must exist, and every guide must be linked from docs/modules/README.md. |
@@ -195,6 +201,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/recovery-guard-test.mjs` | Password-reset sessions (src/lib/recovery.js): endSession and guardRecovery, the parts that act on a session. |
 | `tests/recovery-session-test.mjs` | Password-reset sessions (src/lib/recovery.js): how old a reset session is, whether it is still fresh, and the one-tab, single-use hand-off of a reset link. |
 | `tests/related-material-brand-test.mjs` | "Add related material" row (src/lib/related-material.js) and the logo pulse (src/lib/brand.js), with small stand-ins for the page. |
+| `tests/related-material-html-test.mjs` | The "Add related material" row (src/lib/related-material.js): the markup for both modes, and that every button in a root opens its "coming soon" panel. |
 | `tests/repo-layout-test.mjs` | Repository layout (read-only checks): migrations are named and ordered the way the database tools expect, every function named in vercel.json exists, every… |
 | `tests/reset-link-storage-test.mjs` | The password-reset link kept in this tab (src/lib/recovery.js keepResetLink / peekResetLink / takeResetLink / dropResetLink): stored in sessionStorage, readable until it is taken, single use, and ignored when too short, too old or unreadable. |
 | `tests/retrieve-bm25-excerpts-test.mjs` | Ask retrieval scoring and prompt lines (server/ai/retrieve.js): bm25, formatExcerpts, needsRetrieval, selectContext with no match. |
@@ -219,6 +226,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/seo-pricing-summary-test.mjs` | The build-time pricing text in scripts/seo.mjs, fed hand-made plans so every price and sentence can be checked: pricingDescription (the meta description), pricingStatic (the no-JavaScript summary inside #plans) and the offers in jsonLd. |
 | `tests/seo-test.mjs` | SEO guarantees (scripts/seo.mjs, public/robots.txt, public/sitemap.xml, the pages' <head>): every sitemap URL is a real, indexable page with its own… |
 | `tests/server-db-across-and-plan-test.mjs` | The parts of the server database store (server/db.js) that serve Thunder history, the ledger and the plan: activeAi, settleAi, entitlements, saveAcross, listAcross, acrossItemsFor, deleteAcross and transcriptionTitles. |
+| `tests/server-db-save-question-test.mjs` | saveQuestion (server/db.js): keeps an Ask answer in transcription_questions with its usage, and returns null instead of throwing when the database refuses. |
 | `tests/server-db-store-test.mjs` | The server's database store (server/db.js): insights and tools ("artifacts") bookkeeping, as requests to the database. |
 | `tests/service-constants-test.mjs` | Constants of the AI service (server/ai/service.js) and the retrieval budgets (server/ai/retrieve.js). |
 | `tests/service-grade-guards-test.mjs` | Short-answer grading guards (server/ai/service.js gradeShortAnswer): refused before any AI is called or any usage is reserved. |
@@ -235,6 +243,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-refs-tokenize-test.mjs` | tokenizeSpeakers (src/lib/speaker-refs.js): a model's written-out speaker mentions become {{S1}} tokens, but only where they plainly name a speaker. |
 | `tests/speaker-words-test.mjs` | Speaker labels after transcription (src/engine/speaker-words.js): lines keep their text; the checked speaker result relabels them, and splits a line at its… |
 | `tests/speaker-words-words-test.mjs` | wordsOf and the tuned constants in src/engine/speaker-words.js (the values were chosen on development recordings, so a change to them should be deliberate… |
+| `tests/speed-menu-test.mjs` | The playback speed menu (src/electric/speed-menu.js): the button shows the current speed, opens a menu of speeds, picking one applies it and closes the menu, keys move and close. |
 | `tests/split-sentences-test.mjs` | Sentence splitting and paragraph lookup in src/lib/breath.js: splitSentences and paragraphIndexAt. |
 | `tests/srs-readback-edges-test.mjs` | insights/srs.js: reading a stored schedule defensively, and the rating steps at the ends of the ladder. |
 | `tests/srs-schedule-test.mjs` | Flashcard spaced review (src/insights/srs.js) over a whole study history: the ladder is walked step by step, a lapse restarts it, and a full set stays… |
@@ -289,6 +298,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/transcripts-format-edges-test.mjs` | lib/transcripts.js display helpers and the .txt parser at their edges. |
 | `tests/transcripts-helpers-test.mjs` | Transcript helpers (src/lib/transcripts.js): duration text, language names, the .txt parser and the "sign in to save" stash. |
 | `tests/transport-controls-test.mjs` | The saved-recording audio transport (src/electric/transport.js: mountTransport). |
+| `tests/transport-duration-fallback-test.mjs` | The transport's length (src/electric/transport.js): the audio duration when real, else the page's own length, else 0. |
 | `tests/transport-keyboard-test.mjs` | Keyboard shortcuts of the saved-recording transport (src/electric/transport.js): space plays/pauses, arrows jump five seconds, M mutes. |
 | `tests/unseen-names-edges-test.mjs` | unseenNames (server/ai/studymap.js): finds names in a written item that the transcript never contains, so the item can carry a "spelled differently in the transcript" caution. |
 | `tests/usage-cost-test.mjs` | AI cost estimate (server/ai/usage.js estimateCost): per-model prices, cache rates, Haiku long-prompt tier, unknown models. |
