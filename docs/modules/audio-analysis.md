@@ -29,3 +29,13 @@ clippedPercent and speechPercent.
 
 Returns `{ dcRemoved, highpassHz, gainDb }`. There is deliberately no denoising or spectral subtraction, because it
 can smear consonants and make Whisper worse.
+
+## The tiers, as tested
+`tests/audio-quality-tiers-test.mjs` builds tones in bursts with a known speech level, background level and clipping, and pins:
+- **The worst problem sets the rating.** Problems are listed together; a "fair" problem next to a "difficult" one gives
+  "difficult" and both appear in `issues`.
+- **A flat top needs two samples in a row.** A recording with only isolated full-scale samples is not reported as clipping.
+- **Clipping disturbs the other measurements.** Many full-scale samples raise the measured background, so a heavily
+  clipped recording usually also shows noise and "very little speech" issues; read the whole `issues` list, not one line.
+- **Gain limits.** Very quiet speech is lifted by no more than +24 dB; loud speech is lowered by no more than 6 dB. After
+  `preprocess`, no sample is beyond full scale and none is `NaN`, even when the input had full-scale spikes.
