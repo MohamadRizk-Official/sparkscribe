@@ -15,3 +15,14 @@ For model files the app loads itself (not through transformers.js), such as the 
 without reading it into memory. Used during "Get ready".
 
 If `caches` does not exist (plain Node), the cache is skipped and every call downloads and verifies.
+
+## Cache cases, as tested
+`tests/fetch-model-cache-test.mjs` runs `cachedModel` against a Cache Storage stand-in and pins these cases:
+| situation | result |
+|---|---|
+| first load | one download, then the file is stored |
+| second load | served from the cache, no request |
+| cached copy fails the checksum | downloaded again; the good copy **replaces** the damaged one |
+| download fails the checksum | throws `model file <name> did not match its checksum`; nothing is stored |
+| the cache throws on lookup | treated as a miss: the file is downloaded |
+| the cache throws on store (quota) | ignored: the file is returned, just not kept |
