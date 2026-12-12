@@ -39,3 +39,14 @@ New questions on the same ideas for a learner who got some wrong ([focus-review.
 - One write call and one check call; a repaired question gets one more re-check.
 - If the check call throws, **nothing** is returned (an empty list): unchecked choices are never shipped.
 - Every returned question carries `followup: true`.
+
+## The re-check of a repaired item, as tested
+`tests/study-recheck-paths-test.mjs` follows one flashcard that the first check re-words (`fixed_question`):
+1. The repaired card is sent for **one** more check (`<tool>:recheck`), which accepts no further fixes.
+2. Confirmed by the re-check → shipped with its new wording.
+3. The re-check throws, comes back with no verdict for the card, or finds it unsupported → the repaired card is **not**
+   shipped and is counted in `quality.recheck_dropped`. Cards the first check left alone are unaffected.
+4. The re-check only runs if less than 240 seconds have passed since the request started (the first check is skipped
+   from 200 seconds on). If the first check took the time up, the re-check is not even attempted and the repaired card is
+   dropped rather than shipped unchecked.
+A failed re-check logs `[study] recheck failed: …`, so that line in a test's output is expected.
