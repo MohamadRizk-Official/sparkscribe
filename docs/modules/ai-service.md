@@ -78,3 +78,14 @@ cannot be turned into a large, general-purpose prompt.
 
 Speakers in Create tools are shown to the model as codes (`S1`, `S2`, …) and it writes `{{S1}}`; the page shows each
 speaker's current name, so renaming a speaker later needs no new generation.
+
+## Long recordings: parts and a merge call
+`tests/long-recording-parts-test.mjs` reads the calls from the usage log to pin the shape of `analyze()`:
+- A transcript that fits in one part (`PART_TOKENS` = 80 000 estimated tokens, about 256 000 characters) takes **one** call.
+- A longer one is split into consecutive parts of whole lines; each part is analysed with a note saying which part of how
+  many it is, then **one more call** merges the partial results (it uses the `reduce` task settings and is logged as
+  `<task>:merge`). Two parts therefore make three calls, in that order.
+- All the calls are metered under the one action (`notes:meeting` for meeting notes), so a long recording is one reservation
+  against the user's allowance, settled once with the summed tokens.
+- The line numbers in partial results keep referring to the full transcript, so grounding checks the merged result against
+  the whole recording.
