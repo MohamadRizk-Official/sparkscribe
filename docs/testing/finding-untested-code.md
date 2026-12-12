@@ -76,6 +76,7 @@ Two practical notes when you run the steps above:
   `onnxruntime-node` (its install script fetches binaries). `npm ci --ignore-scripts` installs everything the tests use.
 
 ## Caveats
+- For branches inside a function that was called, see [block-coverage.md](block-coverage.md).
 - "Called" is not "checked": a function can run in a test that asserts nothing about it. Use the list to find holes, not
   to prove coverage.
 - Branches inside a function are not shown. V8 can report them (`ranges` with `count: 0`), but mapping offsets back to
