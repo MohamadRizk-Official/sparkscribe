@@ -38,3 +38,16 @@ An Ask answer is stored as plain text with no table, so its codes follow each li
 - `renderAskSpeakers(text, segments)`: swaps the codes and hides an unfinished `{{S` at the end of streaming text.
 
 Cross-recording answers use the same codes scoped to a recording: [across-refs.md](across-refs.md).
+
+## Resolver details, as tested
+`tests/speaker-resolver-votes-test.mjs` pins how `speakerResolver` and `resolveContent` choose names:
+- **Majority wins.** The name carried by most of a code's stored lines is used; renaming two of five lines does not change
+  it, renaming three does.
+- **`Unknown` never beats a real name.** One real name wins over any number of lines that went back to `Unknown`; only when
+  every line is `Unknown` does the code read "an unidentified speaker".
+- **Fallbacks.** Lines that no longer exist (or no transcript at all) give the name stored with the result; a code that is
+  not in the table, or no table at all, gives "a speaker".
+- **A resolver is a snapshot.** It reads the transcript once, when it is made, and remembers each code after the first
+  lookup. Edit the transcript afterwards and make a new resolver.
+- `resolveContent` replaces codes in every string of a stored result, including inside lists, but copies `speakers` and
+  `basis` as they are, leaves numbers and line references alone, and never modifies the stored result.
