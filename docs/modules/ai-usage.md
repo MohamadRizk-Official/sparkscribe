@@ -28,3 +28,10 @@ One meter per user action (for example "generate the notes").
 
 ## Local file
 `AI_USAGE_LOG=<file>` also appends the lines to a file. It is ignored when `VERCEL` is set, and a write error never breaks a request.
+
+### What the log file holds
+Pinned by `tests/usage-log-file-test.mjs`:
+- One JSON line per metered call, in the order the calls were made, each ending in a newline, so the file can be read line by line (`jq -c .`). The same line is still printed to the console.
+- Lines from later actions are **appended**; the file is never replaced. A refused action (`refused(reason)`) is appended like any other line, with `refused` set and zero tokens.
+- With `VERCEL` set the file is left alone, even if `AI_USAGE_LOG` is set.
+- A path that cannot be written (for example a folder that does not exist) is skipped without an error or a file.
