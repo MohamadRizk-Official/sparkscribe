@@ -24,3 +24,17 @@ internal headers are removed from the returned `Response`, which gets a correct 
 `chunkedCache()` wraps the real cache so a broken Cache Storage (damaged profile, full disk) never fails a
 transcription: a failed `match` counts as "not cached", a failed `put` is skipped, a failed `has` returns `false`.
 `has` looks only at the entry or its small index; nothing is read into memory.
+
+## Damage and boundaries, as tested
+`tests/model-cache-parts-damage-test.mjs` uses a part size of four bytes so every case is small:
+- **Every kind of damage is a miss, never wrong bytes.** A part that is missing, a part of the wrong length (the joined size
+  no longer equals the recorded size), an index whose parts have all gone, and a file that was never stored all return
+  "not cached", so the file is simply downloaded again.
+- **Size boundaries.** A file that declares a length within one part, and a file of exactly one part with no declared
+  length, are stored as a single entry. One byte more needs two parts plus the index.
+- **Order of writes.** The parts are written first and the index last, so a half-written set is never matched. Storing a
+  file again deletes the old index first, then writes the new set.
+- **The joined file** is a normal 200 response with its real `content-length`, the other stored headers (such as
+  `content-type`), and no bookkeeping headers.
+- A request object with a `url` is accepted as well as a URL string, and a URL that already has a query keeps it
+  (`…?v=2&sparkscribe-part=0`).
