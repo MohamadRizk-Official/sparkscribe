@@ -21,3 +21,14 @@ Display preferences from Settings → Preferences: the mascot and Appearance. Co
 is applied locally with `sync: false` (so it does not write back). Invalid account values are ignored.
 
 These are display preferences only: nothing private and nothing billing-related.
+
+## Account sync, as tested
+`tests/prefs-account-sync-test.mjs` runs the signed-in path against an auth-server stand-in:
+- Signed out, a choice is kept in this browser only and nothing is sent.
+- Signed in, a choice is also saved to the account's user metadata, under `sparkscribe_mascot` for the mascot and
+  `sparkscribe_theme` for appearance (two separate keys, two separate updates).
+- Choosing the value the account already holds sends nothing.
+- `sync: false` and an unknown mode never reach the account.
+- A failing account update does not throw and does not undo the local choice; the preference stays saved in this browser.
+- A test that creates the real Supabase client must end with `process.exit(0)`, or Node keeps waiting on the client's
+  timers (see [../testing/stand-ins.md](../testing/stand-ins.md)).
