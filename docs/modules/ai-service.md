@@ -89,3 +89,12 @@ speaker's current name, so renaming a speaker later needs no new generation.
   against the user's allowance, settled once with the summed tokens.
 - The line numbers in partial results keep referring to the full transcript, so grounding checks the merged result against
   the whole recording.
+
+## Lecture insights: exam points that are only "worth reviewing"
+For recording type `lecture`, the insights result has `exam_points`. After grounding, each exam point is checked with
+`examBacked`: it stays an exam point only if its quoted words, or the transcript line it points at, contain exam wording
+(`EXAM_RE`: exam, midterm, quiz, test, assignment, homework, "will be on", "important for", …). A point that only says
+"this is important" or "remember that" is **moved** to `worth_reviewing`, keeping its `text` and `refs` and nothing else.
+Each move counts as a dropped item in the usage log (`droppedItems`, and `groundingPassed: false`), because the model
+claimed more than the recording said. Other recording types have neither list. Pinned by
+`tests/lecture-insights-exam-demotion-test.mjs`.
