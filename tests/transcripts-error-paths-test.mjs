@@ -1,6 +1,6 @@
 // What the saved-transcript calls do when the database says no (src/lib/transcripts.js): every call throws the database's
 // own error so the page can show it, an empty answer from an update or delete means "not yours or already gone" and says so,
-// and a failed delete leaves this device's audio copy alone.
+// and a delete the database refuses throws instead of reporting success.
 // Supabase is "configured" with a made-up address through a Node module hook; fetch is the database stand-in.
 import assert from 'node:assert/strict';
 import { register } from 'node:module';
