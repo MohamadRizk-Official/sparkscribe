@@ -140,6 +140,19 @@ objects with the same shape:
 | `tests/cloudflare-worker-test.mjs` | the Cloudflare Worker's request and response adapter |
 | `tests/across-status-test.mjs` | the across-recordings status, with a stand-in database |
 
+## Four small habits that keep these tests reliable
+- **End a test that creates the real Supabase client with `process.exit(0)`.** The client keeps timers open (token refresh),
+  so Node waits instead of exiting after the last check. `tests/account-session-configured-test.mjs` and
+  `tests/prefs-account-sync-test.mjs` do this; without it `npm test` hangs on the test.
+- **Capture the usage log instead of letting it print.** `server/ai/usage.js` writes `[ai-usage] {json}` lines with
+  `console.log`. Replace `console.log` for the duration of the run, parse the lines that start with `[ai-usage] `, and
+  restore it in a `finally`. The lines are also the cheapest way to count model calls (`tests/long-recording-parts-test.mjs`).
+- **Move the clock by replacing `Date.now`, and put it back.** Code that gives up after a time budget (the study checks stop
+  at 200 and 240 seconds) can be tested without waiting: start the run with an old `started`, or let the scripted `call`
+  swap in a later `Date.now` and restore it afterwards (`tests/study-recheck-paths-test.mjs`).
+- **Silence expected warnings.** Production code logs `console.warn` for failures it recovers from (`[study] recheck
+  failed`). Replace `console.warn` with an empty function in the test and restore it, so a green run has no alarming output.
+
 See also [indexeddb-stand-in.md](indexeddb-stand-in.md) for the in-memory IndexedDB used by `tests/audio-store-idb-test.mjs`.
 
 See also [scripted-ai.md](scripted-ai.md) for scripting the AI `call` used by the study and notes code.
