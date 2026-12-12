@@ -28,3 +28,12 @@ source the server uses.
 | `durationText(seconds)` | `less than a minute`, `8 minutes`, `1 hour 5 minutes` |
 | `dateText(iso)` | month and day in **UTC**, because resets happen at 00:00 UTC |
 | `usageLevel(used, total)` | `ok`, `warn` from 80%, `high` from 95% |
+
+## The plan request, as tested
+`tests/billing-load-plans-configured-test.mjs` runs `loadPlans()` with accounts switched on and a database stand-in:
+- One `GET` on `billing_plans`, `tier` not null, ordered by `tier` ascending, selecting the key, name, prices (monthly, yearly,
+  introductory), allowance, interval and features.
+- Each row becomes a plan: no feature list becomes `[]`; no `intro_price_cents` means `intro: null`; an introductory price
+  with no length defaults to **1 month**; an introductory price of `0` is still an introductory price.
+- The list is kept for the page (a second call makes no request). A failed request rejects and is **not** kept, so the
+  next call asks again.
