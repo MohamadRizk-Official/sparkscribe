@@ -17,3 +17,19 @@ The transcript's words never read exactly like the aligner's (different models, 
 ## `sentenceOnsets(sentences, timed)` → `[seconds | null, …]`
 
 One start per sentence: the start of its first matched word. If its first words were not matched, the next matched word's start is used, moved earlier by 0.25 s for each word skipped. A sentence with no matched word, or no timed words at all, gives `null`.
+
+## Worked examples of the word map
+Checked by `tests/align-words-onset-backoff-test.mjs`. `alignWords` returns one number per text word: the index of the
+timed word it was matched with, or `-1`.
+
+| text words | timed words | result |
+|---|---|---|
+| `Hello,` `World!` | `hello` `world` | `[0, 1]` (case and punctuation are ignored) |
+| `a` `b` `c` | `a` `x` `b` `c` | `[0, 2, 3]` (an extra timed word is skipped) |
+| `a` `x` `b` | `a` `b` | `[0, -1, 1]` (a text word with no counterpart gets `-1`) |
+| `a` `b` | none | `[-1, -1]` |
+| none | any | `[]` |
+
+Matches never cross: the positions that are found only ever increase. For a sentence whose first word was not matched,
+`sentenceOnsets` takes the next matched word's start and moves it 0.25 s earlier for each word skipped, so a sentence
+whose single leading word is unmatched, followed by a word timed at 10 s, starts at 9.75 s.
