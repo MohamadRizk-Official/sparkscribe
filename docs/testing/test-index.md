@@ -67,6 +67,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/brand-pulse-test.mjs` | sparkPulse (src/lib/brand.js): replays the logo's one-off pulse by toggling the "is-sparking" class, and clears it when the last bar's light animation ends. |
 | `tests/brand-spark-pulse-test.mjs` | The logo pulse (src/lib/brand.js): sparkPulse restarts the "is-sparking" class on every mark, and the last step of the animation removes it again. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
+| `tests/captcha-script-load-test.mjs` | Loading Cloudflare's Turnstile script (src/lib/captcha.js): the page adds one <script>, a failed load leaves the widget |
 | `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
 | `tests/captcha-widget-states-test.mjs` | The Turnstile widget wrapper (src/lib/captcha.js createCaptcha) with a site key, driven by a stand-in for Cloudflare's script (window.turnstile). |
 | `tests/card-counts-test.mjs` | How many cards / questions a tool asks for: cardCount (server/ai/tools.js) and quizQuestionCount (src/lib/tool-settings.js). |
@@ -245,6 +246,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/server-db-save-question-test.mjs` | saveQuestion (server/db.js): keeps an Ask answer in transcription_questions with its usage, and returns null instead of throwing when the database refuses. |
 | `tests/server-db-store-test.mjs` | The server's database store (server/db.js): insights and tools ("artifacts") bookkeeping, as requests to the database. |
 | `tests/service-constants-test.mjs` | Constants of the AI service (server/ai/service.js) and the retrieval budgets (server/ai/retrieve.js). |
+| `tests/service-detailed-summary-test.mjs` | generate() in server/ai/service.js for a detailed summary, with the in-memory store and the mock provider: sections are grounded and kept in order, the speaker table is added, a second request is served from storage, and bad requests are refused with their codes. |
 | `tests/service-grade-guards-test.mjs` | Short-answer grading guards (server/ai/service.js gradeShortAnswer): refused before any AI is called or any usage is reserved. |
 | `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
