@@ -150,6 +150,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/legal-guard-test.mjs` | The legal pages are published final (scripts/build-legal.mjs --final), and a production build refuses draft pages (vite.config.js legal-final-guard):… |
 | `tests/library-data-calls-test.mjs` | Library data calls (src/lib/library.js): the requests sent to the database and how replies are shaped. |
 | `tests/library-delete-calls-test.mjs` | Library deletes and "recently opened" (src/lib/library.js): deleteTranscripts, markOpened and deleteFolder. |
+| `tests/library-folder-errors-test.mjs` | Course (folder) writes in src/lib/library.js: names are trimmed before they are sent, the duplicate-name and length errors get friendly messages on create and rename alike, and any other database error is passed on unchanged. |
 | `tests/library-helpers-test.mjs` | Library helpers (src/lib/library.js): search-snippet highlighting (must stay HTML-safe) and the hours text. |
 | `tests/local-grade-test.mjs` | Instant short-answer checking in the browser (src/insights/tools.js localGrade, shortAnswerCorrect): the same words ignoring case, punctuation, filler… |
 | `tests/long-recording-parts-test.mjs` | Very long recordings (server/ai/service.js analyze): a transcript too big for one prompt is analysed part by part and the partial results are merged in one more call, while a short one needs a single call. |
