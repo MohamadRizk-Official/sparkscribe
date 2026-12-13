@@ -32,6 +32,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-token-variants-test.mjs` | tokenizeAcross, renderAcross and renderAcrossStreaming (src/lib/across-refs.js): the spellings of a recording or speaker reference that become {{R1}} tokens, reference… |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
+| `tests/align-words-onset-backoff-test.mjs` | alignWords / sentenceOnsets (lib/align-words.js): empty inputs, punctuation-insensitive matching and the per-word back-off for a sentence whose first words are unmatched. |
 | `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |
 | `tests/answer-claim-before-test.mjs` | claimBefore (src/insights/answer-format.js): the claim a citation marker supports is the last sentence of its block before the marker. |
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
@@ -84,6 +85,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/continuation-pairs-test.mjs` | continuationMarks (src/lib/continuation.js), which pairs of lines count as one sentence cut by a speaker change: the timing gap, the same speaker, the end of the first line and the start of the second. |
 | `tests/continuation-test.mjs` | "…" at a speaker change inside a sentence (src/lib/continuation.js): only the display is marked, words untouched. |
 | `tests/course-tone-edges-test.mjs` | courseTone (src/lib/course-tone.js): a course's accent colour, derived from its id. |
+| `tests/course-tone-palette-test.mjs` | courseTone (lib/course-tone.js): always one of the five palette names, the same for the same id, and spread over the palette. |
 | `tests/course-tone-spread-test.mjs` | courseTone (src/lib/course-tone.js): a course's colour comes from its id alone, so it is the same on every page, always one of the five Electric tones, and different courses do not all land on one colour. |
 | `tests/course-tone-test.mjs` | A course's accent colour (src/lib/course-tone.js): stable, one of five palette tones. |
 | `tests/csp-policy-test.mjs` | The Content-Security-Policy-Report-Only header in vercel.json: it reports (does not block) and locks down the parts that are never needed: plugins, framing, base URL changes and foreign form targets. |
@@ -157,6 +159,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/mascot-motion-test.mjs` | Mascot pose maths (src/mascot/motion.js): channels, pose/mirror/lerpPose, smoothstep, support height. |
 | `tests/merge-boundary-words-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap): what counts as overlap and what does not. |
 | `tests/merge-edges-test.mjs` | Edge cases of engine/merge.js mergeOverlap: empty sides, punctuation/case, fuzzy match, cut-off word, maxWords. |
+| `tests/merge-normalisation-test.mjs` | mergeOverlap (engine/merge.js): how words are compared at the seam (case, punctuation, accents), the maxWords limit and the trimming of the outputs. |
 | `tests/merge-overlap-rules-test.mjs` | mergeOverlap (src/engine/merge.js), the rules for what counts as a repeated overlap: how many words, case and punctuation, a short single word, and a word cut off at the chunk boundary. |
 | `tests/merge-overlap-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap). |
 | `tests/metrics-normalize-test.mjs` | Text normalisation for the accuracy metrics (src/lib/metrics.js normalizeText, words). |
