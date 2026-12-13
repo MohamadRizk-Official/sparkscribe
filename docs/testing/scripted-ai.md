@@ -45,3 +45,20 @@ A concept in `map.concepts` needs `id`, `topic`, `name`, `summary`, `importance`
   recomputed from the items that survived the checks.
 - After 200 seconds (`started` older than that) the check is skipped, so a test that passes an old `started` expects
   `verify_skipped` and no `:verify` call.
+
+## The local mock provider's small tasks
+Not every test needs a hand-written `call`. With `AI_PROVIDER=mock` (never honoured when `VERCEL_ENV=production`),
+`server/ai/mock.js` answers each task deterministically from the transcript lines in the prompt (`[1] 0:05 Alice: …`).
+The same prompt always gives the same answer. Several answers contain a **planted flaw**, so the validators and grounding
+checks always have something to reject. `tests/mock-provider-task-shapes-test.mjs` pins the small ones:
+
+| task | what the mock returns | planted flaw |
+|---|---|---|
+| `definitions` | one definition from line 2 | none: the evidence is a sentence that was said |
+| `exam_points` | one explicit exam claim, no "worth reviewing" | the evidence has no exam wording, so the exam check must reject it |
+| `meeting_recap` | an overview starting `[Mock]`, one topic, every other list empty | the topic starts at line `99999`, which does not exist |
+| `action_plan` | two tasks: one open with no owner, one completed in the recording and owned by the first speaker | none |
+| `study_guide` | overview, one topic, one concept, definitions, one process, one exam item | a second definition whose evidence nobody said, a one-step process, and an exam claim without exam words |
+
+The larger tasks (`overview`, quiz, flashcards, the grade verdicts, failure injection, streaming) are in
+`tests/mock-provider-test.mjs`.
