@@ -345,4 +345,5 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/voice-guard-test.mjs` | The same-voice check on the combined speaker result (src/engine/voice-guard.js): which stretches are fingerprinted, average voices, merging two names for… |
 | `tests/web-manifest-test.mjs` | public/site.webmanifest: the installable-app description is valid JSON, points at real files and is linked from the pages. |
 | `tests/whisper-control-test.mjs` | WhisperControl and TokenLogprobRecorder (src/engine/decoding.js) driven by hand-made logits: forced language/task tokens, the no-speech probability, token… |
+| `tests/whisper-timestamp-rules-test.mjs` | WhisperControl in timestamp mode (src/engine/decoding.js, timestampRules). |
 | `tests/word-timing-test.mjs` | timeClip (src/engine/word-timing.js): word times for a transcript line from a speech model's letter scores, with the model and processor replaced by small… |
