@@ -288,6 +288,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/stripe-permissions-helpers-test.mjs` | Small helpers of the Stripe key checker (scripts/stripe-permissions.mjs): isAuthError, classifyExcess, clean, report, reportExcess. |
 | `tests/stripe-permissions-test.mjs` | scripts/stripe-permissions.mjs: how Stripe's answers are read, with fake clients (no network, no Stripe account). |
 | `tests/stripe-webhook-guards-test.mjs` | POST /api/stripe-webhook (api/stripe-webhook.js): what it refuses before any event is handled. |
+| `tests/stripe-webhook-signed-test.mjs` | POST /api/stripe-webhook (api/stripe-webhook.js) with a correctly signed, fresh event. |
 | `tests/study-attribution-coverage-test.mjs` | Study item guards in server/ai/study.js: sameQuestion, restates, uncoveredConcepts, keepsAttribution, inheritRefs. |
 | `tests/study-fill-test.mjs` | fillInstructions and speakerNote (server/ai/study.js): the prompt that asks for one flashcard or question per concept that has none yet, and the speaker… |
 | `tests/study-helpers-test.mjs` | Small study-engine helpers (server/ai/study.js) not covered in study-test.mjs: contentWords, lecturerWord, sameQuestion, uncoveredConcepts, inheritRefs,… |
