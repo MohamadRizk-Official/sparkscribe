@@ -41,3 +41,16 @@ smoothing). Results are sorted by start time and then by speaker label. Overlapp
 
 Speaker labels are `S0`…`S7`: the model's own slots, not names. Mapping to "Speaker 1, Speaker 2…" and merging with the
 first model happens afterwards.
+
+## How big one `step` call gets (long recordings)
+Measured with stand-in sessions on a 300 s recording (3 750 encoder frames, 12 `step` calls): the rows given to `step`
+were 380, 684, 684 … 684, then 654 and 314 for the last two chunks. After the first chunk the input is always the same
+size, which is the sum of the pieces in section 3: **264** cached frames + **40** frames in the FIFO + a **340**-frame
+chunk + **40** frames of right context = 684. So the cost of one call, and the memory it needs, do not grow with the
+length of the recording; only the number of calls does (one per 340 frames, about 27.2 s of audio).
+
+Only the logits of the chunk's own 340 frames are kept (`cached.length` rows are skipped at the front), and they are
+written in order at their own offset, so a segment's time depends on the frame number alone, not on what the cache
+held. `tests/nemotron-long-recording-test.mjs` checks this with embeddings that carry their own frame number: speech
+over frames 200–599 comes out as 16.00–48.00 s even though that stretch spans two chunks and the second chunk's input
+starts with compressed cache rows.
