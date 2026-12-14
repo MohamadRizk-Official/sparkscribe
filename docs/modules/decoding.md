@@ -49,3 +49,23 @@ Records the average log-probability of the tokens the model **chose** (the refer
 zlib-style ratio `utf-8 bytes / deflated bytes`. Whisper's reference treats `> 2.4` as repetitive hallucination
 ("the the the...") and retries. Text under 20 bytes returns `1`, and so does a browser without `CompressionStream`
 (Safari before 16.4): the extra retry signal is skipped instead of failing the run.
+
+## Timestamp grammar, worked through
+`WhisperControl.timestampRules` works on token ids. Timestamp tokens start at `timestamps.begin`; the one at
+`begin + n` means n × 20 ms into the clip, and `maxIndex[row]` is the last one inside this clip's real audio (a 2 s clip
+has `maxIndex` 100). What is possible after each kind of history, for a 2 s clip with `maxInitialIndex` 50:
+
+| tokens so far | what can come next |
+|---|---|
+| nothing | a timestamp from index 0 to 50 (no later than the first second, and never later than the clip's own end); `<|notimestamps|>` and the end are impossible |
+| `[ts 5]` | text or the end only (a lone timestamp is a segment start, not a pair) |
+| `[ts 5, text, text]` | a timestamp above 5 (a segment may not end where, or before, it started), or more text |
+| `[ts 10, text, ts 20]` | the end, or a timestamp from 20 up (the next segment may start where the last ended) |
+| `[ts 10, text, ts 75]` or later | only the end: a segment that closes within 25 steps (0.5 s) of the end of the audio finishes the clip |
+
+The last rule is what stops Whisper from starting a new, invented segment in the silence after the speech; the first
+three are OpenAI's. Two details that are easy to miss: the final "timestamp wins if it is more likely than any single
+text token" rule compares the **total** probability of all allowed timestamps with the single best text token, so with
+nothing preferred (equal logits) a timestamp is chosen after a closed segment rather than the end token; the end token
+only wins when the model clearly prefers it. And the text budget counts text tokens only, so timestamps in between do not
+use it up. All of this is checked in `tests/whisper-timestamp-rules-test.mjs`.
