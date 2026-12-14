@@ -51,6 +51,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/audio-store-idb-test.mjs` | Audio kept on this device (src/lib/audio-store.js): saving, reading, enriching, moving and deleting recordings. |
 | `tests/audio-store-test.mjs` | Local audio store helpers (src/lib/audio-store.js): the byte formatter and the keep-audio preference. |
 | `tests/best-excerpt-window-test.mjs` | The passage shown under a cited source (src/insights/answer-format.js bestExcerpt): which sentence of a long transcript line is picked for a claim, how the window grows around it, where "…" marks the cuts, and the word-boundary cut for one very long sentence. |
+| `tests/billing-api-flow-test.mjs` | POST /api/billing (api/billing.js) after sign-in, end to end with stand-ins. |
 | `tests/billing-authorize-test.mjs` | authorize() (server/billing/service.js): may this user start transcribing a recording of N seconds? The database answer (billing_status) and the plan catalogue are stand-ins; Stripe is never reached. |
 | `tests/billing-boundaries-test.mjs` | lib/billing.js display helpers at their boundaries: allowance labels, usage text, durations and usage level. |
 | `tests/billing-client-calls-test.mjs` | Billing calls from the browser (src/lib/billing.js): what is sent to /api/billing, how errors read, and the plan helpers. |
