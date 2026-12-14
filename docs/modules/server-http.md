@@ -20,3 +20,10 @@ Small helpers shared by every API function; they behave the same on Vercel Node 
 4. Supabase Auth verifies the token (`getUser`); failure is `401` "Your session has expired. Sign in again."
 5. A password-reset session (`isRecoveryToken`) is refused with `403 recovery_session`: it exists only to choose a new password.
 6. Returns `{ user: { id }, db }`, where `db` queries **as that user**, so row-level security decides what exists for them.
+
+## `readJson` limits, exactly
+Checked by `tests/http-test.mjs` and `tests/http-read-json-boundaries-test.mjs`.
+- The limit is 16 KB counted in characters: a body of exactly 16,384 characters is accepted and one more gets `413` (code `bad_request`). It is the same whether the platform already parsed the body (the size of its JSON text is measured), handed over a string or a `Buffer`, or the body is read from the stream.
+- An empty string, or a stream with no data, is `{}`. A `Buffer` is read as JSON text. A body already parsed into an object or array is returned as it is.
+- A body that is not JSON, or that is cut off half-way, is `400` with the message "Invalid request." and code `bad_request`. A body that arrives in pieces is joined before it is parsed.
+- `deploymentOrigin`: outside production it uses the branch address when there is one and otherwise the deployment address (`VERCEL_URL`); in production without `VERCEL_PROJECT_PRODUCTION_URL` it returns `null` rather than guessing.

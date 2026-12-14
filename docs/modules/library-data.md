@@ -35,3 +35,10 @@ Errors from Supabase are thrown as they are (`raise`), except the folder ones be
 - `PAGE_SIZE = 24`, `SEARCH_PAGE_SIZE = 10`.
 
 Tests: `tests/library-helpers-test.mjs` (the display helpers). The data calls need a Supabase project and are not exercised by `npm test`.
+
+## Course writes: what is sent and what comes back
+Checked by `tests/library-data-calls-test.mjs` and `tests/library-folder-errors-test.mjs`.
+- `createFolder` sends `POST /rest/v1/folders` with the trimmed name and returns the new course with `count: 0`. A missing name is sent as an empty string, so the database (not the browser) refuses it.
+- `renameFolder` sends a `PATCH` with the trimmed name, filtered to that one course id.
+- Both turn error `23505` into "You already have a course with that name." and `23514` into "Course names need 1–80 characters." Any other database error is thrown as it came, with its code and message.
+- `deleteFolder` deletes only the course row; recordings are never deleted with a course.
