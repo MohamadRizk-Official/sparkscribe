@@ -69,6 +69,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/billing-load-plans-configured-test.mjs` | The plan list the browser shows (src/lib/billing.js loadPlans) with accounts switched on: one request for the four-tier lineup (retired plans left out, tier order), rows turned into plans with their introductory price, the answer kept for the page, and a failed request not kept so the next call tries again. |
 | `tests/billing-plan-change-test.mjs` | Existing subscribers in server/billing/service.js. |
 | `tests/billing-plans-lookup-test.mjs` | Plan catalogue and price -> plan lookup (server/billing/config.js: loadPlans, planForPrice, planAndIntervalForPrice, clearPlansCache). |
+| `tests/billing-relink-test.mjs` | handleEvent() (server/billing/service.js) for a subscription whose Stripe customer the database does not know (unknown_customer). |
 | `tests/billing-service-guards-test.mjs` | Billing service guards (server/billing/service.js): getStatus, createCheckout, createPortal and scheduledChange refuse or return early BEFORE any Stripe call. |
 | `tests/billing-webhook-sync-test.mjs` | handleEvent() (server/billing/service.js), the paths that read Stripe and write the account. |
 | `tests/brand-mark-parts-test.mjs` | The brand mark builder (src/lib/brand-markup.js): markSvg adds the gradient definitions only when asked, keeps the five bars with the bolt in the middle, and BRAND_HTM… |
