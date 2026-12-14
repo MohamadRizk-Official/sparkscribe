@@ -295,6 +295,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/study-recheck-paths-test.mjs` | The second check of a repaired item in studyItems (server/ai/studyrun.js, flashcards): a card the first check re-words is checked once more; it ships only if that re-check confirms it. |
 | `tests/study-schemas-strict-test.mjs` | The schemas the study engines and the Create tools hand to the model (server/ai/study.js, studymap.js, tools.js) are strict: every object lists all its… |
 | `tests/study-shuffle-truefalse-test.mjs` | Study helpers in server/ai/study.js: shuffle (deterministic), shuffledKeys (balanced), pickTrueFalse (chooses the version asked). |
+| `tests/study-spares-trim-test.mjs` | studyItems (server/ai/studyrun.js, flashcards). |
 | `tests/study-test.mjs` | Study engine 2 checks (server/ai/study.js) and stable speaker references (src/lib/speaker-refs.js). |
 | `tests/study-true-false-test.mjs` | pickTrueFalse and shuffledKeys (server/ai/study.js): how true/false questions get their answer after the model has written each one TRUE with a false_statement. |
 | `tests/study-validate-quiz-test.mjs` | Quiz validation (server/ai/study.js validateQuiz): which model-written questions are kept, fixed or dropped, and why. |
