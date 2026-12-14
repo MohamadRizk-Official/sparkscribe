@@ -193,6 +193,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/nemotron-diarize-stub-test.mjs` | nemotronDiarize (src/engine/nemotron.js) with stand-in ONNX sessions: turns per-frame speaker logits into {start, end, speaker} segments (sigmoid > 0.5 per… |
 | `tests/nemotron-features-test.mjs` | Nemotron front end (src/engine/nemotron.js nemotronFeatures): frame count, log floor and where a tone's energy lands. |
 | `tests/nemotron-files-test.mjs` | Which second-model files a device uses (src/engine/nemotron-files.js): half precision first on GPUs that can run it, full precision only with plenty of… |
+| `tests/nemotron-long-recording-test.mjs` | nemotronDiarize (src/engine/nemotron.js) on a recording longer than one chunk (340 encoder frames, 27.2 s). |
 | `tests/nemotron-pinned-test.mjs` | The second speaker model's pinned download list (src/engine/nemotron-files.js): every file has a SHA-256 to check, the base URL is pinned to one commit (not… |
 | `tests/nemotron-step-choice-test.mjs` | Which second-model step file is used and fetched ahead (src/engine/nemotron-files.js): enoughMemory, nemotronGpuSteps and nemotronFilesFor for different devices, half-precision support and amounts of memory. |
 | `tests/notes-instructions-test.mjs` | notesInstructions and NOTE_TYPES (server/ai/prompts.js): the notes prompt for each kind of recording. |
