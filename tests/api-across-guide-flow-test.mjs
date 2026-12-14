@@ -55,7 +55,17 @@ ok(g.content.recurring === g.content.themes.filter((t) => t.recordings.length >=
 
 r = await call(across, { action: 'guide', ids, focus: 'anything else' });
 ok(r.json.item.content.focus === 'balanced', 'any focus other than "exam" is balanced');
-ok(await guides() === 2, 'history counts both saved guides');
+ok(await guides() === 2, 'history counts both saved guides ("g1" is not a UUID, so it is not used as the request id)');
+
+// ---- a request id that is a UUID saves once; anything else is replaced by a fresh id
+const rid = '33333333-3333-4333-8333-333333333333';
+const beforeDup = await guides();
+const d1 = (await call(across, { action: 'guide', ids, requestId: rid })).json.item;
+const d2 = (await call(across, { action: 'guide', ids, requestId: rid })).json.item;
+ok(d1.id === d2.id && await guides() === beforeDup + 1, 'the same UUID request id sent twice saves one guide and returns the same item id');
+const n1 = (await call(across, { action: 'guide', ids, requestId: 'not-a-uuid' })).json.item;
+const n2 = (await call(across, { action: 'guide', ids, requestId: 'not-a-uuid' })).json.item;
+ok(n1.id !== n2.id, 'a request id that is not a UUID is ignored: each call saves its own guide');
 
 // ---- the model fails: a plain, safe error, nothing saved
 const before = await guides();

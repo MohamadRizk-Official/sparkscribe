@@ -43,5 +43,6 @@ when it opens; without them the answer is `409 needs_maps` with the recordings s
 `summary`, `recordings`, a `comparison` only when it spans two or more recordings, and `sources` giving label, recording id, title,
 concept, line, start and `available`), `definitions`, `recurring` (the number of themes that span more than one recording) and `focus`.
 A failed model call is `502 ai_error` "The combined study guide couldn't be written. Try again." with the provider's own text never
-passed on, and nothing is saved, so the history count does not change. Each successful call saves a new guide: the same `requestId`
-sent twice does not return the first one (see `tests/api-across-guide-flow-test.mjs`).
+passed on, and nothing is saved, so the history count does not change. The `requestId` is used to save the result once, but only when it is a UUID: the same UUID sent twice saves one guide
+(the second request is not saved again and comes back with the first one's item `id`); anything else that is not a UUID is replaced by a fresh id, so each such
+call saves its own guide (see `tests/api-across-guide-flow-test.mjs`).
