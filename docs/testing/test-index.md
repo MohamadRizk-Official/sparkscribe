@@ -229,6 +229,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/prompts-instructions-test.mjs` | The instruction builders in server/ai/prompts.js: overviewInstructions, expandInstructions, gradeInstructions, and the fallback for an unknown recording type. |
 | `tests/prompts-schemas-test.mjs` | The structured-output schemas in server/ai/prompts.js: every recording type has an insight spec, and every schema is strict (all properties required, no… |
 | `tests/prompts-system-test.mjs` | The system prompts in server/ai/prompts.js: the transcript analyst and the Ask prompt both carry the shared "exact meaning" and speaker rules verbatim, and… |
+| `tests/provider-production-test.mjs` | getProvider (server/ai/provider.js) on a production deployment. |
 | `tests/provider-test.mjs` | Model selection (server/ai/provider.js): taskConfig and getProvider. |
 | `tests/quiet-point-test.mjs` | Finding the pause between two sentences that follow each other closely (src/lib/seek.js quietPoint): the quietest 10 ms step of the span, for float and 16-bit samples, and null when the span is too short or outside the audio. |
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
