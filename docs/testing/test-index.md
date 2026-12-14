@@ -166,6 +166,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/loops-test.mjs` | Runaway-repetition detection (src/engine/loops.js): thresholds, tail runs, text cutting, punctuation tidying. |
 | `tests/mascot-animator-test.mjs` | Mascot clips and animator (src/mascot/motion.js): sampleClip, climbRise, CYCLES, Animator base/clip handling. |
 | `tests/mascot-bus-test.mjs` | How the app talks to the mascot (src/mascot/bus.js): mascotSignal and mascotTravel never throw and never need a mascot. |
+| `tests/mascot-gait-test.mjs` | The mascot's walking and running cycle (src/mascot/motion.js, CYCLES.gait). |
 | `tests/mascot-motion-test.mjs` | Mascot pose maths (src/mascot/motion.js): channels, pose/mirror/lerpPose, smoothstep, support height. |
 | `tests/merge-boundary-words-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap): what counts as overlap and what does not. |
 | `tests/merge-edges-test.mjs` | Edge cases of engine/merge.js mergeOverlap: empty sides, punctuation/case, fuzzy match, cut-off word, maxWords. |
