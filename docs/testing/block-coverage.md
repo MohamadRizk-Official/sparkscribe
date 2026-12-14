@@ -59,3 +59,22 @@ lines that are almost entirely unexecuted.
 - It says a line ran, not that anything checked the result. Open the test before assuming a branch is verified.
 - Keep `/tmp/cov` and the script out of the repository: some tests read the repository, and a stray file there can change
   what they see.
+
+## Run of 2026-12-13: what was left in the pure server and library code
+A run with the script above, ignoring the browser-only and model-only files from the table in
+[finding-untested-code.md](finding-untested-code.md), left these places in code that plain Node can reach. The first four
+now have tests; the rest are listed so the next run starts from them.
+
+| where | what was not run | now |
+|---|---|---|
+| `src/engine/speaker-words.js` `splitLine` | the loop that merges pieces shorter than `minWords` and rejoins neighbours of one person | `tests/speaker-words-split-merge-test.mjs` |
+| `server/db.js` `settleAi` | the once-only warning when `AI_LIMITS_REQUIRED=1` and no secret is set | `tests/db-settle-secret-warning-test.mjs` |
+| `server/ai/mock.js` | the `definitions`, `exam_points`, `meeting_recap`, `action_plan` and `study_guide` answers | `tests/mock-provider-task-shapes-test.mjs` |
+| `server/ai/service.js` `generateDetailedSummary` | the whole function (a detailed summary through `generate`) | `tests/service-detailed-summary-test.mjs` |
+| `server/ai/service.js` | the coverage pass `fillCoverage` that runs only while less than 150 s of the budget is used; the `prepareStudyMap` failure branch | not yet |
+| `server/ai/studyrun.js` | trimming a quiz that came back with more items than asked for; the second check of items marked for re-checking | not yet |
+| `server/ai/across.js` | the keyword-expansion call for recordings longer than 40 words; the failure branch of the combined guide | not yet |
+| `server/db.js` `startArtifact` | the update of an existing, unchanged artifact row (compare-and-set on `updated_at`) | not yet |
+
+The two files with the most unexecuted lines, `src/engine/diarize.js` and `server/billing/service.js`, are the model and
+Stripe calls described in the other page; their pure helpers are tested.
