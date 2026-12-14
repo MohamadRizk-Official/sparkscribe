@@ -130,6 +130,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/focus-review-state-test.mjs` | Focused Review's stored state (src/insights/focus-review.js): readState never trusts what it reads, compact keeps the state small by dropping cleared… |
 | `tests/focus-review-test.mjs` | Focused Review (src/insights/focus-review.js): which concepts a learner should review after a quiz, from what evidence, and how the state survives retries,… |
 | `tests/followup-questions-test.mjs` | followupQuestions (server/ai/studyrun.js): the extra quiz questions written after a learner got some wrong. |
+| `tests/followup-recheck-test.mjs` | followupQuestions (server/ai/studyrun.js), the second check. |
 | `tests/followups-test.mjs` | Focused Review follow-up questions (server/ai/service.js generateFollowups) with the in-memory store and the mock provider: written only for concepts of the… |
 | `tests/footer-links-test.mjs` | Links in the shared site chrome (src/lib/brand-markup.js: BRAND_HTML, LEGAL_HTML, and the nav in src/lib/account.js): every internal link on every page's… |
 | `tests/gpu-device-test.mjs` | ownGpuDevice (src/engine/gpu-device.js): the GPU device of its own that the second speaker model and the word timing use, with the browser's GPU replaced by… |
