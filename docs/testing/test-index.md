@@ -39,6 +39,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
 | `tests/anthropic-provider-test.mjs` | The Anthropic provider (server/ai/anthropic.js) against a stand-in for fetch: the request it sends, how it reads a reply, how it fails, and how it reads a… |
 | `tests/api-docs-coverage-test.mjs` | docs/api/ (read-only): every serverless function in api/ has its own guide page, linked from docs/api/README.md, and that page names its source file; every guide page… |
+| `tests/api-harness-flow-test.mjs` | The /api handlers after sign-in, end to end with the in-memory store and the mock AI provider (no network, no key). |
 | `tests/api-input-validation-test.mjs` | What the /api handlers check after sign-in and before any AI or database work (api/ask.js, tools.js, insights.js, across.js): a bearer token, a well-formed transcript id, a known action. |
 | `tests/api-method-guards-test.mjs` | The /api handlers (api/*.js) refuse the wrong HTTP method before doing any work: nothing is read, no account is contacted. |
 | `tests/artifact-blocks-test.mjs` | How Create-tab results become text for Copy and Export (src/insights/tools.js artifactBlocks, blocksToText, toolsFor). |
