@@ -22,6 +22,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-guide-grounding-test.mjs` | Combined study guide grounding (server/ai/across.js groundGuide, guideInstructions): every item must rest on concepts that exist, recordings are labelled by… |
 | `tests/across-guide-guards-test.mjs` | Combined study guide guards and prompt contract (server/ai/across.js: guideAcross, loadCollection, ACROSS_SYSTEM, GUIDE_SCHEMA). |
 | `tests/across-history-test.mjs` | Saved Thunder history (server/ai/across.js + lib/across-refs.js) with the in-memory store and the mock provider: what is stored (tokens, never names), how a… |
+| `tests/across-keywords-step-test.mjs` | Asking across recordings (server/ai/across.js, askAcross via /api/across). |
 | `tests/across-map-strings-test.mjs` | Rewriting every text in a stored result (src/lib/across-refs.js mapStrings): strings are transformed, while snapshot and reference fields (sources, recordings, refs, key, label, transcriptionId, concept) are copied as they are; the input is never changed. |
 | `tests/across-refs-helpers-test.mjs` | Helpers of src/lib/across-refs.js not covered by across-test.mjs: acrossSpeakers and mapStrings. |
 | `tests/across-render-edges-test.mjs` | lib/across-refs.js renderAcross / renderAcrossStreaming on unknown tokens, spacing, null input and half-written tokens. |
