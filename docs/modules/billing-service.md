@@ -2,8 +2,9 @@
 
 The server side of plans, quota and Stripe. Written from the code; the design notes live in
 `docs/launch/20-billing-four-tier.md` and the configuration side in [billing-config.md](billing-config.md). Almost all
-of it talks to Stripe and Supabase, so it is exercised by the real-service scenarios under `qa/` and `scripts/`
-(`npm run test:sql` for the database half) rather than by `npm test`.
+of it talks to Stripe and Supabase, so the real-service scenarios under `qa/` and `scripts/` (`npm run test:sql` for the database half)
+remain the full check. `npm test` also runs the Stripe-facing code against a **local stand-in for Stripe** (see "Testing
+without Stripe" at the end).
 
 Principle at the top of the file: **every decision about what a user may do comes from the database (entitlements) and
 Stripe (subscriptions). Nothing the browser says about its plan is trusted.**
@@ -94,3 +95,21 @@ the event was about; if two Checkouts were paid at the same moment the newer one
 3. `delete_my_account` removes the account; 4. the Stripe customer is deleted (saved cards go; invoices stay for accounting).
 If Stripe cannot be reached, nothing is deleted. If the account cannot be deleted after a cancellation, the message says
 the subscription **was** cancelled.
+
+## Testing without Stripe
+`getStripe()` honours `STRIPE_API_HOST=127.0.0.1:<port>` (never on Vercel, and only for a loopback address), which points
+the Stripe SDK at a plain HTTP server on the test machine; the database is a replacement for `fetch` that records each
+`rpc` call. Four test files use this to run the real code with no network:
+
+| file | what it drives |
+|---|---|
+| `tests/billing-create-checkout-test.mjs` | `createCheckout` for a new subscriber: the price, metadata, return URLs, renewal text, intro coupon rules, yearly billing |
+| `tests/billing-plan-change-test.mjs` | `createCheckout` for someone already paying (same plan refused, other plan through the portal), `createPortal`, `scheduledChange` |
+| `tests/billing-webhook-sync-test.mjs` | `handleEvent`: storing the paying subscription, invoices, the intro offer, duplicate settling, orphan cancelling and refunds, retry on failure |
+| `tests/billing-handle-event-test.mjs`, `tests/billing-service-guards-test.mjs` | the paths that stop before Stripe is called |
+
+Things worth knowing when writing another one: the Stripe SDK sends form-encoded bodies, so nested values arrive as
+`line_items[0][price]` keys; a subscription is cancelled with `DELETE /v1/subscriptions/<id>`; `loadPlans` caches the plan
+list for 60 s per process, so a test that changes plans between cases should call `clearPlansCache()` from
+`server/billing/config.js`; and the service logs each step as `[billing] {...}` on stdout, which the tests silence so the
+`ok - …` lines stay readable.
