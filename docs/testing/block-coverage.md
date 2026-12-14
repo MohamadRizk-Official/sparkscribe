@@ -78,3 +78,35 @@ have one; the rest are listed so the next run starts from them.
 
 The two files with the most unexecuted lines, `src/engine/diarize.js` and `server/billing/service.js`, are the model and
 Stripe calls described in the other page; their pure helpers are tested.
+
+## Run of 2026-12-14: what the last run's "not yet" rows became, and what is still open
+Same script, same method. The rows left open on 2026-12-13 now have tests, and a second, larger gap was closed by running
+the Stripe code against a local stand-in (see [../modules/billing-service.md](../modules/billing-service.md)) and the `/api`
+handlers through the in-memory store (see [api-end-to-end.md](api-end-to-end.md)).
+
+| where | what was not run | now |
+|---|---|---|
+| `server/ai/studyrun.js` | trimming a set that came back with more items than asked for (the spare concept goes first) | `tests/study-spares-trim-test.mjs` |
+| `server/ai/studyrun.js` `followupQuestions` | the second check of a re-worded follow-up question | `tests/followup-recheck-test.mjs` |
+| `server/ai/across.js` | the keyword-expansion call for selections of more than 40 lines | `tests/across-keywords-step-test.mjs` |
+| `server/billing/service.js` | `createCheckout` (new subscriber, plan change, intro offer, yearly), `createPortal`, `scheduledChange`, the customer link, `handleEvent` for subscriptions, invoices, duplicates and orphans, relinking from metadata | `tests/billing-create-checkout-test.mjs`, `billing-plan-change-test.mjs`, `billing-customer-link-test.mjs`, `billing-webhook-sync-test.mjs`, `billing-relink-test.mjs` |
+| `api/billing.js`, `api/stripe-webhook.js` | everything after sign-in or after the signature check | `tests/billing-api-flow-test.mjs`, `tests/stripe-webhook-signed-test.mjs` |
+| `api/ask.js`, `api/insights.js`, `api/tools.js`, `api/across.js` | the streamed answer, the stored-result path, grading, saved history | `tests/api-harness-flow-test.mjs`, `tests/api-across-flow-test.mjs`, `tests/api-grade-flow-test.mjs` |
+| `src/engine/nemotron.js` | the speaker cache on a recording longer than one 340-frame chunk | `tests/nemotron-long-recording-test.mjs` |
+| `src/engine/decoding.js` | the timestamp grammar of `WhisperControl` | `tests/whisper-timestamp-rules-test.mjs` |
+| `src/insights/export.js` | loading the PDF font from the site (`fetchPublicFont`) | `tests/export-pdf-default-font-test.mjs` |
+| `server/ai/provider.js` | `getProvider` returning the real provider on production | `tests/provider-production-test.mjs` |
+| `server/ai/mock.js` | the insights answers for the lecture, interview, podcast and voice-message types | `tests/mock-provider-insights-types-test.mjs` |
+| `src/mascot/motion.js` | the walking and running cycle | `tests/mascot-gait-test.mjs` |
+
+Still open after this run (lines are those the script printed):
+- `server/ai/service.js` 318–326: `fillCoverage`, the extra pass that writes an item for each core concept that has none; it runs
+  only while less than 150 s of the budget is used, so a test has to give the generator a recording with an uncovered core concept.
+- `server/ai/across.js` 357–358: the failure branch of the combined study guide (the model call fails, the meter is closed with an error).
+- `server/billing/service.js` 420–428: `deleteAccount` for an account that has a Stripe customer (cancel every unfinished subscription,
+  then delete the account); the no-customer path is tested in `tests/billing-delete-account-test.mjs`.
+- `server/ai/mock.js` 67–74: the quiz writer's deliberately flawed items for one study-map shape.
+- `src/lib/metrics.js` 107 and `src/engine/nemotron-files.js` 24: one branch each (a pair the alignment skips; the local-override
+  address for the fp16 model).
+- Browser-only code, unchanged: `src/lib/account.js` `mountAccountMenu`, `src/pages/account.js`, `src/lib/sentence-timing.js` with timing on,
+  `src/audio.js`, `src/electric/*`, `src/home/exam.js` rendering, `src/insights/tools.js` `createToolsUI`.
