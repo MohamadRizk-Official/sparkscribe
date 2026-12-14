@@ -164,6 +164,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/merge-boundary-words-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap): what counts as overlap and what does not. |
 | `tests/merge-edges-test.mjs` | Edge cases of engine/merge.js mergeOverlap: empty sides, punctuation/case, fuzzy match, cut-off word, maxWords. |
 | `tests/merge-normalisation-test.mjs` | mergeOverlap (engine/merge.js): how words are compared at the seam (case, punctuation, accents), the maxWords limit and the trimming of the outputs. |
+| `tests/merge-overlap-roundtrip-test.mjs` | mergeOverlap (engine/merge.js) as a round trip: cut a text into two chunks that share a few words, merge them, and get the original text back. Checked over many cuts of word lists built from a fixed pseudo-random sequence (no real randomness, so the same cuts run every time). |
 | `tests/merge-overlap-rules-test.mjs` | mergeOverlap (src/engine/merge.js), the rules for what counts as a repeated overlap: how many words, case and punctuation, a short single word, and a word cut off at the chunk boundary. |
 | `tests/merge-overlap-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap). |
 | `tests/metrics-normalize-test.mjs` | Text normalisation for the accuracy metrics (src/lib/metrics.js normalizeText, words). |
