@@ -83,6 +83,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/combine-test.mjs` | The combined speaker engine (src/engine/combine.js) on small, exact cases: which model decides where, the merged- people split, a chosen speaker count, and… |
 | `tests/compat-test.mjs` | Browser-compatibility guards that can be checked in Node: behaviour with and without optional APIs. |
 | `tests/continuation-edges-test.mjs` | Speaker-change continuation marks (src/lib/continuation.js): sentence-end detection, the 0.05 s gap rule, chains. |
+| `tests/continuation-invariants-test.mjs` | continuationMarks (lib/continuation.js) invariants over many generated transcripts: one mark per line, every cut is paired with a continuation on the next line, only a change of speaker without a pause can be marked, and the lines are never modified. |
 | `tests/continuation-marks-test.mjs` | Speaker changes inside a sentence (src/lib/continuation.js continuationMarks): a cut and its continuation are marked only when a different speaker follows with no pause, the first part does not end a sentence and the next part starts in lower case. |
 | `tests/continuation-pairs-test.mjs` | continuationMarks (src/lib/continuation.js), which pairs of lines count as one sentence cut by a speaker change: the timing gap, the same speaker, the end of the first line and the start of the second. |
 | `tests/continuation-test.mjs` | "…" at a speaker change inside a sentence (src/lib/continuation.js): only the display is marked, words untouched. |
