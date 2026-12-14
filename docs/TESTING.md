@@ -79,6 +79,7 @@ Short explanations of tested modules are in `docs/modules/`.
 
 ## Finding the test for a module
 [testing/test-index.md](testing/test-index.md) lists every test script with the first line of what it covers.
+Tests that build many inputs and check a rule over all of them: [testing/generated-input-tests.md](testing/generated-input-tests.md).
 
 ## Accuracy tools (not part of `npm test`)
 The recording-based accuracy measurements are separate from the unit tests and need local audio. Guides:
