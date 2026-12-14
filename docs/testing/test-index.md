@@ -60,6 +60,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/billing-client-calls-test.mjs` | Billing calls from the browser (src/lib/billing.js): what is sent to /api/billing, how errors read, and the plan helpers. |
 | `tests/billing-config-test.mjs` | Billing gates and helpers (server/billing/config.js): paymentsEnabled, portalAllowed, checkoutAllowedFor, automaticTax, priceIdFor, introCouponFor,… |
 | `tests/billing-create-checkout-test.mjs` | createCheckout() (server/billing/service.js), the success path for a user with no subscription yet. |
+| `tests/billing-customer-link-test.mjs` | The Stripe customer behind a checkout (server/billing/service.js, createCheckout -> ensureCustomer) and what is tidied before a new one is opened. |
 | `tests/billing-db-client-test.mjs` | Billing database helpers (server/billing/config.js): billingDb refuses to run without its secret, sends the secret with every call and turns database errors into Errors with dbCode; userClient forwards the user's token and origin; billingLog writes one JSON line. |
 | `tests/billing-delete-account-test.mjs` | deleteAccount() (server/billing/service.js) for an account with no Stripe customer: the database confirms a recent sign-in first, and a failure at any step says whether anything was removed. |
 | `tests/billing-display-test.mjs` | What the browser shows about plans and usage (src/lib/billing.js): prices, allowance text, usage text and level, durations, reset dates, and the plan lookups. |
