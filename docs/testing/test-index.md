@@ -38,6 +38,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/align-words-properties-test.mjs` | alignWords (lib/align-words.js) as properties over many generated word lists: identical lists map to themselves, matches only go forward and always join equal words, and deleting or adding a few words never moves the others. |
 | `tests/answer-claim-before-test.mjs` | claimBefore (src/insights/answer-format.js): the claim a citation marker supports is the last sentence of its block before the marker. |
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
+| `tests/anthropic-provider-edges-test.mjs` | More of the Anthropic provider (server/ai/anthropic.js): chunked streams, ignored events, the failure log line, retries, request options. |
 | `tests/anthropic-provider-test.mjs` | The Anthropic provider (server/ai/anthropic.js) against a stand-in for fetch: the request it sends, how it reads a reply, how it fails, and how it reads a… |
 | `tests/api-across-flow-test.mjs` | POST /api/across (api/across.js) after sign-in, end to end with the in-memory store and the mock AI provider (no network, no key). |
 | `tests/api-across-guide-flow-test.mjs` | The combined study guide across recordings (POST /api/across action "guide", server/ai/across.js) end to end with the in-memory store and the mock AI provider. |
