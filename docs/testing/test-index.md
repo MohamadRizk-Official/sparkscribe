@@ -32,6 +32,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-test.mjs` | Across recordings (server/ai/across.js) with the in-memory store and the mock provider: who can read what, how passages are chosen within a budget, citation… |
 | `tests/across-token-variants-test.mjs` | tokenizeAcross, renderAcross and renderAcrossStreaming (src/lib/across-refs.js): the spellings of a recording or speaker reference that become {{R1}} tokens, reference… |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
+| `tests/ai-task-timeouts-test.mjs` | AI task limits (server/ai/provider.js, anthropic.js, vercel.json): defaults inside 60 s, long tasks only in 300 s functions, checks shorter than writing. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
 | `tests/align-words-onset-backoff-test.mjs` | alignWords / sentenceOnsets (lib/align-words.js): empty inputs, punctuation-insensitive matching and the per-word back-off for a sentence whose first words are unmatched. |
 | `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |

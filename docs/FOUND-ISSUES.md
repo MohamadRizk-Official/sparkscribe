@@ -22,8 +22,9 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 12 | A link type named after an `Object` property (`type=constructor`) shows a button with no text | yes (hand-edited links) | cosmetic, low |
 | 13 | `splitSentences` drops punctuation that starts the text or stands alone | yes | cosmetic |
 | 14 | `cleanText` leaves `?.` after a removed closing filler; one stutter removed per run | yes (clean view) | cosmetic |
+| 15 | A streamed answer ignores its task's `timeoutMs` (Across Ask waits 55 s, not 50 s) | yes | low |
 
-Issues 12 to 14 were found while adding tests on 2026-12-15.
+Issues 12 to 15 were found while adding tests on 2026-12-15.
 
 ## 1. A dropped citation leaves a space before the full stop
 
@@ -218,3 +219,20 @@ Issues 12 to 14 were found while adding tests on 2026-12-15.
 - **Impact:** cosmetic, in the reading view only (the original text is never changed). A line ending in a question or exclamation followed by "Um." or "Hmm." shows `?.` or `!.`; a doubled stutter such as "w- w- we" shows one fragment. Words and numbers are never added or lost: `tests/clean-and-loops-properties-test.mjs` checks that over 3000 generated lines.
 - **Suggested fix (not applied):** after removing a filler that stands alone before the end of the line, also drop the punctuation it carried when it follows `.?!…`; run the stutter replacement in a loop (or with a `+` quantifier) until the text stops changing.
 - **Test status:** the property test leaves out the spacing around punctuation after a removed filler and does not call `cleanText` twice; the other properties hold.
+
+## 15. A streamed answer ignores its task's `timeoutMs`
+
+- **Where:** `stream` in `server/ai/anthropic.js`, and `TASKS['across:ask']` in `server/ai/provider.js`.
+- **What the code says it does:** `taskConfig('across:ask')` returns `timeoutMs: 50_000`, and `server/ai/across.js` spreads it into the call (`ai.stream({ task: 'across:ask', ...taskConfig('across:ask'), … })`). `complete` passes `opts.timeoutMs` on to `post`.
+- **What happens:** `stream` calls `post(apiKey, buildBody({ ...opts, stream: true }))` with no third argument, so `post` uses its default of 55 000 ms and the 50 000 ms is never applied. Streamed Ask answers (`task: 'ask'`) have no timeout of their own, so for them the default is the right value.
+- **Reproduce:**
+  ```js
+  const seen = []; const real = AbortSignal.timeout;
+  AbortSignal.timeout = (ms) => { seen.push(ms); return real.call(AbortSignal, 60000); };
+  // with fetch replaced by a function that returns an empty event stream:
+  await anthropicProvider('k').stream({ model: 'm', system: 's', messages: [], maxTokens: 5, timeoutMs: 50000 }, () => {});
+  // seen is [55000]; complete() with the same option gives [50000]
+  ```
+- **Impact:** low. `api/across.js` may run for 300 s, so a 55 s stream is inside the function's limit. The only difference is that an Across answer that stalls waits 5 s longer than the configured 50 s before failing.
+- **Suggested fix (not applied):** pass `opts.timeoutMs` as the third argument of `post` in `stream`, as `complete` does.
+- **Test status:** `tests/ai-task-timeouts-test.mjs` checks the timeout reaching the request for `complete()` and leaves `stream()` out.
