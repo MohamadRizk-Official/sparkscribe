@@ -159,3 +159,20 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** cosmetic and low. No token is used until the button is pressed, and Supabase is expected to refuse an unknown type, so nothing is confirmed or signed in. A hand-edited or mangled link shows a broken page instead of the "link didn’t work" message.
 - **Suggested fix (not applied):** use `Object.hasOwn(EMAIL_LINKS, type)` (or a `Map`, or an object made with `Object.create(null)`) for the lookup.
 - **Test status:** `tests/auth-callback-page-test.mjs` covers unknown, missing and malformed types and leaves out the `Object` property names.
+
+## 13. `splitSentences` drops punctuation that starts the text or stands alone between two sentences
+
+- **Where:** `splitSentences` in `src/lib/breath.js` (`SENTENCE_RE`), used to build the sentence spans in `src/main.js` (line 923) and `src/pages/transcript.js` (`sentencesHtml`), and for the click-to-seek start times in `src/lib/seek.js` and `src/lib/sentence-timing.js`.
+- **What the code says it does:** "sentences of a line of text -> [{ text, at }] … the transcript shows the same split".
+- **What happens:** the pattern `/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g` can only start a match on a character that is *not* `.`, `!`, `?` or `…`. Any such character at the start of the text, or right after a sentence that already took its trailing space, is skipped by `matchAll` and is in no piece. The pieces are what the transcript page prints, so the characters are missing from the screen.
+- **Reproduce:**
+  ```js
+  import { splitSentences } from './src/lib/breath.js';
+  splitSentences('... and then it stopped.').map((p) => p.text).join('');   // " and then it stopped."   (the "..." is gone)
+  splitSentences('Hello. ... Next').map((p) => p.text).join('');           // "Hello.  Next"
+  splitSentences('?! Wow. ok').map((p) => p.text).join('');                // " Wow. ok"
+  ```
+  Text that is only punctuation (`'...'`) is kept, because it falls back to one piece with the whole text.
+- **Impact:** cosmetic. A line that begins with an ellipsis (a speaker trailing off and a new line picking up) shows without the dots in the sentence view. Words, offsets of the other sentences and timing are not affected, but `at` of the first piece is not 0 in those cases, so a caller that relies on the pieces covering the text from the start would be off by the dropped characters.
+- **Suggested fix (not applied):** let a sentence start with leading punctuation, for example `/[.!?…]*[^.!?…]+(?:…)/g`, or keep any skipped characters by attaching them to the following piece.
+- **Test status:** `tests/split-sentences-properties-test.mjs` checks that the pieces put the text back together for texts that do not start with, or contain a stand-alone run of, `. ! ? …` and leaves those out.

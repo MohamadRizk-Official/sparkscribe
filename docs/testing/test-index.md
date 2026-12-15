@@ -297,6 +297,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-words-test.mjs` | Speaker labels after transcription (src/engine/speaker-words.js): lines keep their text; the checked speaker result relabels them, and splits a line at its… |
 | `tests/speaker-words-words-test.mjs` | wordsOf and the tuned constants in src/engine/speaker-words.js (the values were chosen on development recordings, so a change to them should be deliberate… |
 | `tests/speed-menu-test.mjs` | The playback speed menu (src/electric/speed-menu.js): the button shows the current speed, opens a menu of speeds, picking one applies it and closes the menu, keys move and close. |
+| `tests/split-sentences-properties-test.mjs` | splitSentences (src/lib/breath.js) on many texts: pieces rebuild the text, offsets, quotes, abbreviations, decimals, and sentenceStarts order. |
 | `tests/split-sentences-test.mjs` | Sentence splitting and paragraph lookup in src/lib/breath.js: splitSentences and paragraphIndexAt. |
 | `tests/srs-readback-edges-test.mjs` | insights/srs.js: reading a stored schedule defensively, and the rating steps at the ends of the ladder. |
 | `tests/srs-schedule-test.mjs` | Flashcard spaced review (src/insights/srs.js) over a whole study history: the ladder is walked step by step, a lapse restarts it, and a full set stays… |
