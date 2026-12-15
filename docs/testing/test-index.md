@@ -303,6 +303,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/split-sentences-test.mjs` | Sentence splitting and paragraph lookup in src/lib/breath.js: splitSentences and paragraphIndexAt. |
 | `tests/srs-readback-edges-test.mjs` | insights/srs.js: reading a stored schedule defensively, and the rating steps at the ends of the ladder. |
 | `tests/srs-schedule-test.mjs` | Flashcard spaced review (src/insights/srs.js) over a whole study history: the ladder is walked step by step, a lapse restarts it, and a full set stays… |
+| `tests/srs-sequences-test.mjs` | Spaced review (src/insights/srs.js) over generated rating sequences: step bounds, again/good/easy rules, due days, read-back, saved size. |
 | `tests/srs-test.mjs` | Spaced review for flashcards (src/insights/srs.js): interval ladder, rating rules, due cards, stored-shape cleaning. |
 | `tests/stripe-auth-test.mjs` | A key Stripe rejects (401) is reported as a key problem, never as missing permissions; Stripe's masked key echo is redacted; a setup key with the Production… |
 | `tests/stripe-key-edges-test.mjs` | resolveStripeKey edge cases (scripts/stripe-key.mjs): odd arguments, spacing, key shapes and where the key came from. |
