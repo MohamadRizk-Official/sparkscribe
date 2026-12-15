@@ -331,6 +331,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/studymap-text-helpers-test.mjs` | Study map text helpers in server/ai/studymap.js: lectureOverview, optionsLine, cautionFor, transcriptWordSet, unseenNames. |
 | `tests/studyrun-map-reuse-test.mjs` | Reusing a stored study map (server/ai/studyrun.js: storedMap, studyMap, MAP_WAIT_MS, composeInstructions). |
 | `tests/studyrun-stored-map-test.mjs` | Study map reuse (server/ai/studyrun.js storedMap): which stored engine-3 results may be reused as a transcript's study map. |
+| `tests/subtitles-generated-test.mjs` | SRT and WebVTT output (src/insights/export.js) on generated transcripts: numbering, times, one text line per cue, arrows, escaping, no overlap. |
 | `tests/supabase-configured-test.mjs` | The browser's Supabase module when the site HAS settings (src/lib/supabase.js): the shared client, the keepalive logout, the cached sign-in settings and the… |
 | `tests/supabase-unconfigured-test.mjs` | The browser's Supabase module when the site has no Supabase settings (src/lib/supabase.js): account features hide and nothing makes a network request. |
 | `tests/test-file-style-test.mjs` | Style of the test files themselves (tests/*-test.mjs): each starts with a comment that says what it covers (the test index is built from it), can fail (assert, throw or a non-zero exit), and ends by reporting how many checks passed. |
