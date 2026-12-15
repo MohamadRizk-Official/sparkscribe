@@ -64,6 +64,8 @@ Several `src/lib/` modules import the Supabase client or read `location` / `loca
 
 A function that uses `location.pathname` as a default argument throws `ReferenceError` when called without that argument in Node: pass the argument explicitly in the test.
 
+For page scripts that run when they are imported, audio decoding, dialogs and other awkward cases, see [testing/page-scripts-and-stand-ins.md](testing/page-scripts-and-stand-ins.md).
+
 ## Edge-case files
 Some modules have a second file named `<topic>-edges-test.mjs` (or a name that says what it adds, such as `tool-settings-keys-test.mjs`) next to the first test. These add boundary inputs (empty, null, negative, over-limit, hostile) without touching the original file. Each starts with a comment that names the module and the behaviour covered, and is listed at the end of the `test` script like any other.
 
