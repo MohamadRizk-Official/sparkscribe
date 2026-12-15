@@ -93,6 +93,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/clean-hesitation-edges-test.mjs` | cleanText (src/lib/clean.js), hesitation sounds and stutters at the edges: filler at the start of a sentence, between commas, spelled long, a line that is only filler, and empty input. |
 | `tests/clean-repeats-test.mjs` | Clean reading view, repetitions and stutters (src/lib/clean.js cleanText). |
 | `tests/clean-text-keeps-meaning-test.mjs` | The clean reading view (src/lib/clean.js cleanText): it removes hesitation sounds, immediate repeats and stutters, but keeps words that can carry meaning, emphasis, numbers and other languages, and never turns a line into nothing. |
+| `tests/client-server-boundary-test.mjs` | Browser/server boundary (read-only): src never imports server code or reads secrets; server logs never print secret values. |
 | `tests/cloudflare-worker-test.mjs` | cloudflare/worker.mjs: how a fetch Request is handed to the Vercel-style handlers and how their answer becomes a Response (runHandler), and how the Worker… |
 | `tests/combine-gate-test.mjs` | When the two speaker engines are combined (src/engine/combine.js): primaryCount counts people who really talk, and shouldCombine allows up to… |
 | `tests/combine-properties-test.mjs` | Properties of combineSpeakers (src/engine/combine.js) on generated recordings: no overlaps, ordered names, maxSpeakers, unknown, repeatable. |
