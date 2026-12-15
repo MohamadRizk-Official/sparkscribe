@@ -153,6 +153,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/footer-links-test.mjs` | Links in the shared site chrome (src/lib/brand-markup.js: BRAND_HTML, LEGAL_HTML, and the nav in src/lib/account.js): every internal link on every page's… |
 | `tests/gpu-device-test.mjs` | ownGpuDevice (src/engine/gpu-device.js): the GPU device of its own that the second speaker model and the word timing use, with the browser's GPU replaced by… |
 | `tests/grade-prompt-fields-edges-test.mjs` | What the quiz grader is allowed to send to the model (server/ai/service.js gradePromptFields): every field is cut to a fixed length with whitespace collapsed, and a stored question with missing or wrongly typed fields cannot break it. |
+| `tests/grounding-answer-properties-test.mjs` | groundAnswer (server/ai/grounding.js) on generated answers: no wrong citation survives, refs match, flags agree, second run stable. |
 | `tests/grounding-extra-test.mjs` | Extra cases for server/ai/grounding.js (beyond service-test.mjs): cleanRefs, quote checks, chapter rules, groundAnswer counts. |
 | `tests/hidden-input-test.mjs` | scripts/hidden-input.mjs and how stripe-live-setup.mjs uses it. |
 | `tests/html-pages-test.mjs` | The site's HTML pages (read-only): every page that the build lists has the basics a browser and a screen reader need (doctype, language, viewport, a title,… |
