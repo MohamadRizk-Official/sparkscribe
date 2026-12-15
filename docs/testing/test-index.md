@@ -192,6 +192,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/merge-overlap-roundtrip-test.mjs` | mergeOverlap (engine/merge.js) as a round trip: cut a text into two chunks that share a few words, merge them, and get the original text back. Checked over many cuts of word lists built from a fixed pseudo-random sequence (no real randomness, so the same cuts run every time). |
 | `tests/merge-overlap-rules-test.mjs` | mergeOverlap (src/engine/merge.js), the rules for what counts as a repeated overlap: how many words, case and punctuation, a short single word, and a word cut off at the chunk boundary. |
 | `tests/merge-overlap-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap). |
+| `tests/metrics-align-properties-test.mjs` | Word alignment behind WER/CER (src/lib/metrics.js) on generated lists: edit distance, op replay, counts, swap symmetry, triangle rule. |
 | `tests/metrics-normalize-test.mjs` | Text normalisation for the accuracy metrics (src/lib/metrics.js normalizeText, words). |
 | `tests/metrics-terms-speakers-test.mjs` | Key-term recall and word-level speaker attribution (src/lib/metrics.js termRecall, speakerAttribution). |
 | `tests/metrics-test.mjs` | Speaker metrics (accuracy/lab/metrics.mjs) on hand-computed cases. |
