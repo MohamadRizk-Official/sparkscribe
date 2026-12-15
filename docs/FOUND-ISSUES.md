@@ -149,3 +149,13 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** documentation only. A reader who follows the path from a comment or a launch note finds nothing, and may think the migration was never added. Nothing in the running app depends on the folder name.
 - **Suggested fix (not applied):** change the paths to `supabase/migrations/…` where the text means "the migration", and leave the dated launch notes as records with a one-line "since moved" remark.
 - **Test status:** `tests/docs-subfolder-paths-test.mjs` checks the guide folders (`docs/testing`, `docs/database`, `docs/api`, `docs/auth`, `docs/seo`) and leaves `docs/launch` out for this reason. `tests/docs-links-test.mjs` does not look at `docs/launch` either.
+
+## 12. A link type named after a property of `Object` (`type=constructor`) gets a confirm button with no text
+
+- **Where:** `EMAIL_LINKS` and `emailLink` in `src/pages/callback.js`.
+- **What the code says it does:** `emailLink` looks the `type` from the address up in `EMAIL_LINKS`; `if (!copy) return fail('This link didn’t work', …)` is meant to refuse every type that is not listed.
+- **What happens:** `EMAIL_LINKS` is an object literal, so `EMAIL_LINKS['constructor']` (and `toString`, `valueOf`, `hasOwnProperty`, …) is the inherited function from `Object.prototype`, which is truthy. The check passes, the page shows the confirm step with `undefined` for its text and button label, and when the button is pressed the token is sent to `verifyOtp` with that type (a type Supabase does not know is expected to be refused there, which the page reports as "This link didn’t work"; this was not run against a live server).
+- **Reproduce:** open `/auth/callback#token_hash=abcdefghijklmnop&type=constructor`. The title, text and button read `undefined`, and `document.title` becomes `undefined — SparkScribe`. Plain Node: `({ signup: 1 })['constructor']` is `[Function: Object]`.
+- **Impact:** cosmetic and low. No token is used until the button is pressed, and Supabase is expected to refuse an unknown type, so nothing is confirmed or signed in. A hand-edited or mangled link shows a broken page instead of the "link didn’t work" message.
+- **Suggested fix (not applied):** use `Object.hasOwn(EMAIL_LINKS, type)` (or a `Map`, or an object made with `Object.create(null)`) for the lookup.
+- **Test status:** `tests/auth-callback-page-test.mjs` covers unknown, missing and malformed types and leaves out the `Object` property names.
