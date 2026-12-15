@@ -51,6 +51,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/artifact-kinds-db-test.mjs` | Saved result kinds vs the database (read-only): every Create tool in server/ai/tools.js, and the study map's own kind, is allowed by the latest transcription_artifacts… |
 | `tests/ask-format-test.mjs` | Ask answers (src/insights/answer-format.js) and playback starts (src/lib/breath.js): safe rendering, citation numbering that is stable for saved answers,… |
 | `tests/audio-analysis-test.mjs` | Audio quality analysis and conservative preprocessing (src/engine/preprocess.js), on synthetic 16 kHz signals. |
+| `tests/audio-decode-routing-test.mjs` | Which decoder decodeToMono16k (src/audio.js) uses: browser fast path vs FFmpeg by duration, size, header, force flag and failure. |
 | `tests/audio-peaks-test.mjs` | peaks() in src/audio.js: the waveform the player draws. |
 | `tests/audio-quality-tiers-test.mjs` | The quality rating of a recording (src/engine/preprocess.js analyzeAudio) tier by tier: which measurement gives "fair" and which gives "difficult", and the gain limits of preprocess (never louder than +24 dB or quieter than -6 dB, nothing past full scale). |
 | `tests/audio-store-failures-test.mjs` | Audio kept on this device (src/lib/audio-store.js) when the browser's database fails: it can not be opened, opening is blocked, a transaction errors or aborts, or the database is upgraded by another tab. |
