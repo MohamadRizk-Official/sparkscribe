@@ -2,6 +2,29 @@
 
 Behaviour noticed while writing tests and docs. These are write-ups only: nothing here has been changed in the app.
 
+## At a glance
+
+Read the numbered section for the code location, a reproduction and the suggested fix. "Affects the running app" means a visitor to the site could see it; the rest are developer tools, comments or documentation.
+
+| # | What | Affects the running app | Impact |
+|---|---|---|---|
+| 1 | A dropped citation leaves a space before the full stop (Ask) | yes | cosmetic |
+| 2 | A `null` or blank entry in `refs` is read as line 0 | only if the model breaks its schema | low |
+| 3 | `safeNext` lets `/.//evil.example` through (becomes `//evil.example`) | yes | open redirect after sign-in, the only item here with a security angle |
+| 4 | Local dev server loads a fixed, partly outdated list of settings | no (local development) | confusion while testing locally |
+| 5 | The course-exams migration does not name its rollback file | no | none on behaviour |
+| 6 | `--expect-mode` with no value switches the key-mode check off | no (developer script) | low |
+| 7 | `allowance` writes "1 minutes" | not today | none today |
+| 8 | A dropped Across citation leaves a double space | yes | cosmetic |
+| 9 | `fmtHours` shows "10.0 hours" just under ten hours | yes | cosmetic, rare |
+| 10 | `scripts/stripe-test-flows.mjs` uses the old two-plan model | no (developer script) | out-of-date tool and notes |
+| 11 | Comments still point at `supabase/proposed/` for moved migrations | no | documentation only |
+| 12 | A link type named after an `Object` property (`type=constructor`) shows a button with no text | yes (hand-edited links) | cosmetic, low |
+| 13 | `splitSentences` drops punctuation that starts the text or stands alone | yes | cosmetic |
+| 14 | `cleanText` leaves `?.` after a removed closing filler; one stutter removed per run | yes (clean view) | cosmetic |
+
+Issues 12 to 14 were found while adding tests on 2026-12-15.
+
 ## 1. A dropped citation leaves a space before the full stop
 
 - **Where:** `splitCitations` in `src/lib/segments.js`, used by `groundAnswer` in `server/ai/grounding.js`.
