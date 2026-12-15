@@ -329,6 +329,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/study-validate-quiz-test.mjs` | Quiz validation (server/ai/study.js validateQuiz): which model-written questions are kept, fixed or dropped, and why. |
 | `tests/study-wording-guards-test.mjs` | Question-quality guards in server/ai/study.js: isCircular, vagueStart, lecturerWord, dropNeedlessAttribution. |
 | `tests/studyguide-compose-test.mjs` | Study guide composition (server/ai/studyrun.js: studyGuide). |
+| `tests/studymap-apply-checks-properties-test.mjs` | applyChecks (server/ai/studymap.js) on generated items and checker replies: each item kept or counted dropped once, nothing invented, answers stay in options. |
 | `tests/studymap-edges-test.mjs` | Study map edges (server/ai/studymap.js): sectionize cuts, buildMap merges and ids, selectConcepts counts and coverage. |
 | `tests/studymap-helpers-test.mjs` | Study-map helpers (server/ai/studymap.js) not covered in studymap-test.mjs: cautionFor, lectureOverview, optionsLine, transcriptWordSet, and how… |
 | `tests/studymap-prompts-test.mjs` | Prompt builders and stored-map lookup for the study map pipeline (server/ai/studymap.js, server/ai/studyrun.js): sectionInstructions,… |
