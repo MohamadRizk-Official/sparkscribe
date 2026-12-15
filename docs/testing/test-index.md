@@ -350,6 +350,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/thunder-dialog-test.mjs` | The Thunder upgrade dialog (src/electric/thunder.js openThunderDialog): feature copy, plan sentence, Pricing link, Not now. |
 | `tests/timing-plan-gpu-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js timingPlan): half precision on the GPU when it has shader-f16, full precision on the GPU when it does not, and the processor only when there is no usable GPU. |
 | `tests/timing-plan-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js). |
+| `tests/tool-settings-exhaustive-test.mjs` | Create-tool settings (src/lib/tool-settings.js): every combination has its own key, hostile input falls back, instructions tidied and capped. |
 | `tests/tool-settings-fallbacks-test.mjs` | Create-tool settings (src/lib/tool-settings.js): unknown values and unknown tools fall back safely, the cache key only names non-default choices, instructions are trimmed and capped, legacy keys map back, and the quiz length table covers short and long recordings. |
 | `tests/tool-settings-keys-test.mjs` | lib/tool-settings.js: the cache key a Create tool's settings produce, defaults left out, instruction fingerprints, engine-2 key prefix and the quiz length… |
 | `tests/tool-settings-quiz-counts-test.mjs` | quizQuestionCount, isEngine2Key and legacyKeyOf (src/lib/tool-settings.js): how many questions a quiz asks for by length and recording time, and how stored result keys map between the older and newer study engine. |

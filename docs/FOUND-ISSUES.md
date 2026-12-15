@@ -23,8 +23,9 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 13 | `splitSentences` drops punctuation that starts the text or stands alone | yes | cosmetic |
 | 14 | `cleanText` leaves `?.` after a removed closing filler; one stutter removed per run | yes (clean view) | cosmetic |
 | 15 | A streamed answer ignores its task's `timeoutMs` (Across Ask waits 55 s, not 50 s) | yes | low |
+| 16 | A setting given as an array (`{ size: ['more'] }`) is accepted and stored as an array | yes (request body) | low, own recordings only |
 
-Issues 12 to 15 were found while adding tests on 2026-12-15.
+Issues 12 to 16 were found while adding tests on 2026-12-15.
 
 ## 1. A dropped citation leaves a space before the full stop
 
@@ -236,3 +237,20 @@ Issues 12 to 15 were found while adding tests on 2026-12-15.
 - **Impact:** low. `api/across.js` may run for 300 s, so a 55 s stream is inside the function's limit. The only difference is that an Across answer that stalls waits 5 s longer than the configured 50 s before failing.
 - **Suggested fix (not applied):** pass `opts.timeoutMs` as the third argument of `post` in `stream`, as `complete` does.
 - **Test status:** `tests/ai-task-timeouts-test.mjs` checks the timeout reaching the request for `complete()` and leaves `stream()` out.
+
+## 16. A setting given as an array or object whose text equals an option is accepted and stored as it came
+
+- **Where:** `normalizeToolSettings` in `src/lib/tool-settings.js` (`Object.hasOwn(s.options, raw?.[name]) ? raw[name] : s.def`), which the server uses on the settings sent with a Create request.
+- **What the code says it does:** "unknown values fall back to defaults".
+- **What happens:** `Object.hasOwn` turns its second argument into a property name first, so `['more']` becomes `'more'` and passes. The value that is kept is the original array (or object), not the string.
+- **Reproduce:**
+  ```js
+  import { normalizeToolSettings } from './src/lib/tool-settings.js';
+  normalizeToolSettings('flashcards', { size: ['more'] });
+  // { settings: { size: ['more'], focus: 'balanced', explain: 'helpful' }, key: 'g2;size=more' }
+  normalizeToolSettings('flashcards', { size: { toString: () => 'more' } }).settings.size;   // {}  (an object)
+  ```
+  A JSON request body can send the array form. The object form needs a function, so it cannot come from JSON.
+- **Impact:** low. The key says `more` while `settings.size` is an array, so code that compares with `=== 'more'` (for example `quizQuestionCount(minutes, size)`) treats it as the default, and a result made with default behaviour is stored under the key of the "more" choice, for that person's own recording only. Nothing is exposed and no other person's results are touched.
+- **Suggested fix (not applied):** require `typeof raw?.[name] === 'string'` before the `Object.hasOwn` check.
+- **Test status:** `tests/tool-settings-exhaustive-test.mjs` leaves these inputs out and checks every combination of valid choices, odd strings, prototype names and wrong types such as numbers and `null`.
