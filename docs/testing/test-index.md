@@ -141,6 +141,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/fetch-model-test.mjs` | Model downloads with a checksum (src/engine/fetch-model.js cachedModel, prefetchModel), without browser cache storage: progress reports, the SHA-256 check,… |
 | `tests/fetch-progress-test.mjs` | Converter download watchdog (src/lib/fetch-progress.js): progress, stalls, slow-but-moving downloads, timeouts. |
 | `tests/focus-review-list-practice-test.mjs` | Focused Review listing and practice (src/insights/focus-review.js): supportsReview, reviewList order, practiceItems, needsNewQuestions. |
+| `tests/focus-review-sequences-test.mjs` | Focused Review state (src/insights/focus-review.js) under generated sequences of runs, Got it and flags: limits, save/reload, flags, helper agreement. |
 | `tests/focus-review-state-test.mjs` | Focused Review's stored state (src/insights/focus-review.js): readState never trusts what it reads, compact keeps the state small by dropping cleared… |
 | `tests/focus-review-test.mjs` | Focused Review (src/insights/focus-review.js): which concepts a learner should review after a quiz, from what evidence, and how the state survives retries,… |
 | `tests/followup-questions-test.mjs` | followupQuestions (server/ai/studyrun.js): the extra quiz questions written after a learner got some wrong. |
