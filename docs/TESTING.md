@@ -84,6 +84,20 @@ Short explanations of tested modules are in `docs/modules/`.
 Tests that build many inputs and check a rule over all of them: [testing/generated-input-tests.md](testing/generated-input-tests.md).
 Running the `api/` handlers after sign-in with no network (streaming, saved results, plans, Stripe on a local server): [testing/api-end-to-end.md](testing/api-end-to-end.md).
 
+### Every page in `docs/testing/`
+| page | read it when |
+|---|---|
+| [stand-ins.md](testing/stand-ins.md) | a module talks to Supabase, `fetch` or the DOM and you need a fake of the outside world |
+| [page-scripts-and-stand-ins.md](testing/page-scripts-and-stand-ins.md) | a page script runs when imported, or code needs audio, dialogs or a worker that Node does not have |
+| [indexeddb-stand-in.md](testing/indexeddb-stand-in.md) | code uses the browser database (`src/lib/audio-store.js`) |
+| [scripted-ai.md](testing/scripted-ai.md) | you are testing a study or notes step that asks a model for work, without a network |
+| [api-end-to-end.md](testing/api-end-to-end.md) | you are testing an `api/` handler after sign-in |
+| [billing-server-tests.md](testing/billing-server-tests.md) | you are testing `server/billing/service.js` without Stripe or a database |
+| [generated-input-tests.md](testing/generated-input-tests.md) | you want a rule checked over many generated inputs |
+| [repo-checks.md](testing/repo-checks.md) | a link, page, migration or secret check fails and you need to know what it looks at |
+| [finding-untested-code.md](testing/finding-untested-code.md) and [block-coverage.md](testing/block-coverage.md) | you want to find functions or lines no test runs |
+| [test-index.md](testing/test-index.md) | you want the test for a module, or must add a row for a new test file |
+
 ## Accuracy tools (not part of `npm test`)
 The recording-based accuracy measurements are separate from the unit tests and need local audio. Guides:
 `docs/ACCURACY-SCRIPTS.md` (the command-line scripts), `docs/ACCURACY-LAB-METRICS.md` (the speaker-detection metrics) and
