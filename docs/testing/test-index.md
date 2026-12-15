@@ -155,6 +155,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/grade-prompt-fields-edges-test.mjs` | What the quiz grader is allowed to send to the model (server/ai/service.js gradePromptFields): every field is cut to a fixed length with whitespace collapsed, and a stored question with missing or wrongly typed fields cannot break it. |
 | `tests/grounding-answer-properties-test.mjs` | groundAnswer (server/ai/grounding.js) on generated answers: no wrong citation survives, refs match, flags agree, second run stable. |
 | `tests/grounding-extra-test.mjs` | Extra cases for server/ai/grounding.js (beyond service-test.mjs): cleanRefs, quote checks, chapter rules, groundAnswer counts. |
+| `tests/grounding-structured-properties-test.mjs` | groundStructured (server/ai/grounding.js) on generated results: real sorted refs, verbatim quotes and evidence, dropped count, stable second run. |
 | `tests/hidden-input-test.mjs` | scripts/hidden-input.mjs and how stripe-live-setup.mjs uses it. |
 | `tests/html-pages-test.mjs` | The site's HTML pages (read-only): every page that the build lists has the basics a browser and a screen reader need (doctype, language, viewport, a title,… |
 | `tests/http-authenticate-test.mjs` | Who is calling? (server/http.js: authenticate, deploymentOrigin). |
