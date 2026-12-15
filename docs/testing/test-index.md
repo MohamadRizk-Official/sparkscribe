@@ -266,6 +266,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/segments-text-classifiers-test.mjs` | Small text helpers in src/lib/segments.js: parseClock and fmtClock round trips and bad input, citedIds, estimateTokens, normalizeRecordingType, and the question/answer classifiers (isFollowUp, refersToPlayback, isNegativeAnswer). |
 | `tests/sentence-onsets-test.mjs` | sentenceOnsets and alignWords edge cases in src/lib/align-words.js (when each sentence of a paragraph starts). |
 | `tests/sentence-starts-timed-test.mjs` | sentenceStartsTimed (src/lib/breath.js): where each sentence of a paragraph starts playing, from the words' own times. |
+| `tests/sentence-timing-decode-test.mjs` | decodeForTiming (src/lib/sentence-timing.js): 16 kHz mono 16-bit mixdown, clamping, size and memory limits, failures. |
 | `tests/sentence-timing-test.mjs` | Sentence-click timing (src/lib/sentence-timing.js createSentenceTiming) without a worker: stored word times, the fallbacks while a paragraph is not timed,… |
 | `tests/seo-pricing-summary-test.mjs` | The build-time pricing text in scripts/seo.mjs, fed hand-made plans so every price and sentence can be checked: pricingDescription (the meta description), pricingStatic (the no-JavaScript summary inside #plans) and the offers in jsonLd. |
 | `tests/seo-test.mjs` | SEO guarantees (scripts/seo.mjs, public/robots.txt, public/sitemap.xml, the pages' <head>): every sitemap URL is a real, indexable page with its own… |
