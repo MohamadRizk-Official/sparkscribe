@@ -93,6 +93,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/clean-text-keeps-meaning-test.mjs` | The clean reading view (src/lib/clean.js cleanText): it removes hesitation sounds, immediate repeats and stutters, but keeps words that can carry meaning, emphasis, numbers and other languages, and never turns a line into nothing. |
 | `tests/cloudflare-worker-test.mjs` | cloudflare/worker.mjs: how a fetch Request is handed to the Vercel-style handlers and how their answer becomes a Response (runHandler), and how the Worker… |
 | `tests/combine-gate-test.mjs` | When the two speaker engines are combined (src/engine/combine.js): primaryCount counts people who really talk, and shouldCombine allows up to… |
+| `tests/combine-properties-test.mjs` | Properties of combineSpeakers (src/engine/combine.js) on generated recordings: no overlaps, ordered names, maxSpeakers, unknown, repeatable. |
 | `tests/combine-test.mjs` | The combined speaker engine (src/engine/combine.js) on small, exact cases: which model decides where, the merged- people split, a chosen speaker count, and… |
 | `tests/compat-test.mjs` | Browser-compatibility guards that can be checked in Node: behaviour with and without optional APIs. |
 | `tests/continuation-edges-test.mjs` | Speaker-change continuation marks (src/lib/continuation.js): sentence-end detection, the 0.05 s gap rule, chains. |
