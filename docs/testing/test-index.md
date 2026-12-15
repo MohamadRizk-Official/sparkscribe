@@ -265,6 +265,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/segments-answers-test.mjs` | Answer classification in src/lib/segments.js: NOT_FOUND, isNotFound, isNegativeAnswer, refersToPlayback, isFollowUp (extra cases beyond service-test.mjs). |
 | `tests/segments-citations-edges-test.mjs` | lib/segments.js: citation parsing and the small question/answer classifiers, on awkward inputs. |
 | `tests/segments-citations-test.mjs` | Citation handling in src/lib/segments.js: citedIds, splitCitations, modelLine, estimateTokens. |
+| `tests/segments-clock-citations-properties-test.mjs` | Clock text and citations (src/lib/segments.js) on generated input: fmtClock/parseClock round trip, citedIds and splitCitations agreement. |
 | `tests/segments-clock-test.mjs` | Clock helpers of src/lib/segments.js: parseClock ("1:02:03" -> seconds) and fmtClock (seconds -> "m:ss" / "h:mm:ss"). |
 | `tests/segments-row-filtering-test.mjs` | segmentsFromRow and toStoredSegments (src/lib/segments.js): which saved lines are kept, how missing fields are filled in, the older text-only format, and the stored sh… |
 | `tests/segments-rows-test.mjs` | segmentsFromRow in src/lib/segments.js: stored segments, and the paragraph fallback for older saves. |
