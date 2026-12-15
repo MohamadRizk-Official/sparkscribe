@@ -87,6 +87,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
 | `tests/captcha-widget-states-test.mjs` | The Turnstile widget wrapper (src/lib/captcha.js createCaptcha) with a site key, driven by a stand-in for Cloudflare's script (window.turnstile). |
 | `tests/card-counts-test.mjs` | How many cards / questions a tool asks for: cardCount (server/ai/tools.js) and quizQuestionCount (src/lib/tool-settings.js). |
+| `tests/clean-and-loops-properties-test.mjs` | cleanText (src/lib/clean.js) and cutTextLoop (src/engine/loops.js) on generated lines: no added words, numbers kept, loops only from the end, nothing left to cut. |
 | `tests/clean-edges-test.mjs` | Edge cases of lib/clean.js cleanText: what is removed, what must be kept, and that nothing vanishes. |
 | `tests/clean-filler-forms-test.mjs` | Filler and stutter removal in src/lib/clean.js (cleanText): spelling variants, sentence starts, text left alone. |
 | `tests/clean-filler-test.mjs` | Clean reading view, hesitation sounds (src/lib/clean.js cleanText): fillers go, meaningful words and edge cases stay. |

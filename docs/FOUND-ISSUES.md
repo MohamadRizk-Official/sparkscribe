@@ -176,3 +176,22 @@ Behaviour noticed while writing tests and docs. These are write-ups only: nothin
 - **Impact:** cosmetic. A line that begins with an ellipsis (a speaker trailing off and a new line picking up) shows without the dots in the sentence view. Words, offsets of the other sentences and timing are not affected, but `at` of the first piece is not 0 in those cases, so a caller that relies on the pieces covering the text from the start would be off by the dropped characters.
 - **Suggested fix (not applied):** let a sentence start with leading punctuation, for example `/[.!?…]*[^.!?…]+(?:…)/g`, or keep any skipped characters by attaching them to the following piece.
 - **Test status:** `tests/split-sentences-properties-test.mjs` checks that the pieces put the text back together for texts that do not start with, or contain a stand-alone run of, `. ! ? …` and leaves those out.
+
+## 14. `cleanText` leaves a stray full stop after a removed closing filler, and only removes one stutter per run
+
+- **Where:** `cleanText` in `src/lib/clean.js` (the "clean" reading view of a transcript line).
+- **What the code says it does:** "hesitation sounds (um, uh, erm, er, ah, hmm, mm)" and "stutter fragments ("I- I", "w- we")" are removed, and the line is left tidy.
+- **What happens (1):** a filler that is a sentence of its own at the end of a line is removed, but its full stop stays and lands after the previous sentence's own punctuation. **(2):** the stutter rule runs once, so a fragment repeated more than once loses only one copy per pass.
+- **Reproduce:**
+  ```js
+  import { cleanText } from './src/lib/clean.js';
+  cleanText('Is it done? Hmm.');        // "Is it done?."   (expected "Is it done?")
+  cleanText('We agree! Uh.');           // "We agree!."     (expected "We agree!")
+  cleanText('er 42 Hmm. Hmm. 42 the');  // "42.. 42 the"   (expected "42 42 the")
+  cleanText('Hmm. Hmm. 42 the');        // ". 42 the"       (expected "42 the")
+  cleanText('w- w- we went');           // "w- we went"     (expected "we went")
+  cleanText(cleanText('w- w- we went')) // "we went"        (a second pass finishes the job)
+  ```
+- **Impact:** cosmetic, in the reading view only (the original text is never changed). A line ending in a question or exclamation followed by "Um." or "Hmm." shows `?.` or `!.`; a doubled stutter such as "w- w- we" shows one fragment. Words and numbers are never added or lost: `tests/clean-and-loops-properties-test.mjs` checks that over 3000 generated lines.
+- **Suggested fix (not applied):** after removing a filler that stands alone before the end of the line, also drop the punctuation it carried when it follows `.?!…`; run the stutter replacement in a loop (or with a `+` quantifier) until the text stops changing.
+- **Test status:** the property test leaves out the spacing around punctuation after a removed filler and does not call `cleanText` twice; the other properties hold.
