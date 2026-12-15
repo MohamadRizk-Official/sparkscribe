@@ -82,3 +82,18 @@ Two practical notes when you run the steps above:
 - Branches inside a function are not shown. V8 can report them (`ranges` with `count: 0`), but mapping offsets back to
   lines is more work than it is worth here.
 - Coverage files are written to the directory you name; keep it outside the repository.
+
+## Update: 15 December 2026
+More of the table is now reached, with the stand-ins described in [page-scripts-and-stand-ins.md](page-scripts-and-stand-ins.md):
+
+| code | test |
+|---|---|
+| `decodeToMono16k` and the choice between the browser decoder and FFmpeg in `src/audio.js` (the FFmpeg conversion itself still needs a browser: its Node build is an empty module) | `tests/audio-decode-routing-test.mjs` |
+| `decodeForTiming` in `src/lib/sentence-timing.js` (mixdown, clamping, size and memory limits) | `tests/sentence-timing-decode-test.mjs` |
+| `openThunderDialog` in `src/electric/thunder.js` | `tests/thunder-dialog-test.mjs` |
+| the page script `src/pages/callback.js`: error codes, unknown link types and reset tokens (the branches decided before a request is made) | `tests/auth-callback-page-test.mjs` |
+| chunked and multi-line streams, the failure log line and the retry rules in `server/ai/anthropic.js` | `tests/anthropic-provider-edges-test.mjs` |
+
+Still open from the table: the mascot, `src/electric/chrome.js` and `sound-wave.js`, `src/home/dashboard.js`, `src/main.js`, the rest of `src/pages/*` (sign-in `auth.js`, `transcript.js`, `eval.js`), `runSpeakerCheck` (it imports `onnxruntime-web` directly, so a test would need a module hook that swaps the package), and the private clustering and verification steps of `src/engine/diarize.js`, which are described in [../modules/speaker-detection-pipeline.md](../modules/speaker-detection-pipeline.md) but are not exported.
+
+The generated-input tests added the same day are listed in [generated-input-tests.md](generated-input-tests.md).
