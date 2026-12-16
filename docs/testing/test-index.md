@@ -265,6 +265,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/retrieve-select-test.mjs` | Choosing which lines of a long recording Ask sees (server/ai/retrieve.js): bm25, needsRetrieval, selectContext, formatExcerpts. |
 | `tests/retrieve-tokenize-chunks-test.mjs` | Ask retrieval basics (server/ai/retrieve.js): tokenize (stop words, stemming, accents) and buildChunks (grouping lines). |
 | `tests/secrets-hygiene-test.mjs` | Repo hygiene: nothing that looks like a real secret is committed, and no .env file other than .env.example is tracked. |
+| `tests/seek-anchor-shift-test.mjs` | Where sentence playback starts (seekToSentence and sentenceAnchor in src/lib/seek.js): invariants when word times, bias, lead and prevEnd change. |
 | `tests/seek-anchor-test.mjs` | Where a sentence starts in the word times (src/lib/seek.js sentenceAnchor / seekToSentence): the onset of its first word, the floor that keeps out the speech before it, bias handling, and the null answers for missing word times. |
 | `tests/seek-quiet-point-edges-test.mjs` | lib/seek.js quietPoint at its limits: windows too short, clamping to the samples, 16-bit scale, ties and window edges. |
 | `tests/seek-test.mjs` | Where playback starts for a sentence (src/lib/seek.js): sentenceAnchor, seekToSentence, quietPoint. |
