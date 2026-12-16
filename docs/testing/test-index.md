@@ -384,6 +384,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/vercel-functions-config-test.mjs` | vercel.json functions (read-only): every function pattern names api files that exist, each AI endpoint (ask, insights, tools, across) has a time limit, the limits are… |
 | `tests/voice-guard-constants-test.mjs` | The tuned limits in src/engine/voice-guard.js: sample lengths and the voice-matching threshold. |
 | `tests/voice-guard-merge-chains-test.mjs` | mergeSameVoices and centroidsOf (src/engine/voice-guard.js) on the cases that are easy to get wrong: a chain of similar voices, the threshold itself, who keeps the name, and speakers with no fingerprint. |
+| `tests/voice-guard-merge-properties-test.mjs` | Same-voice merging (mergeSameVoices, voiceSamples, centroidsOf in src/engine/voice-guard.js) as properties over seeded random transcripts. |
 | `tests/voice-guard-samples-test.mjs` | Voice fingerprint sampling in src/engine/voice-guard.js: voiceSamples (which stretches), centroidsOf (average voice), constants. |
 | `tests/voice-guard-test.mjs` | The same-voice check on the combined speaker result (src/engine/voice-guard.js): which stretches are fingerprinted, average voices, merging two names for… |
 | `tests/web-manifest-test.mjs` | public/site.webmanifest: the installable-app description is valid JSON, points at real files and is linked from the pages. |
