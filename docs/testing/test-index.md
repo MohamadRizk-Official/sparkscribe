@@ -194,6 +194,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/mascot-animator-test.mjs` | Mascot clips and animator (src/mascot/motion.js): sampleClip, climbRise, CYCLES, Animator base/clip handling. |
 | `tests/mascot-bus-test.mjs` | How the app talks to the mascot (src/mascot/bus.js): mascotSignal and mascotTravel never throw and never need a mascot. |
 | `tests/mascot-clips-invariants-test.mjs` | Every keyframed mascot clip in CLIPS (src/mascot/motion.js) is well formed: sorted key times, full finite poses, sane duration and ends. |
+| `tests/mascot-clips-rest-test.mjs` | Where the mascot clips (CLIPS in src/mascot/motion.js) start and end: at rest, a full twist for snap-end clips, and a clean hand-back. |
 | `tests/mascot-cycles-bounds-test.mjs` | The mascot's looping cycles (CYCLES in src/mascot/motion.js) stay finite and bounded over time, leave REST alone, and mirror correctly per side. |
 | `tests/mascot-gait-test.mjs` | The mascot's walking and running cycle (src/mascot/motion.js, CYCLES.gait). |
 | `tests/mascot-motion-helpers-test.mjs` | Mascot pose helpers (src/mascot/motion.js): mirror, lerpPose, sampleClip bounds, climbRise, support. |
