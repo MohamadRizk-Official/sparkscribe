@@ -197,6 +197,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/mascot-clips-rest-test.mjs` | Where the mascot clips (CLIPS in src/mascot/motion.js) start and end: at rest, a full twist for snap-end clips, and a clean hand-back. |
 | `tests/mascot-cycles-bounds-test.mjs` | The mascot's looping cycles (CYCLES in src/mascot/motion.js) stay finite and bounded over time, leave REST alone, and mirror correctly per side. |
 | `tests/mascot-gait-test.mjs` | The mascot's walking and running cycle (src/mascot/motion.js, CYCLES.gait). |
+| `tests/mascot-model-rig-test.mjs` | The 3D mascot model (src/mascot/model.js buildMascot): its joint hierarchy, mirrored limbs, deterministic geometry and clean disposal. |
 | `tests/mascot-motion-helpers-test.mjs` | Mascot pose helpers (src/mascot/motion.js): mirror, lerpPose, sampleClip bounds, climbRise, support. |
 | `tests/mascot-motion-test.mjs` | Mascot pose maths (src/mascot/motion.js): channels, pose/mirror/lerpPose, smoothstep, support height. |
 | `tests/merge-boundary-words-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap): what counts as overlap and what does not. |
