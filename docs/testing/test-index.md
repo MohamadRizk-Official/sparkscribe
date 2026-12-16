@@ -201,6 +201,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/mascot-model-rig-test.mjs` | The 3D mascot model (src/mascot/model.js buildMascot): its joint hierarchy, mirrored limbs, deterministic geometry and clean disposal. |
 | `tests/mascot-motion-helpers-test.mjs` | Mascot pose helpers (src/mascot/motion.js): mirror, lerpPose, sampleClip bounds, climbRise, support. |
 | `tests/mascot-motion-test.mjs` | Mascot pose maths (src/mascot/motion.js): channels, pose/mirror/lerpPose, smoothstep, support height. |
+| `tests/mascot-stage-test.mjs` | The mascot stage (src/mascot/stage.js createStage) with a stand-in WebGL context: pose-to-joint mapping, arm reach, look direction and rendering. |
 | `tests/merge-boundary-words-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap): what counts as overlap and what does not. |
 | `tests/merge-edges-test.mjs` | Edge cases of engine/merge.js mergeOverlap: empty sides, punctuation/case, fuzzy match, cut-off word, maxWords. |
 | `tests/merge-normalisation-test.mjs` | mergeOverlap (engine/merge.js): how words are compared at the seam (case, punctuation, accents), the maxWords limit and the trimming of the outputs. |
