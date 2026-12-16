@@ -112,6 +112,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/course-tone-test.mjs` | A course's accent colour (src/lib/course-tone.js): stable, one of five palette tones. |
 | `tests/csp-policy-test.mjs` | The Content-Security-Policy-Report-Only header in vercel.json: it reports (does not block) and locks down the parts that are never needed: plugins, framing, base URL changes and foreign form targets. |
 | `tests/ctc-align-test.mjs` | Word timing for sentence clicks (src/lib/ctc-align.js) on synthetic letter probabilities: forced alignment places known words, and a paragraph whose opening… |
+| `tests/ctc-alignment-properties-test.mjs` | Seeded random properties of forcedAlign, alignParagraph and refineStarts (src/lib/ctc-align.js) over arbitrary letter scores. |
 | `tests/ctc-hand-built-alignment-test.mjs` | forcedAlign, alignParagraph and refineStarts (src/lib/ctc-align.js) on tiny hand-built letter scores: where words land, words with no known letters, too few frames, and how a word start moves to an onset peak (latest peak or highest peak). |
 | `tests/ctc-letters-test.mjs` | lettersOf and the alignment settings in src/lib/ctc-align.js: which characters of a word reach the aligner. |
 | `tests/db-settle-secret-warning-test.mjs` | settleAi (server/db.js) when AI_LIMITS_REQUIRED=1 but no database secret is set: it says so once, never records a cost, and does not call the database. |
