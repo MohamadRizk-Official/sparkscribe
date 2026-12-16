@@ -240,6 +240,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/pricing-format-rules-test.mjs` | Plan text helpers (src/lib/pricing-catalog.js): money, allowance, times, perHour, priceGap, priceLines and planFromRow, including zero, free and introductory prices. |
 | `tests/pricing-lineup-test.mjs` | The four-tier lineup from docs/PROJECT-CONTEXT.md run through the price formatting helpers (src/lib/pricing-catalog.js): Free 30 min; Flash $5.99/mo ($1… |
 | `tests/pricing-yearly-edges-test.mjs` | lib/pricing-catalog.js formatting: money, allowance, yearly savings and the two price-line shapes, on boundary inputs. |
+| `tests/prompts-detailed-expand-test.mjs` | The detailed-summary and keyword-expansion schemas and hints in server/ai/prompts.js. |
 | `tests/prompts-instructions-test.mjs` | The instruction builders in server/ai/prompts.js: overviewInstructions, expandInstructions, gradeInstructions, and the fallback for an unknown recording type. |
 | `tests/prompts-schemas-test.mjs` | The structured-output schemas in server/ai/prompts.js: every recording type has an insight spec, and every schema is strict (all properties required, no… |
 | `tests/prompts-system-test.mjs` | The system prompts in server/ai/prompts.js: the transcript analyst and the Ask prompt both carry the shared "exact meaning" and speaker rules verbatim, and… |
