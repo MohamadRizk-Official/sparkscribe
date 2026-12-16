@@ -279,6 +279,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/segments-clock-test.mjs` | Clock helpers of src/lib/segments.js: parseClock ("1:02:03" -> seconds) and fmtClock (seconds -> "m:ss" / "h:mm:ss"). |
 | `tests/segments-row-filtering-test.mjs` | segmentsFromRow and toStoredSegments (src/lib/segments.js): which saved lines are kept, how missing fields are filled in, the older text-only format, and the stored sh… |
 | `tests/segments-rows-test.mjs` | segmentsFromRow in src/lib/segments.js: stored segments, and the paragraph fallback for older saves. |
+| `tests/segments-storage-roundtrip-test.mjs` | Saving and re-reading transcript lines (src/lib/segments.js): stored form and segmentsFromRow keep text, speakers, order and original labels. |
 | `tests/segments-stored-test.mjs` | The stored (compact) segment form in src/lib/segments.js: toStoredSegments, segmentsToStored, normalizeRecordingType. |
 | `tests/segments-text-classifiers-test.mjs` | Small text helpers in src/lib/segments.js: parseClock and fmtClock round trips and bad input, citedIds, estimateTokens, normalizeRecordingType, and the question/answer classifiers (isFollowUp, refersToPlayback, isNegativeAnswer). |
 | `tests/sentence-onsets-test.mjs` | sentenceOnsets and alignWords edge cases in src/lib/align-words.js (when each sentence of a paragraph starts). |
