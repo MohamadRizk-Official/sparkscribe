@@ -205,6 +205,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/metrics-normalize-test.mjs` | Text normalisation for the accuracy metrics (src/lib/metrics.js normalizeText, words). |
 | `tests/metrics-terms-speakers-test.mjs` | Key-term recall and word-level speaker attribution (src/lib/metrics.js termRecall, speakerAttribution). |
 | `tests/metrics-test.mjs` | Speaker metrics (accuracy/lab/metrics.mjs) on hand-computed cases. |
+| `tests/metrics-text-invariants-test.mjs` | Accuracy metrics (src/lib/metrics.js) on how texts are compared: normalisation is idempotent, spacing and punctuation never count as errors,. |
 | `tests/metrics-wer-test.mjs` | Word and character error rates (src/lib/metrics.js align, wer, cer, pct), checked against hand-counted cases. |
 | `tests/migration-rollbacks-test.mjs` | Migration rollbacks (read-only): from the AI usage limits migration on, every migration has a matching rollback file in supabase/proposed/rollback/, a… |
 | `tests/migrations-column-grants-test.mjs` | Migrations (read-only): the browser can never choose who owns a row or change billing state. |
