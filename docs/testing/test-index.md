@@ -367,6 +367,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/tools-model-output-contract-test.mjs` | What every Create tool in server/ai/tools.js promises the rest of the server, for all tools at once: each has a name for the model call, a schema, instructions that read as finished text, and a validator (and optional tidy-up step) that survives a model answer with nothing in it, with fields set to null, and reports a count of dropped items. |
 | `tests/tools-test.mjs` | Phase 5 tool pipeline with the in-memory store + mock provider (no network, no key, no cost). |
 | `tests/tools-validators-test.mjs` | The checks each Create-tab tool runs after the model answers (server/ai/tools.js): Action Plan, Exam Points, Study Guide, Definitions, the exam wording test… |
+| `tests/transcript-basis-invariants-test.mjs` | The transcript fingerprint (transcriptBasis in src/lib/speaker-refs.js): what it ignores (names, ids, spacing) and what it must notice. |
 | `tests/transcripts-data-calls-test.mjs` | Saved transcripts (src/lib/transcripts.js): the save/update/delete requests, retry safety, and the sign-in hand-off. |
 | `tests/transcripts-error-paths-test.mjs` | What the saved-transcript calls do when the database says no (src/lib/transcripts.js): every call throws the database's own error so the page can show it, an empty answer from an update or delete means "not yours or already gone" and says so. |
 | `tests/transcripts-fmtdate-test.mjs` | fmtDate (src/lib/transcripts.js): the "date · time" line shown on a recording. |
