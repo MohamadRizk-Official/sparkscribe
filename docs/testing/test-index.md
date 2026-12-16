@@ -142,6 +142,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/export-doc-builders-test.mjs` | insights/export.js document builders: toText, toMarkdown, fileBase and the subtitle time format on small inputs. |
 | `tests/export-pdf-default-font-test.mjs` | toPdf (src/insights/export.js) with no font loader passed, the way the page calls it. |
 | `tests/export-test.mjs` | Export builders (src/insights/export.js): every implemented format, Unicode, special characters, line breaks, long transcripts, empty input, subtitle timing. |
+| `tests/fetch-blob-integrity-test.mjs` | fetchBlobURL and withTimeout (src/lib/fetch-progress.js): downloaded bytes arrive unchanged, progress never goes back, no timer is left running. |
 | `tests/fetch-blob-url-fakes-test.mjs` | fetchBlobURL and withTimeout (src/lib/fetch-progress.js) with hand-made responses: progress numbers for a streamed and a non-streamed body, a failed status, a stalled download, and the timeout wrapper. |
 | `tests/fetch-model-cache-test.mjs` | Model files kept in the browser's Cache Storage (src/engine/fetch-model.js cachedModel): the second load comes from the cache without a download, a cached copy that fails its checksum is downloaded again and replaced, a download that fails its checksum is never cached, and a broken cache never stops the load. |
 | `tests/fetch-model-test.mjs` | Model downloads with a checksum (src/engine/fetch-model.js cachedModel, prefetchModel), without browser cache storage: progress reports, the SHA-256 check,… |
