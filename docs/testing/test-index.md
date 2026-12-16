@@ -116,6 +116,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ctc-letters-test.mjs` | lettersOf and the alignment settings in src/lib/ctc-align.js: which characters of a word reach the aligner. |
 | `tests/db-settle-secret-warning-test.mjs` | settleAi (server/db.js) when AI_LIMITS_REQUIRED=1 but no database secret is set: it says so once, never records a cost, and does not call the database. |
 | `tests/db-start-artifact-claim-test.mjs` | startArtifact (server/db.js): how a tool result is claimed before it is generated. A new one is inserted as "generating" and a duplicate claim loses quietly; an existing one is updated only if it has not changed since it was read, so two requests cannot both generate it. |
+| `tests/decoding-logprob-recorder-test.mjs` | Whisper confidence signals in src/engine/decoding.js: TokenLogprobRecorder's average log-probability of the chosen tokens and compressionRatio. |
 | `tests/details-pop-outside-placement-test.mjs` | The "Details" panel (src/lib/details-pop.js): closing on a click outside it, and where it is placed near the edges of the window. |
 | `tests/details-pop-test.mjs` | The "Details" panel (src/lib/details-pop.js): builds an escaped definition list, toggles on its button, and closes on Escape or scroll. |
 | `tests/dialogs-add-recordings-test.mjs` | addRecordingsDialog (src/library/dialogs.js): the searchable list for adding recordings to a course: locked members, filter, pick count, load errors. |
