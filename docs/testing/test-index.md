@@ -93,6 +93,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/clean-filler-forms-test.mjs` | Filler and stutter removal in src/lib/clean.js (cleanText): spelling variants, sentence starts, text left alone. |
 | `tests/clean-filler-test.mjs` | Clean reading view, hesitation sounds (src/lib/clean.js cleanText): fillers go, meaningful words and edge cases stay. |
 | `tests/clean-hesitation-edges-test.mjs` | cleanText (src/lib/clean.js), hesitation sounds and stutters at the edges: filler at the start of a sentence, between commas, spelled long, a line that is only filler, and empty input. |
+| `tests/clean-never-adds-words-test.mjs` | cleanText (src/lib/clean.js) on seeded random lines built from filler, repeats, stutters and ordinary words: it only ever deletes. |
 | `tests/clean-repeats-test.mjs` | Clean reading view, repetitions and stutters (src/lib/clean.js cleanText). |
 | `tests/clean-text-keeps-meaning-test.mjs` | The clean reading view (src/lib/clean.js cleanText): it removes hesitation sounds, immediate repeats and stutters, but keeps words that can carry meaning, emphasis, numbers and other languages, and never turns a line into nothing. |
 | `tests/client-server-boundary-test.mjs` | Browser/server boundary (read-only): src never imports server code or reads secrets; server logs never print secret values. |
