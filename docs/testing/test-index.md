@@ -193,6 +193,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/loops-test.mjs` | Runaway-repetition detection (src/engine/loops.js): thresholds, tail runs, text cutting, punctuation tidying. |
 | `tests/mascot-animator-test.mjs` | Mascot clips and animator (src/mascot/motion.js): sampleClip, climbRise, CYCLES, Animator base/clip handling. |
 | `tests/mascot-bus-test.mjs` | How the app talks to the mascot (src/mascot/bus.js): mascotSignal and mascotTravel never throw and never need a mascot. |
+| `tests/mascot-clips-invariants-test.mjs` | Every keyframed mascot clip in CLIPS (src/mascot/motion.js) is well formed: sorted key times, full finite poses, sane duration and ends. |
 | `tests/mascot-gait-test.mjs` | The mascot's walking and running cycle (src/mascot/motion.js, CYCLES.gait). |
 | `tests/mascot-motion-helpers-test.mjs` | Mascot pose helpers (src/mascot/motion.js): mirror, lerpPose, sampleClip bounds, climbRise, support. |
 | `tests/mascot-motion-test.mjs` | Mascot pose maths (src/mascot/motion.js): channels, pose/mirror/lerpPose, smoothstep, support height. |
