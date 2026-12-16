@@ -229,6 +229,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/onnx-output-test.mjs` | Appending an extra graph output to an ONNX file (src/lib/onnx-output.js): the exact protobuf bytes, idempotence, input handling. |
 | `tests/onset-head-receptive-field-test.mjs` | The word-onset head (onsetScores in src/lib/onset-head.js) with real, non-zero weights: hand-computed scores and the receptive field. |
 | `tests/onset-head-shape-test.mjs` | Word-onset head (src/lib/onset-head.js): float16 decoding, the weight-file size check and the output shape. |
+| `tests/onset-head-weight-layout-test.mjs` | The word-onset head file format (src/lib/onset-head.js): float16 decoding at its edges and how loadOnsetHead cuts the weights into six parts. |
 | `tests/onset-head-weights-test.mjs` | The word-onset head's weights file (src/lib/onset-head.js): halfToFloat on special values, the expected number of weights, how loadOnsetHead splits them, and that an all-zero head scores every frame 0. |
 | `tests/onset-test.mjs` | Sentence-click word starts (addendum 4 of accuracy/research/speaker-2026-10-30/PROTOCOL.md): the extra model output appended to an ONNX file… |
 | `tests/package-scripts-test.mjs` | package.json (read-only): every file a script runs exists, the SQL scenarios cover each migration that has a rollback, and the libraries that build… |
