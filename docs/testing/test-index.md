@@ -83,6 +83,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/brand-markup-test.mjs` | The shared brand markup (src/lib/brand-markup.js): markSvg, BRAND_HTML, MARK_HTML, LEGAL_HTML. |
 | `tests/brand-pulse-test.mjs` | sparkPulse (src/lib/brand.js): replays the logo's one-off pulse by toggling the "is-sparking" class, and clears it when the last bar's light animation ends. |
 | `tests/brand-spark-pulse-test.mjs` | The logo pulse (src/lib/brand.js): sparkPulse restarts the "is-sparking" class on every mark, and the last step of the animation removes it again. |
+| `tests/breath-envelope-scaling-test.mjs` | The loudness envelope behind click-to-play (src/lib/breath.js envelopeFromSamples, breathBefore) on synthetic audio. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
 | `tests/captcha-script-load-test.mjs` | Loading Cloudflare's Turnstile script (src/lib/captcha.js): the page adds one <script>, a failed load leaves the widget |
 | `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
