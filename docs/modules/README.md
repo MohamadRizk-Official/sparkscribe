@@ -139,5 +139,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `scripts/stripe-test-flows.mjs` | [stripe-test-flows.md](stripe-test-flows.md) | none: needs live Stripe test mode |
 | `scripts/stripe-permissions.mjs` | [stripe-permissions.md](stripe-permissions.md) | `tests/stripe-permissions-test.mjs`, `tests/stripe-permissions-helpers-test.mjs`, `tests/stripe-auth-test.mjs` |
 | `scripts/build-legal.mjs` | [build-legal.md](build-legal.md) | `tests/legal-guard-test.mjs` |
+| `scripts/build-email-templates.mjs` | [build-email-templates.md](build-email-templates.md) | `tests/email-templates-rules-test.mjs`, `tests/email-templates-apply-map-test.mjs` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
