@@ -137,5 +137,6 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/main.js` (transcript view) | [home-transcript-view.md](home-transcript-view.md) | none: needs a DOM |
 | `scripts/billing-check.mjs` | [billing-check.md](billing-check.md) | none: needs live Stripe and Supabase |
 | `scripts/stripe-test-flows.mjs` | [stripe-test-flows.md](stripe-test-flows.md) | none: needs live Stripe test mode |
+| `scripts/stripe-permissions.mjs` | [stripe-permissions.md](stripe-permissions.md) | `tests/stripe-permissions-test.mjs`, `tests/stripe-permissions-helpers-test.mjs`, `tests/stripe-auth-test.mjs` |
 
 See also [../TESTING.md](../TESTING.md) and [../PROJECT-CONTEXT.md](../PROJECT-CONTEXT.md).
