@@ -52,7 +52,7 @@ its own `package.json` and its `node_modules` is git-ignored.
 `stripe-real.test.mjs` refuses any key that does not start with `sk_test_`. Everything it creates is tagged
 `sparkscribe_scope=qa-local`, which deployed webhooks ignore (`billingScope` in `server/billing/config.js`), and it
 refuses to run if a deployed webhook endpoint does not check that tag. Customers and test clocks are deleted at the
-end, and the results are written to `qa/out/stripe-real.json`. See
+end, and the results are written to a JSON file in the git-ignored `qa/out` folder. See
 [billing-server-tests.md](billing-server-tests.md) for how the Node-side billing tests relate to these.
 
 ## Writing one
