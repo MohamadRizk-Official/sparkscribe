@@ -349,6 +349,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/stripe-webhook-guards-test.mjs` | POST /api/stripe-webhook (api/stripe-webhook.js): what it refuses before any event is handled. |
 | `tests/stripe-webhook-signed-test.mjs` | POST /api/stripe-webhook (api/stripe-webhook.js) with a correctly signed, fresh event. |
 | `tests/study-attribution-coverage-test.mjs` | Study item guards in server/ai/study.js: sameQuestion, restates, uncoveredConcepts, keepsAttribution, inheritRefs. |
+| `tests/study-attribution-stances-test.mjs` | keepsAttribution (server/ai/study.js) on stances and spellings the first test misses: criticized claims answered No, criticism wording, quotations, accents and short holder names. |
 | `tests/study-fill-test.mjs` | fillInstructions and speakerNote (server/ai/study.js): the prompt that asks for one flashcard or question per concept that has none yet, and the speaker… |
 | `tests/study-helpers-test.mjs` | Small study-engine helpers (server/ai/study.js) not covered in study-test.mjs: contentWords, lecturerWord, sameQuestion, uncoveredConcepts, inheritRefs,… |
 | `tests/study-instructions-test.mjs` | Prompt builders for flashcards and quizzes (server/ai/study.js): the count ceiling, settings, speaker notes and shared rules. |
