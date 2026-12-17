@@ -21,6 +21,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-digest-test.mjs` | digestOf and mapOf (server/ai/across.js) against a tiny fake database: which stored results count as current, what the digest keeps, and that mapOf picks… |
 | `tests/across-guide-grounding-test.mjs` | Combined study guide grounding (server/ai/across.js groundGuide, guideInstructions): every item must rest on concepts that exist, recordings are labelled by… |
 | `tests/across-guide-guards-test.mjs` | Combined study guide guards and prompt contract (server/ai/across.js: guideAcross, loadCollection, ACROSS_SYSTEM, GUIDE_SCHEMA). |
+| `tests/across-history-selection-test.mjs` | Saved Thunder work as listed for the page (across.js historySets, threadFor): selections are grouped and deleted recordings are flagged. |
 | `tests/across-history-test.mjs` | Saved Thunder history (server/ai/across.js + lib/across-refs.js) with the in-memory store and the mock provider: what is stored (tokens, never names), how a… |
 | `tests/across-keywords-step-test.mjs` | Asking across recordings (server/ai/across.js, askAcross via /api/across). |
 | `tests/across-map-strings-test.mjs` | Rewriting every text in a stored result (src/lib/across-refs.js mapStrings): strings are transformed, while snapshot and reference fields (sources, recordings, refs, key, label, transcriptionId, concept) are copied as they are; the input is never changed. |
