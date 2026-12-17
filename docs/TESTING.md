@@ -96,9 +96,14 @@ Running the `api/` handlers after sign-in with no network (streaming, saved resu
 | [generated-input-tests.md](testing/generated-input-tests.md) | you want a rule checked over many generated inputs |
 | [repo-checks.md](testing/repo-checks.md) | a link, page, migration or secret check fails and you need to know what it looks at |
 | [finding-untested-code.md](testing/finding-untested-code.md) and [block-coverage.md](testing/block-coverage.md) | you want to find functions or lines no test runs |
+| [qa-folder-map.md](testing/qa-folder-map.md) | you want to know what is in `qa/` and which of it `npm test` covers |
+| [browser-e2e-suite.md](testing/browser-e2e-suite.md) | you want to run or write a browser suite on the QA harness (`qa/e2e/`, `qa/harness/`) |
+| [sql-test-suites.md](testing/sql-test-suites.md) | you want to check a database rule on an isolated Postgres (`npm run test:sql`) |
+| [ai-evaluation-scripts.md](testing/ai-evaluation-scripts.md) | you want to measure the real model's flashcards, quizzes or grounding (`qa/ai-eval/`, `qa/ai-real/`) |
 | [test-index.md](testing/test-index.md) | you want the test for a module, or must add a row for a new test file |
 
 ## Accuracy tools (not part of `npm test`)
 The recording-based accuracy measurements are separate from the unit tests and need local audio. Guides:
 `docs/ACCURACY-SCRIPTS.md` (the command-line scripts), `docs/ACCURACY-LAB-METRICS.md` (the speaker-detection metrics) and
-`docs/ACCURACY-TEST-RECORDINGS.md` (the generated regression and synthetic recordings).
+`docs/ACCURACY-TEST-RECORDINGS.md` (the generated regression and synthetic recordings). The evidence behind the
+October 2026 speaker-engine decision is in `docs/ACCURACY-RESEARCH-SPEAKER.md`.
