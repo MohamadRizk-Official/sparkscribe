@@ -270,6 +270,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/prompts-system-test.mjs` | The system prompts in server/ai/prompts.js: the transcript analyst and the Ask prompt both carry the shared "exact meaning" and speaker rules verbatim, and… |
 | `tests/provider-production-test.mjs` | getProvider (server/ai/provider.js) on a production deployment. |
 | `tests/provider-test.mjs` | Model selection (server/ai/provider.js): taskConfig and getProvider. |
+| `tests/qa-e2e-lib-test.mjs` | The browser test helpers (qa/e2e/lib.js) that need no page: makeWav, runTests, assert, eq, waitFor and knobs. |
 | `tests/quiet-point-test.mjs` | Finding the pause between two sentences that follow each other closely (src/lib/seek.js quietPoint): the quietest 10 ms step of the span, for float and 16-bit samples, and null when the span is too short or outside the audio. |
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
 | `tests/quiz-run-flow-test.mjs` | Practice Quiz run lifecycle (src/insights/quiz-engine.js): start, answer, advance, summary, then retake only the missed. |
