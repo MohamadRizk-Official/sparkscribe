@@ -275,6 +275,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/qa-e2e-lib-test.mjs` | The browser test helpers (qa/e2e/lib.js) that need no page: makeWav, runTests, assert, eq, waitFor and knobs. |
 | `tests/qa-harness-seed-test.mjs` | The QA harness seed (qa/harness/seed.json) is exactly what make-seed.mjs writes (run from a temporary copy) and its four recordings have the shape the browser suites rely on. |
 | `tests/qa-scripts-parse-test.mjs` | The QA and research scripts that npm test never runs still parse, their local and harness-absolute imports exist, and each browser suite exports a function and opens with a comment. |
+| `tests/qa-static-stall-server-test.mjs` | The stalling static server (qa/harness/static-stall.mjs) from a temporary copy over a fake build: site headers, clean URLs, 404 and 403 answers, and the /__stall switch that stops the FFmpeg download after 1 MiB. |
 | `tests/qa-suites-docs-test.mjs` | The QA guides (docs/testing browser, SQL and AI evaluation) name every suite file, harness endpoint, knob and measure that really exists, and test:sql lists every SQL script but the network one. |
 | `tests/quiet-point-test.mjs` | Finding the pause between two sentences that follow each other closely (src/lib/seek.js quietPoint): the quietest 10 ms step of the span, for float and 16-bit samples, and null when the span is too short or outside the audio. |
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
