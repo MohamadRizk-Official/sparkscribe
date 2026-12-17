@@ -350,6 +350,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/study-spares-trim-test.mjs` | studyItems (server/ai/studyrun.js, flashcards). |
 | `tests/study-test.mjs` | Study engine 2 checks (server/ai/study.js) and stable speaker references (src/lib/speaker-refs.js). |
 | `tests/study-true-false-test.mjs` | pickTrueFalse and shuffledKeys (server/ai/study.js): how true/false questions get their answer after the model has written each one TRUE with a false_statement. |
+| `tests/study-validate-flashcards-test.mjs` | Flashcard validation (study.js validateFlashcards): which model-written cards are kept, repaired or dropped, and why. |
 | `tests/study-validate-quiz-test.mjs` | Quiz validation (server/ai/study.js validateQuiz): which model-written questions are kept, fixed or dropped, and why. |
 | `tests/study-wording-guards-test.mjs` | Question-quality guards in server/ai/study.js: isCircular, vagueStart, lecturerWord, dropNeedlessAttribution. |
 | `tests/studyguide-compose-test.mjs` | Study guide composition (server/ai/studyrun.js: studyGuide). |
