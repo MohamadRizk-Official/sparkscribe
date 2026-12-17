@@ -29,7 +29,11 @@ const port = await new Promise((res) => { const s = net.createServer().listen(0,
 const child = spawn(process.execPath, [join(tmp, 'qa/harness/static-stall.mjs'), String(port)], { stdio: ['ignore', 'pipe', 'inherit'] });
 const stop = () => { child.kill(); rmSync(tmp, { recursive: true, force: true }); };
 try {
-  await new Promise((res, rej) => { child.stdout.on('data', (d) => /static \(stall switch\)/.test(String(d)) && res()); child.on('exit', () => rej(new Error('server exited'))); setTimeout(() => rej(new Error('server did not start')), 8000); });
+  await new Promise((res, rej) => {
+    const timer = setTimeout(() => rej(new Error('server did not start')), 8000);
+    child.stdout.on('data', (d) => { if (/static \(stall switch\)/.test(String(d))) { clearTimeout(timer); res(); } });
+    child.on('exit', () => { clearTimeout(timer); rej(new Error('server exited')); });
+  });
   const get = (path) => new Promise((res, rej) => http.get({ host: '127.0.0.1', port, path }, (r) => { const parts = []; r.on('data', (c) => parts.push(c)); r.on('end', () => res({ status: r.statusCode, headers: r.headers, body: Buffer.concat(parts) })); }).on('error', rej));
   // a request whose body is read for `ms` and then abandoned: how many bytes arrived, and whether it ended
   const partial = (path, ms) => new Promise((res, rej) => {
