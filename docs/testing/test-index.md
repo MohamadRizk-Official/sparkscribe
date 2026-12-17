@@ -310,6 +310,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/service-constants-test.mjs` | Constants of the AI service (server/ai/service.js) and the retrieval budgets (server/ai/retrieve.js). |
 | `tests/service-detailed-summary-test.mjs` | generate() in server/ai/service.js for a detailed summary, with the in-memory store and the mock provider: sections are grounded and kept in order, the speaker table is added, a second request is served from storage, and bad requests are refused with their codes. |
 | `tests/service-grade-guards-test.mjs` | Short-answer grading guards (server/ai/service.js gradeShortAnswer): refused before any AI is called or any usage is reserved. |
+| `tests/service-grade-verdicts-test.mjs` | Short-answer grading (service.js gradeShortAnswer) once a quiz question is found: the prompt, the cleaned-up verdict and the usage ledger. |
 | `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
 | `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
