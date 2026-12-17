@@ -24,6 +24,7 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 14 | `cleanText` leaves `?.` after a removed closing filler; one stutter removed per run | yes (clean view) | cosmetic |
 | 15 | A streamed answer ignores its task's `timeoutMs` (Across Ask waits 55 s, not 50 s) | yes | low |
 | 16 | A setting given as an array (`{ size: ['more'] }`) is accepted and stored as an array | yes (request body) | low, own recordings only |
+| 17 | Saved Across selections list a deleted recording first instead of last | yes | cosmetic (order only) |
 
 Issues 12 to 16 were found while adding tests on 2026-12-15.
 
@@ -254,3 +255,18 @@ Issues 12 to 16 were found while adding tests on 2026-12-15.
 - **Impact:** low. The key says `more` while `settings.size` is an array, so code that compares with `=== 'more'` (for example `quizQuestionCount(minutes, size)`) treats it as the default, and a result made with default behaviour is stored under the key of the "more" choice, for that person's own recording only. Nothing is exposed and no other person's results are touched.
 - **Suggested fix (not applied):** require `typeof raw?.[name] === 'string'` before the `Object.hasOwn` check.
 - **Test status:** `tests/tool-settings-exhaustive-test.mjs` leaves these inputs out and checks every combination of valid choices, odd strings, prototype names and wrong types such as numbers and `null`.
+
+## 17. Deleted recordings sort first in a saved Across selection
+
+- **Where:** `historySets` in `server/ai/across.js` (the `.sort(... String(a.createdAt || '~').localeCompare(...))` near line 471).
+- **What the code says it does:** the `'~'` stand-in for a missing date looks meant to put deleted recordings (which have no date) last.
+- **What happens:** `localeCompare` uses locale collation, where `~` sorts before digits, so a deleted recording comes first.
+- **Reproduce:**
+  ```js
+  ['2026-01-01', '~', '2026-02-01'].sort((a, b) => a.localeCompare(b));
+  // [ '~', '2026-01-01', '2026-02-01' ]
+  ```
+  Save an Ask over recordings 1, 2 and 3, delete recording 3, then read the history: the order is `[3 (available: false), 1, 2]`, not `[1, 2, 3]`.
+- **Impact:** cosmetic. Only the order of the recordings listed inside one saved selection changes.
+- **Suggested fix (not applied):** compare with `<` / `>`, or sort on `available` first and then on the date.
+- **Test status:** `tests/across-history-selection-test.mjs` does not assert the order of deleted recordings.
