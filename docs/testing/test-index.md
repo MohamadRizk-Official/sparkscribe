@@ -67,6 +67,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/billing-api-flow-test.mjs` | POST /api/billing (api/billing.js) after sign-in, end to end with stand-ins. |
 | `tests/billing-authorize-test.mjs` | authorize() (server/billing/service.js): may this user start transcribing a recording of N seconds? The database answer (billing_status) and the plan catalogue are stand-ins; Stripe is never reached. |
 | `tests/billing-boundaries-test.mjs` | lib/billing.js display helpers at their boundaries: allowance labels, usage text, durations and usage level. |
+| `tests/billing-checkout-terms-test.mjs` | Checkout options and wording (billing/service.js createCheckout): Terms tick-box, automatic tax, expiring open pages and renewal text. |
 | `tests/billing-client-calls-test.mjs` | Billing calls from the browser (src/lib/billing.js): what is sent to /api/billing, how errors read, and the plan helpers. |
 | `tests/billing-config-test.mjs` | Billing gates and helpers (server/billing/config.js): paymentsEnabled, portalAllowed, checkoutAllowedFor, automaticTax, priceIdFor, introCouponFor,… |
 | `tests/billing-create-checkout-test.mjs` | createCheckout() (server/billing/service.js), the success path for a user with no subscription yet. |
