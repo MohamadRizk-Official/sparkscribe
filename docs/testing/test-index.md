@@ -27,6 +27,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-refs-helpers-test.mjs` | Helpers of src/lib/across-refs.js not covered by across-test.mjs: acrossSpeakers and mapStrings. |
 | `tests/across-render-edges-test.mjs` | lib/across-refs.js renderAcross / renderAcrossStreaming on unknown tokens, spacing, null input and half-written tokens. |
 | `tests/across-resolve-excerpts-test.mjs` | Saved Across results (server/ai/across.js resolveItem) and study-map excerpts (server/ai/studymap.js excerptIds). |
+| `tests/across-select-keywords-priority-test.mjs` | Across-recordings passage choice (across.js selectAcross, loadCollection): keywords and key-point lines rank passages, and R1 is the oldest. |
 | `tests/across-select-retrieval-test.mjs` | Choosing passages across recordings (server/ai/across.js selectAcross) once the collection is too big to send whole. |
 | `tests/across-status-test.mjs` | collectionStatus (server/ai/across.js): what the "across recordings" page learns before anything is asked: the recordings in order with labels, and whether… |
 | `tests/across-test.mjs` | Across recordings (server/ai/across.js) with the in-memory store and the mock provider: who can read what, how passages are chosen within a budget, citation… |
