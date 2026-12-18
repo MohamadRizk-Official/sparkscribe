@@ -36,6 +36,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ai-eval-fixtures-test.mjs` | The fixed evaluation recordings (qa/ai-eval/fixtures.mjs): every case is well formed, its planted concepts and traps are shaped as metrics.mjs expects, and segmentsOf lays lines out in time. |
 | `tests/ai-eval-metrics-test.mjs` | The study-engine evaluation measures (qa/ai-eval/metrics.mjs): itemsOf, measure and referenceCoverage on small flashcard and quiz sets. |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
+| `tests/ai-reservation-refusals-test.mjs` | Why the AI usage check says no (reserveAi in server/ai/service.js): the paused and unavailable breakers, the hourly limit's wait time in whole minute… |
 | `tests/ai-task-timeouts-test.mjs` | AI task limits (server/ai/provider.js, anthropic.js, vercel.json): defaults inside 60 s, long tasks only in 300 s functions, checks shorter than writing. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
 | `tests/align-words-onset-backoff-test.mjs` | alignWords / sentenceOnsets (lib/align-words.js): empty inputs, punctuation-insensitive matching and the per-word back-off for a sentence whose first words are unmatched. |
