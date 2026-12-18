@@ -141,6 +141,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/diarize-gap-properties-test.mjs` | Gap-finding helpers of src/engine/diarize.js (subtract, energyRuns, frameEnergy) as properties over seeded random inputs. |
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
 | `tests/docs-subfolder-paths-test.mjs` | Every source, test, script or migration path written in backticks in docs/testing, docs/database, docs/api, docs/auth and docs/seo must exist. |
+| `tests/electric-header-nav-test.mjs` | Page chrome (src/electric/chrome.js): the sticky header gets "is-scrolled" after the page scrolls past 8px (set up once per header), and the nav indi… |
 | `tests/electric-helpers-test.mjs` | Pure parts of the "Electric" UI modules: the speed options (src/electric/speed-menu.js) and Thunder's mark and Pricing link (src/electric/thunder.js). |
 | `tests/email-templates-apply-map-test.mjs` | scripts/apply-email-templates.mjs sends each generated template to Supabase under fixed configuration keys. |
 | `tests/email-templates-rules-test.mjs` | The generated auth email templates (docs/auth/email-templates, built by scripts/build-email-templates.mjs) follow the layout rules the script states: email-client HTML only, links to our own callback page, only Supabase's documented variables, and every template listed in subjects.json. |
