@@ -35,6 +35,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-token-variants-test.mjs` | tokenizeAcross, renderAcross and renderAcrossStreaming (src/lib/across-refs.js): the spellings of a recording or speaker reference that become {{R1}} tokens, reference… |
 | `tests/ai-eval-fixtures-test.mjs` | The fixed evaluation recordings (qa/ai-eval/fixtures.mjs): every case is well formed, its planted concepts and traps are shaped as metrics.mjs expects, and segmentsOf lays lines out in time. |
 | `tests/ai-eval-metrics-test.mjs` | The study-engine evaluation measures (qa/ai-eval/metrics.mjs): itemsOf, measure and referenceCoverage on small flashcard and quiz sets. |
+| `tests/ai-limits-seeds-test.mjs` | The starting AI limits seeded for each plan (read from the migrations, read-only): every plan of the four-tier lineup has a row, limits rise with the tier, and a plan's… |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
 | `tests/ai-reservation-refusals-test.mjs` | Why the AI usage check says no (reserveAi in server/ai/service.js): the paused and unavailable breakers, the hourly limit's wait time in whole minute… |
 | `tests/ai-task-timeouts-test.mjs` | AI task limits (server/ai/provider.js, anthropic.js, vercel.json): defaults inside 60 s, long tasks only in 300 s functions, checks shorter than writing. |
