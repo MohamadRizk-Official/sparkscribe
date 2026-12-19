@@ -33,3 +33,5 @@ anything and need no stand-ins. All are part of `npm test`.
 
 Known oddity the layout check tolerates: `20261017300000_yearly_billing` has an hour part of 30. See
 [../DATABASE-MIGRATIONS.md](../DATABASE-MIGRATIONS.md).
+
+Tests that compare **values** that must agree (limits, prices, error codes, storage keys) are in [cross-checks.md](cross-checks.md).
