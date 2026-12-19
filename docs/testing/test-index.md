@@ -285,6 +285,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/prompts-system-test.mjs` | The system prompts in server/ai/prompts.js: the transcript analyst and the Ask prompt both carry the shared "exact meaning" and speaker rules verbatim, and… |
 | `tests/provider-production-test.mjs` | getProvider (server/ai/provider.js) on a production deployment. |
 | `tests/provider-test.mjs` | Model selection (server/ai/provider.js): taskConfig and getProvider. |
+| `tests/published-time-limits-test.mjs` | Time limits quoted to people match the limits the code and database apply (read-only): the parked unsaved transcript is kept at most one hour (Privacy page), the recent… |
 | `tests/qa-across-fixtures-test.mjs` | The synthetic Across-recordings fixtures (qa/fixtures/across.mjs): saved-recording shape, unique ids, and the planted ground truth (a corrected claim, a moving launch date, a decided discount). |
 | `tests/qa-e2e-lib-test.mjs` | The browser test helpers (qa/e2e/lib.js) that need no page: makeWav, runTests, assert, eq, waitFor and knobs. |
 | `tests/qa-harness-seed-test.mjs` | The QA harness seed (qa/harness/seed.json) is exactly what make-seed.mjs writes (run from a temporary copy) and its four recordings have the shape the browser suites rely on. |
