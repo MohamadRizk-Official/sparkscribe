@@ -396,6 +396,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/supabase-configured-test.mjs` | The browser's Supabase module when the site HAS settings (src/lib/supabase.js): the shared client, the keepalive logout, the cached sign-in settings and the… |
 | `tests/supabase-unconfigured-test.mjs` | The browser's Supabase module when the site has no Supabase settings (src/lib/supabase.js): account features hide and nothing makes a network request. |
 | `tests/talk-time-gates-test.mjs` | The 5 s talking-time rule and people limits shared by combine.js (primaryCount, shouldCombine) and voice-guard.js (peopleIn, useCombined). |
+| `tests/terms-plan-table-test.mjs` | The plan table in the Terms page and the yearly answer in the Help page quote the same prices, allowances and features the migrations seed (read-only): monthly and yearl… |
 | `tests/test-file-style-test.mjs` | Style of the test files themselves (tests/*-test.mjs): each starts with a comment that says what it covers (the test index is built from it), can fail (assert, throw or a non-zero exit), and ends by reporting how many checks passed. |
 | `tests/test-index-complete-test.mjs` | docs/testing/test-index.md lists every test script in tests/ exactly once, and lists nothing that does not exist, so the index cannot drift from the folder. |
 | `tests/test-script-wiring-test.mjs` | Repo hygiene: every tests/*-test.mjs file is listed in the "test" script of package.json exactly once, and every file the script names exists. |
