@@ -434,6 +434,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/transport-controls-test.mjs` | The saved-recording audio transport (src/electric/transport.js: mountTransport). |
 | `tests/transport-duration-fallback-test.mjs` | The transport's length (src/electric/transport.js): the audio duration when real, else the page's own length, else 0. |
 | `tests/transport-keyboard-test.mjs` | Keyboard shortcuts of the saved-recording transport (src/electric/transport.js): space plays/pauses, arrows jump five seconds, M mutes. |
+| `tests/tuned-constants-doc-test.mjs` | docs/modules/tuned-constants.md (read-only): the values the page lists for the tuned constants are the values the code exports, and every test the page says pins a const… |
 | `tests/unseen-names-edges-test.mjs` | unseenNames (server/ai/studymap.js): finds names in a written item that the transcript never contains, so the item can carry a "spelled differently in the transcript" caution. |
 | `tests/usage-cost-test.mjs` | AI cost estimate (server/ai/usage.js estimateCost): per-model prices, cache rates, Haiku long-prompt tier, unknown models. |
 | `tests/usage-log-file-test.mjs` | The optional usage log file (server/ai/usage.js, AI_USAGE_LOG): each metered call is appended as one JSON line, nothing is written on Vercel, and a log file that cannot be written never breaks the request. |
