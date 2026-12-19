@@ -231,6 +231,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/migrations-definer-test.mjs` | Migrations (read-only): every function declared `security definer` pins its search_path in the same statement (the security advisor's rule), and no migration drops or… |
 | `tests/migrations-headers-test.mjs` | Migrations (read-only): every migration file has a 14-digit timestamp name, starts with a comment that says what it does, has a unique timestamp, holds at least one st… |
 | `tests/migrations-rls-test.mjs` | Migrations (read-only): every table created in the public schema has row-level security switched on somewhere in the migrations, and every table created in the private… |
+| `tests/migrations-unlimited-accounts-test.mjs` | Unlimited accounts migration (read-only): the private list is closed to every API role, the helper and the four replaced functions keep their security settings, and the… |
 | `tests/mock-provider-insights-types-test.mjs` | The mock AI provider (server/ai/mock.js) for "insights:<type>" tasks. |
 | `tests/mock-provider-task-shapes-test.mjs` | The mock AI provider (server/ai/mock.js) for the small tasks the main mock test does not run: definitions, exam_points, meeting_recap, action_plan and study_guide. Each returns the shape the validators expect, with the planted flaws they must catch. |
 | `tests/mock-provider-test.mjs` | The local mock AI provider (server/ai/mock.js): deterministic output, deliberate bad items for the grounding checks, the grade verdicts, failure injection… |
