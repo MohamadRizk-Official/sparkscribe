@@ -183,6 +183,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/http-test.mjs` | server/http.js request parsing: size limit and malformed bodies, whether or not the platform pre-parsed the body. |
 | `tests/ignore-files-test.mjs` | .gitignore and .vercelignore: both keep private material out. |
 | `tests/imports-resolve-test.mjs` | Import paths (read-only): every relative import in src/, server/ and api/ names a file that exists, and the server and API code never imports from the… |
+| `tests/input-limits-test.mjs` | Text boxes in the pages stop typing at the limit the server and the database apply (read-only): course names (80), recording titles (300), exam topics (1000), questions… |
 | `tests/insight-kinds-db-test.mjs` | Analysis kinds vs the database (read-only): the four kinds the server can generate and store (server/ai/service.js KINDS: overview, detailed summary, notes, insights)… |
 | `tests/insights-api-calls-test.mjs` | Browser side of the intelligence API (src/insights/api.js): requests, error shaping and the streamed answers (server-sent events). |
 | `tests/insights-api-unconfigured-test.mjs` | Browser side of the intelligence API (src/insights/api.js) when Supabase is not configured: there is no session to send, so every call fails as a "network"… |
