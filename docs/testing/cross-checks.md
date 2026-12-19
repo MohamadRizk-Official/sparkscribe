@@ -17,6 +17,7 @@ nothing, and are part of `npm test`. They are the same kind as the [repository c
 | seeded AI limits per plan | the two migrations that insert them, and the plan prices | `tests/ai-limits-seeds-test.mjs` |
 | plan prices, allowances, first-month price and extras in the Terms table and the Help answer | the seeded plans | `tests/terms-plan-table-test.mjs` |
 | "kept for at most one hour", "within 10 minutes", the reset link's hour | the Privacy page and messages, the code and the database function | `tests/published-time-limits-test.mjs` |
+| the `action` values each function accepts | the handlers in `api/` and the action tables in `docs/api/` | `tests/api-actions-doc-test.mjs` |
 | every error code a function can send | the code and [../API-ERROR-CODES.md](../API-ERROR-CODES.md) | `tests/api-error-codes-doc-test.mjs` |
 | every key kept in the browser | the code and [../BROWSER-STORAGE.md](../BROWSER-STORAGE.md) | `tests/browser-storage-doc-test.mjs` |
 | model prices | the table in [../modules/ai-usage.md](../modules/ai-usage.md) and `estimateCost` | `tests/ai-price-table-doc-test.mjs` |
