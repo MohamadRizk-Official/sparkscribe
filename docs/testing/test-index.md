@@ -37,6 +37,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ai-eval-metrics-test.mjs` | The study-engine evaluation measures (qa/ai-eval/metrics.mjs): itemsOf, measure and referenceCoverage on small flashcard and quiz sets. |
 | `tests/ai-limits-seeds-test.mjs` | The starting AI limits seeded for each plan (read from the migrations, read-only): every plan of the four-tier lineup has a row, limits rise with the tier, and a plan's… |
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
+| `tests/ai-price-table-doc-test.mjs` | The price table in docs/modules/ai-usage.md is the one estimateCost (server/ai/usage.js) uses: for each model and rate column, a million tokens of that kind costs exactl… |
 | `tests/ai-reservation-refusals-test.mjs` | Why the AI usage check says no (reserveAi in server/ai/service.js): the paused and unavailable breakers, the hourly limit's wait time in whole minute… |
 | `tests/ai-task-timeouts-test.mjs` | AI task limits (server/ai/provider.js, anthropic.js, vercel.json): defaults inside 60 s, long tasks only in 300 s functions, checks shorter than writing. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
