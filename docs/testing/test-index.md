@@ -53,6 +53,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/api-across-stream-failures-test.mjs` | What /api/across does when an answer fails after the stream began, and when the optional keyword step fails. |
 | `tests/api-ask-playback-position-test.mjs` | How /api/ask uses the playback position: only a finite, non-negative number reaches the prompt, and only for a question about this part. |
 | `tests/api-docs-coverage-test.mjs` | docs/api/ (read-only): every serverless function in api/ has its own guide page, linked from docs/api/README.md, and that page names its source file; every guide page… |
+| `tests/api-error-codes-doc-test.mjs` | docs/API-ERROR-CODES.md (read-only): every error code thrown by the server and the api functions has a row, and every row names a code that is still thrown, so the page… |
 | `tests/api-grade-flow-test.mjs` | POST /api/tools { action. |
 | `tests/api-harness-flow-test.mjs` | The /api handlers after sign-in, end to end with the in-memory store and the mock AI provider (no network, no key). |
 | `tests/api-input-validation-test.mjs` | What the /api handlers check after sign-in and before any AI or database work (api/ask.js, tools.js, insights.js, across.js): a bearer token, a well-formed transcript id, a known action. |

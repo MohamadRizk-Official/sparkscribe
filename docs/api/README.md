@@ -11,6 +11,8 @@ One page per serverless function in `api/`. All of them need a signed-in user (a
 | `POST /api/billing` | [billing.md](billing.md) |
 | `POST /api/stripe-webhook` | [stripe-webhook.md](stripe-webhook.md) |
 
+Every failure answers `{ error, code }`; the codes and their statuses are listed in [../API-ERROR-CODES.md](../API-ERROR-CODES.md).
+
 ## How the handlers are tested
 
 The functions are plain `(req, res)` handlers, so the tests call them directly with small stand-in request and response

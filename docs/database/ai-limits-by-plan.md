@@ -3,8 +3,8 @@
 The starting rows of `public.ai_plan_limits`, read from `supabase/migrations/20261012100000_ai_usage_limits.sql` and
 `20261016100000_four_tier.sql`. How the limits are applied is in [ai-usage-limits.md](ai-usage-limits.md); the plans
 themselves are in [four-tier-plans.md](four-tier-plans.md). The numbers can be changed with an `UPDATE` (no deploy),
-so the table in the database is the truth; this page records what the migrations seed. `tests/ai-limits-seeds-test.mjs`
-keeps the seeds and this page in step.
+so the table in the database is the truth; this page records what the migrations seed, and
+`tests/ai-limits-seeds-test.mjs` checks those seeds (rising with the tier, a modest share of the price).
 
 | plan | actions an hour | model-cost budget per period | price | budget as a share of the price |
 |---|---|---|---|---|
