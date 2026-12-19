@@ -26,4 +26,11 @@ ok(/status/.test(doc.split('\n').find((l) => l.startsWith('| code')) || ''), 'th
 const statuses = [...doc.matchAll(/^\| `[a-z_]+` \| (\d{3})/gm)].map((m) => Number(m[1]));
 ok(statuses.every((s) => [400, 401, 403, 404, 405, 409, 413, 422, 429, 500, 503].includes(s)), 'the statuses listed are ones the functions use');
 
+// the fallbacks used when nothing was thrown with a code
+for (const [code, where] of [['server_error', 'server/http.js'], ['ai_error', 'server/ai/anthropic.js'], ['billing_unavailable', 'api/billing.js'], ['processing_failed', 'server/billing/service.js']]) {
+  ok(readFileSync(new URL(where, root), 'utf8').includes(`'${code}'`), `${where} still answers with ${code}`);
+  ok(doc.includes(`| \`${code}\` |`), `${code} is documented`);
+}
+ok(/\{ error: <code>, message: <text> \}/.test(doc) && /sendJson\(res, status, \{ error: code, message:/.test(readFileSync(new URL('server/http.js', root), 'utf8')), 'the documented body shape is the one sendError sends');
+
 console.log(`\n${pass} checks passed`);

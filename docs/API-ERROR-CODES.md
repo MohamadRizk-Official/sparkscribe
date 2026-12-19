@@ -1,8 +1,8 @@
 # Error codes
 
-Every serverless function answers a failure with JSON `{ error: <message>, code: <code> }` and an HTTP status. The
-messages are written for the person reading them (they say whether anything was used or charged). The codes are what
-the pages branch on. Read from `server/ai/*.js`, `server/billing/*.js`, `server/http.js`, `server/entitlements.js`,
+Every serverless function answers a failure with JSON `{ error: <code>, message: <text> }` (plus `details` where the
+page can act on it, for example which recordings are gone) and an HTTP status. The `message` is written for the person
+reading it (it says whether anything was used or charged); the `error` code is what the pages branch on. Read from `server/ai/*.js`, `server/billing/*.js`, `server/http.js`, `server/entitlements.js`,
 `server/db.js` and `api/*.js`; the status is the one used where the code is thrown. Where a code is thrown with more
 than one status, the common one is listed. `tests/api-error-codes-doc-test.mjs` keeps this list complete.
 
@@ -31,12 +31,12 @@ Functions: [api/README.md](api/README.md). Plan gating: [modules/entitlements.md
 |---|---|---|
 | `not_found` | 404 | the recording (or saved item) does not exist or is not the caller's |
 | `empty` | 422 | the transcript or selection has no text to work with |
-| `too_long` | 422 | the text is over the size limit, or the model's answer was cut off |
+| `too_long` | 422 (502 when the model's answer was cut off) | the text is over the size limit, or the model's answer was cut off |
 | `stale` | 409 | the transcript changed after the quiz was written |
 | `limit` | 409 | a quiz already holds the most practice questions it can |
 | `needs_maps` | 409 | recordings in a combined guide need their own study guide first (the response lists which) |
 | `busy` | 429 | another Across question or guide for this person is still running |
-| `refused` | (none given) | the model declined to analyse this content |
+| `refused` | 502 (the default) | the model declined to analyse this content |
 | `plan_required` | 403 | the feature is not in the person's plan (the response names the plan that has it) |
 | `plan_unavailable` | 503 | the plan could not be checked, so nothing is allowed ([modules/entitlements.md](modules/entitlements.md)) |
 | `quota_exceeded` | 429 | the plan's monthly AI budget is used; the message says when it renews |
@@ -58,3 +58,14 @@ Functions: [api/README.md](api/README.md). Plan gating: [modules/entitlements.md
 | `live_account` | 409 | test payments were asked for an account with real billing |
 | `deletion_unavailable` | 503 | account deletion is not switched on in the database; nothing was deleted |
 | `deletion_failed` | 503 | the account could not be deleted (the message says whether a subscription was already canceled) |
+
+## When no code was thrown
+Failures that were not raised with a code of their own are answered with a fallback, and the message never echoes
+internals, tokens or provider text:
+
+| code | status | meaning |
+|---|---|---|
+| `server_error` | 500 | an unexpected error in an AI function; only the error's class name is logged |
+| `ai_error` | 502 | an AI error raised without a code (the default for the AI error type) |
+| `billing_unavailable` | 502 | Stripe or the network failed during a billing call; nothing was charged |
+| `processing_failed` | 500 | the Stripe webhook could not process an event; Stripe retries it |
