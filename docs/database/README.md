@@ -16,6 +16,7 @@ into the logic of the larger ones.
 | [flash-intro-offer.md](flash-intro-offer.md) | `20261017100000_flash_intro` |
 | [launch-integrity.md](launch-integrity.md) | `20261015100000_launch_integrity` |
 | [library-search.md](library-search.md) | `20261015100000_launch_integrity` (latest `search_library`) |
+| [search-library-versions.md](search-library-versions.md) | the five versions of `search_library`, from `20261009000000_phase4_library` to `20261015100000_launch_integrity` |
 | [library-listing.md](library-listing.md) | `20261009010000_phase4_library_fixes` (`library_list`, `library_stats`) |
 | [yearly-allowance-windows.md](yearly-allowance-windows.md) | `20261017300000_yearly_billing` |
 | [saved-results-artifacts.md](saved-results-artifacts.md) | `20261010010000_phase5_artifacts` and `20261027110000_study_map_kind` |
