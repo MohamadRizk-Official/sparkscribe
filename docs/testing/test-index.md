@@ -97,6 +97,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/breath-envelope-scaling-test.mjs` | The loudness envelope behind click-to-play (src/lib/breath.js envelopeFromSamples, breathBefore) on synthetic audio. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
 | `tests/breath-playback-starts-test.mjs` | Where playback starts (src/lib/breath.js) on a hand-made envelope with breaths at known times: breathBefore, paragraphStart, paragraphIndexAt, sentenceStarts and envelopeFromSamples. |
+| `tests/browser-storage-doc-test.mjs` | docs/BROWSER-STORAGE.md (read-only): every "sparkscribe." key the code puts in localStorage or sessionStorage has a row, every row names a key the code still uses, each… |
 | `tests/captcha-script-load-test.mjs` | Loading Cloudflare's Turnstile script (src/lib/captcha.js): the page adds one <script>, a failed load leaves the widget |
 | `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
 | `tests/captcha-widget-states-test.mjs` | The Turnstile widget wrapper (src/lib/captcha.js createCaptcha) with a site key, driven by a stand-in for Cloudflare's script (window.turnstile). |
