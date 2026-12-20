@@ -301,6 +301,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/qa-static-stall-server-test.mjs` | The stalling static server (qa/harness/static-stall.mjs) from a temporary copy over a fake build: site headers, clean URLs, 404 and 403 answers, and the /__stall switch that stops the FFmpeg download after 1 MiB. |
 | `tests/qa-suites-docs-test.mjs` | The QA guides (docs/testing browser, SQL and AI evaluation) name every suite file, harness endpoint, knob and measure that really exists, and test:sql lists every SQL script but the network one. |
 | `tests/quiet-point-test.mjs` | Finding the pause between two sentences that follow each other closely (src/lib/seek.js quietPoint): the quietest 10 ms step of the span, for float and 16-bit samples, and null when the span is too short or outside the audio. |
+| `tests/quiz-engine-accessors-test.mjs` | Quiz run accessors (src/insights/quiz-engine.js): the current item, how many questions are answered and how many were right, |
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
 | `tests/quiz-run-flow-test.mjs` | Practice Quiz run lifecycle (src/insights/quiz-engine.js): start, answer, advance, summary, then retake only the missed. |
 | `tests/quiz-run-state-edges-test.mjs` | insights/quiz-engine.js: building a run, scoring, overriding and summarising, on small hand-made quizzes. |
