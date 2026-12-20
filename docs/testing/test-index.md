@@ -246,6 +246,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/migrations-function-lineage-test.mjs` | Migrations (read-only): a function redefined by a later migration keeps its security mode (definer or invoker), and its pinned search_path, so a replacement can never qu… |
 | `tests/migrations-headers-test.mjs` | Migrations (read-only): every migration file has a 14-digit timestamp name, starts with a comment that says what it does, has a unique timestamp, holds at least one st… |
 | `tests/migrations-library-list-test.mjs` | Library listing migration (read-only): library_list and library_stats stay security invoker with a pinned search_path, filter on the caller, clamp the page size and offs… |
+| `tests/migrations-order-test.mjs` | Migration file names (supabase/migrations): a 14-digit timestamp, a snake_case name, no two with the same stamp, and listed in time order. |
 | `tests/migrations-rls-test.mjs` | Migrations (read-only): every table created in the public schema has row-level security switched on somewhere in the migrations, and every table created in the private… |
 | `tests/migrations-search-refinements-test.mjs` | Library search refinements migration (read-only): search_library stays a security invoker function with a pinned search_path, caps the query and page size, re-applies it… |
 | `tests/migrations-unlimited-accounts-test.mjs` | Unlimited accounts migration (read-only): the private list is closed to every API role, the helper and the four replaced functions keep their security settings, and the… |
