@@ -30,6 +30,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-resolve-excerpts-test.mjs` | Saved Across results (server/ai/across.js resolveItem) and study-map excerpts (server/ai/studymap.js excerptIds). |
 | `tests/across-select-keywords-priority-test.mjs` | Across-recordings passage choice (across.js selectAcross, loadCollection): keywords and key-point lines rank passages, and R1 is the oldest. |
 | `tests/across-select-retrieval-test.mjs` | Choosing passages across recordings (server/ai/across.js selectAcross) once the collection is too big to send whole. |
+| `tests/across-speakers-codes-test.mjs` | Speaker codes across recordings (acrossSpeakers in src/lib/across-refs.js, built on origCodes/origResolver): which code a speaker gets and which current name it resolv… |
 | `tests/across-status-test.mjs` | collectionStatus (server/ai/across.js): what the "across recordings" page learns before anything is asked: the recordings in order with labels, and whether… |
 | `tests/across-test.mjs` | Across recordings (server/ai/across.js) with the in-memory store and the mock provider: who can read what, how passages are chosen within a budget, citation… |
 | `tests/across-token-variants-test.mjs` | tokenizeAcross, renderAcross and renderAcrossStreaming (src/lib/across-refs.js): the spellings of a recording or speaker reference that become {{R1}} tokens, reference… |
