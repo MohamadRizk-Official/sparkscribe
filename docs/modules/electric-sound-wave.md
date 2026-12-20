@@ -1,6 +1,6 @@
 # Sound wave background (`src/electric/sound-wave.js`)
 
-A field of glowing points shaped like a sound wave that runs across the whole page, behind everything. `mountSoundWave(bg)` is called once by `mountAmbient()` ([electric-chrome.md](electric-chrome.md)). It is plain WebGL, no library, and browser only, so it has no unit test.
+A field of glowing points shaped like a sound wave that runs across the whole page, behind everything. `mountSoundWave(bg)` is called once by `mountAmbient()` ([electric-chrome.md](electric-chrome.md)). It is plain WebGL, no library, and browser only. The drawing itself is not tested, but `tests/sound-wave-mount-test.mjs` runs `mountSoundWave` against a stand-in WebGL context and checks mounting once, the no-WebGL and link-failure exits, the reduced-motion still frame, the resting conditions, the pixel-ratio cap and context loss.
 
 ## What it draws
 - `STRANDS = 30` strands of `PER_STRAND = 1100` points: 33,000 points in all, each strand a slightly shifted copy of one waveform, so together they read as one ribbon of light. Where strands cross the light adds up.
