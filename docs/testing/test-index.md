@@ -161,6 +161,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/estimate-microusd-features-test.mjs` | How much AI budget an action reserves before it runs (server/ai/service.js estimateMicrousd): the expected output size per feature, the extra for study tools, and what odd input (negative tokens, unknown or non-string feature) does. |
 | `tests/exam-date-labels-test.mjs` | Exam card wording (src/home/exam.js): the "today / tomorrow / in N days" label and the short date shown beside it. |
 | `tests/exam-plan-test.mjs` | Exam prep helpers (src/home/exam.js): countdown, topic parsing, the study plan built from a course's records, and the pace. |
+| `tests/exam-wording-boundaries-test.mjs` | Exam wording detector (server/ai/tools.js): which phrases count as talk about an assessment, and which look similar but do not. |
 | `tests/export-doc-builders-test.mjs` | insights/export.js document builders: toText, toMarkdown, fileBase and the subtitle time format on small inputs. |
 | `tests/export-pdf-default-font-test.mjs` | toPdf (src/insights/export.js) with no font loader passed, the way the page calls it. |
 | `tests/export-test.mjs` | Export builders (src/insights/export.js): every implemented format, Unicode, special characters, line breaks, long transcripts, empty input, subtitle timing. |
