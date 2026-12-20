@@ -25,6 +25,7 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 15 | A streamed answer ignores its task's `timeoutMs` (Across Ask waits 55 s, not 50 s) | yes | low |
 | 16 | A setting given as an array (`{ size: ['more'] }`) is accepted and stored as an array | yes (request body) | low, own recordings only |
 | 17 | Saved Across selections list a deleted recording first instead of last | yes | cosmetic (order only) |
+| 18 | The yearly-billing migration's timestamp has an impossible hour (`20261017300000`) | no | none today, odd for tools that read the stamp as a date |
 
 Issues 12 to 16 were found while adding tests on 2026-12-15.
 
@@ -270,3 +271,13 @@ Issues 12 to 16 were found while adding tests on 2026-12-15.
 - **Impact:** cosmetic. Only the order of the recordings listed inside one saved selection changes.
 - **Suggested fix (not applied):** compare with `<` / `>`, or sort on `available` first and then on the date.
 - **Test status:** `tests/across-history-selection-test.mjs` does not assert the order of deleted recordings.
+
+## 18. The yearly-billing migration has an impossible hour in its timestamp
+
+- **Where:** `supabase/migrations/20261017300000_yearly_billing.sql`.
+- **What the code says it does:** every migration name starts with `YYYYMMDDHHMMSS`.
+- **What happens:** `20261017300000` reads as 17 Oct 2026, hour `30`, which does not exist (the neighbours are `20261017100000` and `20261017200000`; the author probably meant `20261017030000` or `20261017210000`). Supabase and the SQL tests only sort and compare the number, so it applies in the right place today.
+- **Reproduce:** `ls supabase/migrations | cut -c9-10` prints `30` for that file; `new Date(2026, 9, 17, 30)` rolls over to 18 Oct 06:00.
+- **Impact:** none on behaviour today. A tool that parses the stamp as a date (a dashboard, a timeline) would show the wrong day, and renaming the file now would make already-applied databases see it as a new migration, so it should be left alone.
+- **Suggested fix (not applied):** leave the name as it is. If a rename is ever wanted, it also has to be recorded in `supabase_migrations` on every database that already ran it.
+- **Test status:** `tests/migrations-order-test.mjs` checks the name pattern, unique stamps and order, and leaves the "real date and time" check out.
