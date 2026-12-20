@@ -97,3 +97,24 @@ More of the table is now reached, with the stand-ins described in [page-scripts-
 Still open from the table: the mascot, `src/electric/chrome.js` and `sound-wave.js`, `src/home/dashboard.js`, `src/main.js`, the rest of `src/pages/*` (sign-in `auth.js`, `transcript.js`, `eval.js`), `runSpeakerCheck` (it imports `onnxruntime-web` directly, so a test would need a module hook that swaps the package), and the private clustering and verification steps of `src/engine/diarize.js`, which are described in [../modules/speaker-detection-pipeline.md](../modules/speaker-detection-pipeline.md) but are not exported.
 
 The generated-input tests added the same day are listed in [generated-input-tests.md](generated-input-tests.md).
+
+## Update: 20 December 2026
+A fresh run of the steps above (570 coverage files) shows `mountAmbient` in `src/electric/chrome.js` and the whole of `src/electric/sound-wave.js` now reached:
+
+| code | test |
+|---|---|
+| `mountSoundWave`: mounting once, no WebGL, a failed link, reduced motion, resting conditions, the pixel-ratio cap and context loss, with the recording stand-in described in [webgl-stand-in.md](webgl-stand-in.md) | `tests/sound-wave-mount-test.mjs` |
+| `mountAmbient`: the `.bg` layer is created once, hidden from screen readers, and the circuit is not drawn | `tests/electric-ambient-mount-test.mjs` |
+
+Still never called by any test, and why it is fine for now:
+
+| function | why |
+|---|---|
+| `runCurrents` in `src/electric/chrome.js` | parked behind `NO_CIRCUIT = true`: it is only reached if the circuit is switched back on |
+| `fillCoverage`, `transcriptHeader` in `server/ai/service.js` | private; `fillCoverage` runs only when a study tool comes back short of its coverage target, which the scripted provider never produces. `transcriptHeader` is the header of a recording with no speaker table |
+| `tfKeyOf` in `server/ai/studyrun.js` | private, and a random True/False fallback for a concept it cannot find |
+| `esc`, `cardKind`, `groupByOwner` in `src/insights/tools.js`, `esc` in `src/home/exam.js` and `src/insights/export.js` | private helpers used when a page renders; `localGrade` and the plan builders next to them are covered |
+| `accuracy/lab/diagnostics.mjs` (`fmt`, `talk`, `tally`) | developer report formatting |
+| `qa/e2e/lib.js` (`$`, `$$`, `visible`, `feed`, `dbRows`, `harnessState`) | they run inside the browser suite, not under Node |
+
+`npm ci` printed an `ECONNRESET` for `onnxruntime-node` in the sandbox this run used; `npm ci --ignore-scripts` (above) installed everything and the whole suite passed.
