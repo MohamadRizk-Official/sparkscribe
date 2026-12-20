@@ -195,6 +195,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/http-authenticate-test.mjs` | Who is calling? (server/http.js: authenticate, deploymentOrigin). |
 | `tests/http-helpers-test.mjs` | Small server helpers (server/http.js): isUuid, isRecoveryToken, sendJson, sendError. |
 | `tests/http-read-json-boundaries-test.mjs` | readJson and deploymentOrigin (server/http.js) at their boundaries: exactly 16 KB is accepted and one more is not, empty bodies are an empty object, a Buffer body is read as text, a body streamed in pieces is joined, and the origin falls back from branch address to deployment address. |
+| `tests/http-recovery-token-edges-test.mjs` | Recovery-session detection on the server (isRecoveryToken in server/http.js): malformed tokens, equal or missing timestamps, text timestamps and exact method spelling. |
 | `tests/http-test.mjs` | server/http.js request parsing: size limit and malformed bodies, whether or not the platform pre-parsed the body. |
 | `tests/ignore-files-test.mjs` | .gitignore and .vercelignore: both keep private material out. |
 | `tests/imports-resolve-test.mjs` | Import paths (read-only): every relative import in src/, server/ and api/ names a file that exists, and the server and API code never imports from the… |
