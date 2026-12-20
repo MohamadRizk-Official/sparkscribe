@@ -10,6 +10,8 @@ anything and need no stand-ins. All are part of `npm test`.
 | `tests/migration-rollbacks-test.mjs` | every migration from `20261012100000` on has a `.down.sql` in `supabase/proposed/rollback/`, a migration that names its rollback names the right file, and no rollback is an orphan |
 | `tests/imports-resolve-test.mjs` | every relative import in `src/`, `server/` and `api/` points at a file that exists, and server code never imports browser-only folders (pages, mascot, electric, library, home, workers) |
 | `tests/html-pages-test.mjs` | each page has a doctype, `lang="en"`, a mobile viewport, one title, a `<main>`, a heading, an existing module script and no inline `onclick`-style attributes |
+| `tests/html-head-basics-test.mjs` | every page declares `lang="en"`, UTF-8 once inside the head, a mobile viewport, a title and a module script (a file that exists, or the inline script of the lab page) |
+| `tests/migrations-order-test.mjs` | migration names, unique timestamps and unique names, listed in time order (the check that every stamp is a real date is left out: see issue 18 in [../FOUND-ISSUES.md](../FOUND-ISSUES.md)) |
 | `tests/footer-links-test.mjs` | footer and brand links lead to pages the build serves |
 | `tests/docs-links-test.mjs` | relative links in `docs/` resolve; source paths named in the top-level docs exist |
 | `tests/module-docs-links-test.mjs` | module guides are linked from `docs/modules/README.md` and name only files that exist |

@@ -4,7 +4,7 @@
 `tests/sound-wave-mount-test.mjs` hands `mountSoundWave` a **stand-in** context and checks what the code *asks for*, not what it would look like.
 
 ## What the stand-in is
-A `Proxy` (`fakeGl()` in the test) that answers every method with an empty object, so the setup calls (`createShader`, `compileShader`, `createBuffer`, `bufferData`, `enable`, `blendFunc`, …) all succeed and do nothing. Three things are recorded or decided:
+A `Proxy` (`fakeGl()` in the test) that answers every method with an empty object, so the setup calls (`createShader`, `compileShader`, `createBuffer`, `bufferData`, `enable`, `blendFunc`, …) all succeed and do nothing. A few members are special:
 
 | member | behaviour | why |
 |---|---|---|
