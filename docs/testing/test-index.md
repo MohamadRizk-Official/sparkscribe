@@ -213,6 +213,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/library-delete-calls-test.mjs` | Library deletes and "recently opened" (src/lib/library.js): deleteTranscripts, markOpened and deleteFolder. |
 | `tests/library-folder-errors-test.mjs` | Course (folder) writes in src/lib/library.js: names are trimmed before they are sent, the duplicate-name and length errors get friendly messages on create and rename alike, and any other database error is passed on unchanged. |
 | `tests/library-helpers-test.mjs` | Library helpers (src/lib/library.js): search-snippet highlighting (must stay HTML-safe) and the hours text. |
+| `tests/local-grade-rules-test.mjs` | Instant short-answer check without AI (localGrade in src/insights/tools.js): the 75% rule, accepted alternatives, typo limits by word length, and what is never accepted. |
 | `tests/local-grade-test.mjs` | Instant short-answer checking in the browser (src/insights/tools.js localGrade, shortAnswerCorrect): the same words ignoring case, punctuation, filler… |
 | `tests/long-recording-parts-test.mjs` | Very long recordings (server/ai/service.js analyze): a transcript too big for one prompt is analysed part by part and the partial results are merged in one more call, while a short one needs a single call. |
 | `tests/loops-edge-cases-test.mjs` | Runaway-repetition helpers (src/engine/loops.js): boundaries of the thresholds, token tails, and what is kept or cut. |
