@@ -156,3 +156,5 @@ objects with the same shape:
 See also [indexeddb-stand-in.md](indexeddb-stand-in.md) for the in-memory IndexedDB used by `tests/audio-store-idb-test.mjs`.
 
 See also [scripted-ai.md](scripted-ai.md) for scripting the AI `call` used by the study and notes code.
+
+See also [webgl-stand-in.md](webgl-stand-in.md) for the recording WebGL context used by `tests/sound-wave-mount-test.mjs`.
