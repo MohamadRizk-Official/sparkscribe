@@ -68,6 +68,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/audio-peaks-test.mjs` | peaks() in src/audio.js: the waveform the player draws. |
 | `tests/audio-quality-tiers-test.mjs` | The quality rating of a recording (src/engine/preprocess.js analyzeAudio) tier by tier: which measurement gives "fair" and which gives "difficult", and the gain limits of preprocess (never louder than +24 dB or quieter than -6 dB, nothing past full scale). |
 | `tests/audio-store-failures-test.mjs` | Audio kept on this device (src/lib/audio-store.js) when the browser's database fails: it can not be opened, opening is blocked, a transaction errors or aborts, or the database is upgraded by another tab. |
+| `tests/audio-store-fmt-bytes-test.mjs` | Storage size wording (src/lib/audio-store.js fmtBytes): the "KB / MB / GB" text shown for stored recordings in Settings. |
 | `tests/audio-store-idb-test.mjs` | Audio kept on this device (src/lib/audio-store.js): saving, reading, enriching, moving and deleting recordings. |
 | `tests/audio-store-test.mjs` | Local audio store helpers (src/lib/audio-store.js): the byte formatter and the keep-audio preference. |
 | `tests/auth-callback-page-test.mjs` | The /auth/callback page (src/pages/callback.js): known error codes only, unknown link types, reset-link token checks and handoff. |
