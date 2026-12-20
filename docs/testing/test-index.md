@@ -186,6 +186,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/grounding-extra-test.mjs` | Extra cases for server/ai/grounding.js (beyond service-test.mjs): cleanRefs, quote checks, chapter rules, groundAnswer counts. |
 | `tests/grounding-structured-properties-test.mjs` | groundStructured (server/ai/grounding.js) on generated results: real sorted refs, verbatim quotes and evidence, dropped count, stable second run. |
 | `tests/hidden-input-test.mjs` | scripts/hidden-input.mjs and how stripe-live-setup.mjs uses it. |
+| `tests/html-head-basics-test.mjs` | Basics every page's HTML head must have (the root *.html files): language, character set, mobile viewport, and a page script that exists. |
 | `tests/html-pages-test.mjs` | The site's HTML pages (read-only): every page that the build lists has the basics a browser and a screen reader need (doctype, language, viewport, a title,… |
 | `tests/http-authenticate-test.mjs` | Who is calling? (server/http.js: authenticate, deploymentOrigin). |
 | `tests/http-helpers-test.mjs` | Small server helpers (server/http.js): isUuid, isRecoveryToken, sendJson, sendError. |
