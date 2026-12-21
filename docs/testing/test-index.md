@@ -167,6 +167,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/exam-plan-test.mjs` | Exam prep helpers (src/home/exam.js): countdown, topic parsing, the study plan built from a course's records, and the pace. |
 | `tests/exam-wording-boundaries-test.mjs` | Exam wording detector (server/ai/tools.js): which phrases count as talk about an assessment, and which look similar but do not. |
 | `tests/export-doc-builders-test.mjs` | insights/export.js document builders: toText, toMarkdown, fileBase and the subtitle time format on small inputs. |
+| `tests/export-docx-contents-test.mjs` | What the Word export (src/insights/export.js toDocx) puts in the document: title, notes, every block kind, time stamps and escaped characters, read back from the .docx zip. |
 | `tests/export-pdf-default-font-test.mjs` | toPdf (src/insights/export.js) with no font loader passed, the way the page calls it. |
 | `tests/export-test.mjs` | Export builders (src/insights/export.js): every implemented format, Unicode, special characters, line breaks, long transcripts, empty input, subtitle timing. |
 | `tests/fetch-blob-integrity-test.mjs` | fetchBlobURL and withTimeout (src/lib/fetch-progress.js): downloaded bytes arrive unchanged, progress never goes back, no timer is left running. |
@@ -282,6 +283,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/package-scripts-test.mjs` | package.json (read-only): every file a script runs exists, the SQL scenarios cover each migration that has a rollback, and the libraries that build… |
 | `tests/page-titles-unique-test.mjs` | Page titles and descriptions (read-only): every page has one non-empty title that names SparkScribe (or is marked dev only), no two pages share a title, and the public p… |
 | `tests/pdf-font-ranges-test.mjs` | Shape of NOTO_RANGES in src/insights/pdf-font-coverage.js: the code-point ranges the embedded PDF font can show. |
+| `tests/plan-columns-migrations-test.mjs` | The plan columns the billing server reads (server/billing/config.js PLAN_COLUMNS) all exist in the database migrations, and the fallback list drops only the yearly price. |
 | `tests/plan-seeds-match-docs-test.mjs` | Plan seed values (read-only): the prices, allowances and yearly prices the migrations insert for Flash, Bolt and Thunder match the lineup written in docs/PROJECT-CONTE… |
 | `tests/prefs-account-sync-test.mjs` | Keeping display preferences on the account (src/lib/prefs.js setMascotPref / setThemePref with accounts switched on): a signed-in change is saved to the account's metadata, a value the account already has is not sent again, a signed-out visitor or sync:false stays local, and a failing account update never loses the local choice. |
 | `tests/prefs-test.mjs` | Display preferences (src/lib/prefs.js): mascot mode and appearance, kept in localStorage, announced to the page, and adopted from the account. |
@@ -313,6 +315,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
 | `tests/quiz-run-flow-test.mjs` | Practice Quiz run lifecycle (src/insights/quiz-engine.js): start, answer, advance, summary, then retake only the missed. |
 | `tests/quiz-run-state-edges-test.mjs` | insights/quiz-engine.js: building a run, scoring, overriding and summarising, on small hand-made quizzes. |
+| `tests/quiz-sound-failures-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js) on a device where audio fails: no audio context, then one, and a note that throws while playing. |
 | `tests/quiz-sound-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js): the on/off setting kept in this browser, and that sounds are only made when they are on. |
 | `tests/recovery-age-test.mjs` | lib/recovery.js: how a password-reset session is recognised (recoveryAge / isFreshRecovery) and the one-time reset link kept in sessionStorage. |
 | `tests/recovery-guard-test.mjs` | Password-reset sessions (src/lib/recovery.js): endSession and guardRecovery, the parts that act on a session. |
@@ -355,6 +358,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/service-grade-verdicts-test.mjs` | Short-answer grading (service.js gradeShortAnswer) once a quiz question is found: the prompt, the cleaned-up verdict and the usage ledger. |
 | `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
 | `tests/sound-wave-mount-test.mjs` | The sound wave background (mountSoundWave in src/electric/sound-wave.js) with a stand-in WebGL context: it mounts once, gives up quietly without WebGL, draws one still… |
+| `tests/speaker-attribution-gaps-test.mjs` | Word-level speaker attribution when the hypothesis drops or adds words (src/lib/metrics.js speakerAttribution). |
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
 | `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
 | `tests/speaker-names-map-test.mjs` | Speaker renames in AI results (src/lib/speaker-names.js): the original-to-current name map only keeps unambiguous renames (70% rule), and renameInText replaces whole names only, longest first, with no regex or "$&" surprises. |
