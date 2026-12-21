@@ -169,6 +169,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/export-doc-builders-test.mjs` | insights/export.js document builders: toText, toMarkdown, fileBase and the subtitle time format on small inputs. |
 | `tests/export-docx-contents-test.mjs` | What the Word export (src/insights/export.js toDocx) puts in the document: title, notes, every block kind, time stamps and escaped characters, read back from the .docx zip. |
 | `tests/export-pdf-default-font-test.mjs` | toPdf (src/insights/export.js) with no font loader passed, the way the page calls it. |
+| `tests/export-pdf-layout-test.mjs` | What the PDF export (src/insights/export.js toPdf) writes, with the built-in fonts. |
 | `tests/export-test.mjs` | Export builders (src/insights/export.js): every implemented format, Unicode, special characters, line breaks, long transcripts, empty input, subtitle timing. |
 | `tests/fetch-blob-integrity-test.mjs` | fetchBlobURL and withTimeout (src/lib/fetch-progress.js): downloaded bytes arrive unchanged, progress never goes back, no timer is left running. |
 | `tests/fetch-blob-url-fakes-test.mjs` | fetchBlobURL and withTimeout (src/lib/fetch-progress.js) with hand-made responses: progress numbers for a streamed and a non-streamed body, a failed status, a stalled download, and the timeout wrapper. |
