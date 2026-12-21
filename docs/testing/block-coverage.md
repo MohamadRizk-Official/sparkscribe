@@ -110,3 +110,27 @@ Still open after this run (lines are those the script printed):
   address for the fp16 model).
 - Browser-only code, unchanged: `src/lib/account.js` `mountAccountMenu`, `src/pages/account.js`, `src/lib/sentence-timing.js` with timing on,
   `src/audio.js`, `src/electric/*`, `src/home/exam.js` rendering, `src/insights/tools.js` `createToolsUI`.
+
+## Run of 2026-12-21: what a fresh run still leaves
+Same script, same method, on a clean checkout (`npm ci --ignore-scripts`, then `NODE_V8_COVERAGE=… npm test`). Most of the
+files the script prints are the browser-only and model-only ones named above (`src/insights/tools.js`, `src/engine/diarize.js`,
+`src/lib/account.js`, `src/lib/sentence-timing.js`). In code that plain Node can reach, what was left and what it became:
+
+| where | what was not run | now |
+|---|---|---|
+| `src/lib/quiz-sound.js` | an audio context that cannot be created, and a note that throws while playing | `tests/quiz-sound-failures-test.mjs` |
+| `server/ai/service.js` | `loadTranscript` refusing a recording over the token ceiling (`too_long`), `getState` for a missing recording | `tests/service-transcript-limits-test.mjs` |
+| `src/lib/metrics.js` | `speakerAttribution` with words the transcript dropped or invented | `tests/speaker-attribution-gaps-test.mjs` |
+| `src/insights/export.js` | every block kind in the Word, PDF, text and Markdown builders; awkward subtitle cues | `tests/export-docx-contents-test.mjs`, `export-pdf-layout-test.mjs`, `export-text-markdown-blocks-test.mjs`, `export-subtitle-cues-test.mjs` |
+| `api/tools.js` | an unknown or missing kind, `prepare` for a meeting, a settings list instead of an object | `tests/api-tools-request-guards-test.mjs` |
+
+Still open (lines are those the script printed):
+- `server/ai/service.js` 94–98, 318–331: `transcriptHeader` (a private helper, reached only through a model prompt) and the `fillCoverage` pass.
+- `server/ai/service.js` 279, 376–383: the branches of `generateArtifact` and `prepareStudyMap` where another request already claimed the row (`startArtifact` returned nothing) or `startArtifact` throws.
+- `server/ai/mock.js` 67–74, 88, 212, 273–276 and `server/ai/studyrun.js` 150, `server/ai/across.js` 223: deliberately flawed or rarely requested mock answers and one-line branches inside tested functions.
+- `src/lib/prefs.js` 27, 40: the `catch` after a failed account update (the module reads as "not configured" under plain Node, so the branch cannot be reached).
+- `src/lib/captcha.js` 119–122: the widget's `retry` when the Turnstile script has not loaded yet.
+- `src/lib/related-material.js` 21–24, `src/lib/theme-toggle.js` 56, `src/engine/word-timing.js` 15–28 (`loadTiming`, which loads the speech model).
+
+Not a gap: `jszip`, used by `tests/export-docx-contents-test.mjs` to open the `.docx`, is not a dependency of its own. It arrives with
+`docx`, so a future `docx` that stops using it would need that test to read the package some other way.
