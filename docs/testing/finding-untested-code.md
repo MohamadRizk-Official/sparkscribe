@@ -111,7 +111,7 @@ Still never called by any test, and why it is fine for now:
 | function | why |
 |---|---|
 | `runCurrents` in `src/electric/chrome.js` | parked behind `NO_CIRCUIT = true`: it is only reached if the circuit is switched back on |
-| `fillCoverage`, `transcriptHeader` in `server/ai/service.js` | private; `fillCoverage` runs only when a study tool comes back short of its coverage target, which the scripted provider never produces. `transcriptHeader` is the header of a recording with no speaker table |
+| `fillCoverage`, `transcriptHeader` in `server/ai/service.js` | private. `fillCoverage` is the extra small call that gives core concepts without an item one more (study engine 2, only while time is left); the scripted provider never leaves concepts uncovered on this path. `transcriptHeader` is the header of an analysis that is not speaker-coded (`speakers` is null); the Create tools always pass speakers |
 | `tfKeyOf` in `server/ai/studyrun.js` | private, and a random True/False fallback for a concept it cannot find |
 | `esc`, `cardKind`, `groupByOwner` in `src/insights/tools.js`, `esc` in `src/home/exam.js` and `src/insights/export.js` | private helpers used when a page renders; `localGrade` and the plan builders next to them are covered |
 | `accuracy/lab/diagnostics.mjs` (`fmt`, `talk`, `tally`) | developer report formatting |
