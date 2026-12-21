@@ -40,3 +40,10 @@ A modal dialog: checkboxes for **what** to export (`sources`, grouped, only thos
 - A failure shows "That export didn't work. Try another format." and re-enables the button. After a PDF that had to replace characters, `onDone` receives a message suggesting Word or text, which keep them.
 
 Tests: `tests/export-test.mjs` (every format, Unicode, special characters, long transcripts, subtitle timing) and `tests/export-doc-builders-test.mjs` (small documents, file names, time formats). The dialog itself is browser-only.
+
+### How the file builders are checked
+The builders are tested on what is inside the file, not only that a file came out:
+- **Word**: `tests/export-docx-contents-test.mjs` opens the `.docx` (a zip) with `jszip` and reads `word/document.xml`: the Title and Heading styles, bullets, italic quotes, `[m:ss]` times, and escaped `&` and `<`.
+- **PDF**: `tests/export-pdf-layout-test.mjs` reads the text strings out of the uncompressed PDF (`(text) Tj`): the order of blocks, the bullet (`\x95` in the built-in font), `->` and `~` in place of arrows and `≈`, blank lines in preformatted blocks, and the page count of a long transcript.
+- **Text and Markdown**: `tests/export-text-markdown-blocks-test.mjs` covers the `pre`, `meta` and `quote` blocks and the escaping of text that would turn into Markdown (`1. `, `# `, `- `, `_`, `*`, `<`).
+- **Subtitles**: `tests/export-subtitle-cues-test.mjs` covers zero-length and overlapping lines, `-->` and markup inside the text, `Unknown` speakers, and empty input.
