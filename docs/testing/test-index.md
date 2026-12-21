@@ -61,6 +61,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/api-harness-flow-test.mjs` | The /api handlers after sign-in, end to end with the in-memory store and the mock AI provider (no network, no key). |
 | `tests/api-input-validation-test.mjs` | What the /api handlers check after sign-in and before any AI or database work (api/ask.js, tools.js, insights.js, across.js): a bearer token, a well-formed transcript id, a known action. |
 | `tests/api-method-guards-test.mjs` | The /api handlers (api/*.js) refuse the wrong HTTP method before doing any work: nothing is read, no account is contacted. |
+| `tests/api-tools-request-guards-test.mjs` | POST /api/tools (api/tools.js), the parts tests/api-input-validation-test.mjs leaves out. |
 | `tests/artifact-blocks-test.mjs` | How Create-tab results become text for Copy and Export (src/insights/tools.js artifactBlocks, blocksToText, toolsFor). |
 | `tests/artifact-kinds-db-test.mjs` | Saved result kinds vs the database (read-only): every Create tool in server/ai/tools.js, and the study map's own kind, is allowed by the latest transcription_artifacts… |
 | `tests/ask-format-test.mjs` | Ask answers (src/insights/answer-format.js) and playback starts (src/lib/breath.js): safe rendering, citation numbering that is stable for saved answers,… |
