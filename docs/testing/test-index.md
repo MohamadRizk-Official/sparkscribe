@@ -361,6 +361,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/service-grade-guards-test.mjs` | Short-answer grading guards (server/ai/service.js gradeShortAnswer): refused before any AI is called or any usage is reserved. |
 | `tests/service-grade-verdicts-test.mjs` | Short-answer grading (service.js gradeShortAnswer) once a quiz question is found: the prompt, the cleaned-up verdict and the usage ledger. |
 | `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
+| `tests/service-transcript-limits-test.mjs` | Which recordings the AI service (server/ai/service.js) will work on at all, with the in-memory store. |
 | `tests/sound-wave-mount-test.mjs` | The sound wave background (mountSoundWave in src/electric/sound-wave.js) with a stand-in WebGL context: it mounts once, gives up quietly without WebGL, draws one still… |
 | `tests/speaker-attribution-gaps-test.mjs` | Word-level speaker attribution when the hypothesis drops or adds words (src/lib/metrics.js speakerAttribution). |
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
