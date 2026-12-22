@@ -11,6 +11,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | script | what it covers |
 |---|---|
 | `tests/account-actions-test.mjs` | Account actions (src/lib/account.js): deleting an account, signing out, forgetting this browser, consent and email change. |
+| `tests/account-esc-consent-test.mjs` | esc escapes the five HTML characters, hasConsent needs both confirmations, consentUrl keeps the way back. |
 | `tests/account-helpers-test.mjs` | Account helpers (src/lib/account.js): HTML escaping, the open-redirect guard safeNext, the consent check and URL. |
 | `tests/account-meter-test.mjs` | meterHtml (src/pages/account.js): the usage meter markup on /account. |
 | `tests/account-redirect-edges-test.mjs` | lib/account.js safeNext (open-redirect guard) and esc, on hostile inputs. |
