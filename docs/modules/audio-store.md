@@ -20,3 +20,12 @@ Everything resolves quietly when storage is missing, blocked or full: writes rep
 
 ## `fmtBytes(n)`
 `0` or missing → `0 MB`; under 1 MB → `N KB` (at least 1); under 10 MB → one decimal MB; under 1 GB → whole MB; above → two decimal GB.
+
+## Reading, counting and clearing
+- `hasAudio(key)` answers `true` only when a record exists under that key (it counts, it does not load the file). A missing key, or storage that cannot be opened, answers `false`.
+- `deleteAudio(keys)` takes one key or a list, ignores empty entries and does nothing for an empty list. It is what deleting a recording calls.
+- `clearAllAudio()` empties the whole store. It is used by "forget this browser" and by account deletion, never by deleting a single recording.
+- `setKeepAudioPref(on)` writes `"1"` or `"0"` under `KEEP_AUDIO_KEY` (`sparkscribe.keepAudio`). It never throws when storage is blocked; the choice then lasts for that page only.
+- `getAudio(key)` returns `null`, not an empty record, when the key is missing or the record has no file in it.
+
+Covered by `tests/keep-audio-pref-test.mjs` (the preference and its storage failures).
