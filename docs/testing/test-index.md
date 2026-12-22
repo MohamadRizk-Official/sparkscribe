@@ -105,6 +105,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/breath-playback-starts-test.mjs` | Where playback starts (src/lib/breath.js) on a hand-made envelope with breaths at known times: breathBefore, paragraphStart, paragraphIndexAt, sentenceStarts and envelopeFromSamples. |
 | `tests/browser-storage-doc-test.mjs` | docs/BROWSER-STORAGE.md (read-only): every "sparkscribe." key the code puts in localStorage or sessionStorage has a row, every row names a key the code still uses, each… |
 | `tests/button-names-test.mjs` | Buttons and links in the HTML pages have an accessible name (read-only): each <button> and <a> has visible text, an aria-label or aria-labelledby, or a title, so an icon… |
+| `tests/captcha-rejected-message-test.mjs` | The failed-security-check message is plain, says nothing was sent, and is not itself read as a rejection. |
 | `tests/captcha-script-load-test.mjs` | Loading Cloudflare's Turnstile script (src/lib/captcha.js): the page adds one <script>, a failed load leaves the widget |
 | `tests/captcha-test.mjs` | Turnstile wrapper (src/lib/captcha.js) with no site key, as in a build without VITE_TURNSTILE_SITE_KEY: the widget is off and forms send no token. |
 | `tests/captcha-widget-states-test.mjs` | The Turnstile widget wrapper (src/lib/captcha.js createCaptcha) with a site key, driven by a stand-in for Cloudflare's script (window.turnstile). |
