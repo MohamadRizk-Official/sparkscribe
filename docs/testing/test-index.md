@@ -328,6 +328,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/quiz-run-state-edges-test.mjs` | insights/quiz-engine.js: building a run, scoring, overriding and summarising, on small hand-made quizzes. |
 | `tests/quiz-sound-failures-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js) on a device where audio fails: no audio context, then one, and a note that throws while playing. |
 | `tests/quiz-sound-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js): the on/off setting kept in this browser, and that sounds are only made when they are on. |
+| `tests/recording-types-match-db-test.mjs` | The recording types the app offers match the database check, each has a label, and unknown types become general. |
 | `tests/recovery-age-test.mjs` | lib/recovery.js: how a password-reset session is recognised (recoveryAge / isFreshRecovery) and the one-time reset link kept in sessionStorage. |
 | `tests/recovery-guard-test.mjs` | Password-reset sessions (src/lib/recovery.js): endSession and guardRecovery, the parts that act on a session. |
 | `tests/recovery-session-test.mjs` | Password-reset sessions (src/lib/recovery.js): how old a reset session is, whether it is still fresh, and the one-tab, single-use hand-off of a reset link. |
