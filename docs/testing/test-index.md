@@ -195,6 +195,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/followups-test.mjs` | Focused Review follow-up questions (server/ai/service.js generateFollowups) with the in-memory store and the mock provider: written only for concepts of the… |
 | `tests/footer-links-test.mjs` | Links in the shared site chrome (src/lib/brand-markup.js: BRAND_HTML, LEGAL_HTML, and the nav in src/lib/account.js): every internal link on every page's… |
 | `tests/form-labels-test.mjs` | Form fields in the HTML pages are labelled (read-only): every text, email, password, search, file, number or date input, textarea and select has a visible <label for>, s… |
+| `tests/found-issues-structure-test.mjs` | docs/FOUND-ISSUES.md keeps its table and numbered sections in step, with no gaps. |
 | `tests/gpu-device-test.mjs` | ownGpuDevice (src/engine/gpu-device.js): the GPU device of its own that the second speaker model and the word timing use, with the browser's GPU replaced by… |
 | `tests/grade-prompt-fields-edges-test.mjs` | What the quiz grader is allowed to send to the model (server/ai/service.js gradePromptFields): every field is cut to a fixed length with whitespace collapsed, and a stored question with missing or wrongly typed fields cannot break it. |
 | `tests/grounding-answer-properties-test.mjs` | groundAnswer (server/ai/grounding.js) on generated answers: no wrong citation survives, refs match, flags agree, second run stable. |
