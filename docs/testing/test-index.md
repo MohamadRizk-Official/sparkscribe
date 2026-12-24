@@ -336,8 +336,8 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/recovery-guard-test.mjs` | Password-reset sessions (src/lib/recovery.js): endSession and guardRecovery, the parts that act on a session. |
 | `tests/recovery-session-test.mjs` | Password-reset sessions (src/lib/recovery.js): how old a reset session is, whether it is still fresh, and the one-tab, single-use hand-off of a reset link. |
 | `tests/related-material-brand-test.mjs` | "Add related material" row (src/lib/related-material.js) and the logo pulse (src/lib/brand.js), with small stand-ins for the page. |
-| `tests/related-material-html-test.mjs` | The "Add related material" row (src/lib/related-material.js): the markup for both modes, and that every button in a root opens its "coming soon" panel. |
 | `tests/related-material-details-panel-test.mjs` | The "coming soon" Details panel that the add button opens (src/lib/related-material.js, src/lib/details-pop.js): label, four rows, expanded state, closing on a second click. |
+| `tests/related-material-html-test.mjs` | The "Add related material" row (src/lib/related-material.js): the markup for both modes, and that every button in a root opens its "coming soon" panel. |
 | `tests/repo-layout-test.mjs` | Repository layout (read-only checks): migrations are named and ordered the way the database tools expect, every function named in vercel.json exists, every… |
 | `tests/reset-link-storage-test.mjs` | The password-reset link kept in this tab (src/lib/recovery.js keepResetLink / peekResetLink / takeResetLink / dropResetLink): stored in sessionStorage, readable until it is taken, single use, and ignored when too short, too old or unreadable. |
 | `tests/retrieve-bm25-excerpts-test.mjs` | Ask retrieval scoring and prompt lines (server/ai/retrieve.js): bm25, formatExcerpts, needsRetrieval, selectContext with no match. |
