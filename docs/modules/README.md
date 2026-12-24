@@ -37,7 +37,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/lib/onnx-output.js` | [onnx-output.md](onnx-output.md) | `tests/onnx-output-test.mjs` |
 | `server/ai/usage.js` | [ai-usage.md](ai-usage.md) | `tests/usage-cost-test.mjs`, `tests/usage-meter-test.mjs` |
 | `src/lib/audio-store.js` | [audio-store.md](audio-store.md) | `tests/audio-store-test.mjs` |
-| `server/ai/mock.js` | [browser-and-dev-helpers.md](browser-and-dev-helpers.md#mock-ai-provider) | `tests/mock-provider-test.mjs` |
+| `server/ai/mock.js` | [browser-and-dev-helpers.md](browser-and-dev-helpers.md#mock-ai-provider) | `tests/mock-provider-test.mjs`, `tests/mock-provider-coverage-pass-test.mjs` |
 | `src/lib/account.js`, `transcripts.js`, `library.js`, `prefs.js`, `captcha.js` | [browser-and-dev-helpers.md](browser-and-dev-helpers.md) | `tests/account-helpers-test.mjs`, `tests/transcripts-helpers-test.mjs`, `tests/library-helpers-test.mjs`, `tests/prefs-test.mjs`, `tests/captcha-test.mjs` |
 | `server/ai/study.js`, `server/ai/studymap.js` (helpers) | the header comments in each file | `tests/study-helpers-test.mjs`, `tests/studymap-helpers-test.mjs` |
 | `server/ai/study.js` (prompts, validation) | [study-validation.md](study-validation.md) | `tests/study-instructions-test.mjs`, `tests/study-validate-quiz-test.mjs` |
@@ -79,7 +79,7 @@ Short explanations of how individual modules behave, written from the code. Each
 | `src/lib/captcha.js` | [captcha.md](captcha.md) | `tests/captcha-test.mjs` |
 | `src/lib/prefs.js` | [prefs.md](prefs.md) | `tests/prefs-test.mjs` |
 | `src/lib/quiz-sound.js` | [quiz-sound.md](quiz-sound.md) | `tests/quiz-sound-test.mjs` |
-| `src/lib/related-material.js` | [related-material.md](related-material.md) | `tests/related-material-brand-test.mjs`, `tests/related-material-html-test.mjs` |
+| `src/lib/related-material.js` | [related-material.md](related-material.md) | `tests/related-material-brand-test.mjs`, `tests/related-material-html-test.mjs`, `tests/related-material-details-panel-test.mjs` |
 | `src/lib/onset-head.js` | [onset-head.md](onset-head.md) | `tests/onset-test.mjs`, `tests/onset-head-shape-test.mjs` |
 | `src/lib/theme-toggle.js`, `src/lib/details-pop.js`, `src/lib/brand.js` | [small-ui-widgets.md](small-ui-widgets.md) | `tests/brand-spark-pulse-test.mjs` (`sparkPulse`), `tests/details-pop-test.mjs`, `tests/theme-toggle-mount-test.mjs` |
 | `server/billing/service.js` | [billing-service.md](billing-service.md) | none: needs Stripe and Supabase (see `qa/`) |

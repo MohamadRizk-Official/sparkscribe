@@ -11,3 +11,6 @@ The "Add slides or PDF" entry point. It is **not live**: nothing is uploaded or 
   Flashcards/Study Guide use both, sources read like "Recording · 24:18" and "Slide 14", and files are read on the
   device like audio. It tolerates a missing `root`.
 - When the feature ships, this file and the "Coming soon" copy are the places to change.
+
+## What the button opens
+Clicking an "Add" button toggles a small "Slides and PDFs · coming soon" panel (`toggleDetails` in `src/lib/details-pop.js`) with four rows: Add, Then, Sources and Privacy. The button is marked `aria-expanded="true"` while the panel is open; a second click on the same button, Escape, or a click outside closes it. Nothing is read or uploaded. `tests/related-material-details-panel-test.mjs` checks this with a small stand-in for `document`.
