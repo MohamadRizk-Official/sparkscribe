@@ -270,6 +270,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/migrations-rls-test.mjs` | Migrations (read-only): every table created in the public schema has row-level security switched on somewhere in the migrations, and every table created in the private… |
 | `tests/migrations-search-refinements-test.mjs` | Library search refinements migration (read-only): search_library stays a security invoker function with a pinned search_path, caps the query and page size, re-applies it… |
 | `tests/migrations-unlimited-accounts-test.mjs` | Unlimited accounts migration (read-only): the private list is closed to every API role, the helper and the four replaced functions keep their security settings, and the… |
+| `tests/mock-provider-coverage-pass-test.mjs` | The mock AI provider (server/ai/mock.js) for the study coverage pass: the "<task>:fill" call and AI_MOCK_UNCOVERED=1. |
 | `tests/mock-provider-insights-types-test.mjs` | The mock AI provider (server/ai/mock.js) for "insights:<type>" tasks. |
 | `tests/mock-provider-task-shapes-test.mjs` | The mock AI provider (server/ai/mock.js) for the small tasks the main mock test does not run: definitions, exam_points, meeting_recap, action_plan and study_guide. Each returns the shape the validators expect, with the planted flaws they must catch. |
 | `tests/mock-provider-test.mjs` | The local mock AI provider (server/ai/mock.js): deterministic output, deliberate bad items for the grounding checks, the grade verdicts, failure injection… |
@@ -336,6 +337,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/recovery-session-test.mjs` | Password-reset sessions (src/lib/recovery.js): how old a reset session is, whether it is still fresh, and the one-tab, single-use hand-off of a reset link. |
 | `tests/related-material-brand-test.mjs` | "Add related material" row (src/lib/related-material.js) and the logo pulse (src/lib/brand.js), with small stand-ins for the page. |
 | `tests/related-material-html-test.mjs` | The "Add related material" row (src/lib/related-material.js): the markup for both modes, and that every button in a root opens its "coming soon" panel. |
+| `tests/related-material-details-panel-test.mjs` | The "coming soon" Details panel that the add button opens (src/lib/related-material.js, src/lib/details-pop.js): label, four rows, expanded state, closing on a second click. |
 | `tests/repo-layout-test.mjs` | Repository layout (read-only checks): migrations are named and ordered the way the database tools expect, every function named in vercel.json exists, every… |
 | `tests/reset-link-storage-test.mjs` | The password-reset link kept in this tab (src/lib/recovery.js keepResetLink / peekResetLink / takeResetLink / dropResetLink): stored in sessionStorage, readable until it is taken, single use, and ignored when too short, too old or unreadable. |
 | `tests/retrieve-bm25-excerpts-test.mjs` | Ask retrieval scoring and prompt lines (server/ai/retrieve.js): bm25, formatExcerpts, needsRetrieval, selectContext with no match. |
