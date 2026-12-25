@@ -1,6 +1,6 @@
 # Turnstile CAPTCHA widget (`src/lib/captcha.js`)
 
-Wraps Cloudflare Turnstile in front of Supabase Auth's CAPTCHA protection. Covered by `tests/captcha-test.mjs`.
+Wraps Cloudflare Turnstile in front of Supabase Auth's CAPTCHA protection. Covered by `tests/captcha-test.mjs`, `tests/captcha-widget-states-test.mjs`, `tests/captcha-script-load-test.mjs` and `tests/captcha-recovery-test.mjs`.
 
 ## When it is on
 - Only when the build has a public `VITE_TURNSTILE_SITE_KEY` matching `/^[0-9A-Za-z_-]{10,}$/` (`captchaEnabled`).
@@ -32,6 +32,13 @@ The container gets `data-captcha="<state>"` and, while interactive, the class `i
 - `retry()`: start over after an error; reloads the script if it never loaded.
 - `onChange(fn)`: subscribe; returns an unsubscribe function. A throwing listener is ignored.
 - `remove()`: remove the widget and all listeners.
+
+### Recovery behaviour (see `tests/captcha-recovery-test.mjs`)
+- `reset()` before the widget has rendered does nothing. If Cloudflare's own `reset` throws, `reset()` falls back to
+  `retry()`, which removes the old widget (ignoring an error from that) and renders a fresh one.
+- A challenge that finishes (`after-interactive-callback`) with no token yet goes back to `verifying`.
+- After `remove()`, listeners are cleared, so a late callback from Cloudflare is not announced; a second `remove()` is
+  harmless.
 
 ## How a form should use it
 It never waits on `interactive` (it tells the person to complete the check). It waits briefly on loading, verifying
