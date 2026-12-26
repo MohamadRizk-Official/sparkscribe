@@ -42,6 +42,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ai-price-table-doc-test.mjs` | The price table in docs/modules/ai-usage.md is the one estimateCost (server/ai/usage.js) uses: for each model and rate column, a million tokens of that kind costs exactl… |
 | `tests/ai-reservation-refusals-test.mjs` | Why the AI usage check says no (reserveAi in server/ai/service.js): the paused and unavailable breakers, the hourly limit's wait time in whole minute… |
 | `tests/ai-task-timeouts-test.mjs` | AI task limits (server/ai/provider.js, anthropic.js, vercel.json): defaults inside 60 s, long tasks only in 300 s functions, checks shorter than writing. |
+| `tests/align-words-edge-test.mjs` | alignWords and sentenceOnsets (src/lib/align-words.js): normalised matching, missing words, skipped first words. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
 | `tests/align-words-onset-backoff-test.mjs` | alignWords / sentenceOnsets (lib/align-words.js): empty inputs, punctuation-insensitive matching and the per-word back-off for a sentence whose first words are unmatched. |
 | `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |
@@ -106,6 +107,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/breath-envelope-scaling-test.mjs` | The loudness envelope behind click-to-play (src/lib/breath.js envelopeFromSamples, breathBefore) on synthetic audio. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
 | `tests/breath-playback-starts-test.mjs` | Where playback starts (src/lib/breath.js) on a hand-made envelope with breaths at known times: breathBefore, paragraphStart, paragraphIndexAt, sentenceStarts and envelopeFromSamples. |
+| `tests/breath-sentences-test.mjs` | splitSentences and paragraphIndexAt (src/lib/breath.js): abbreviations, decimals, quotes, offsets, slack. |
 | `tests/browser-storage-doc-test.mjs` | docs/BROWSER-STORAGE.md (read-only): every "sparkscribe." key the code puts in localStorage or sessionStorage has a row, every row names a key the code still uses, each… |
 | `tests/button-names-test.mjs` | Buttons and links in the HTML pages have an accessible name (read-only): each <button> and <a> has visible text, an aria-label or aria-labelledby, or a title, so an icon… |
 | `tests/captcha-recovery-test.mjs` | How the Turnstile wrapper recovers: reset() before render, a throwing Cloudflare reset falling back to retry(), an interactive challenge ending without a token, and remove(). |
@@ -121,6 +123,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/clean-hesitation-edges-test.mjs` | cleanText (src/lib/clean.js), hesitation sounds and stutters at the edges: filler at the start of a sentence, between commas, spelled long, a line that is only filler, and empty input. |
 | `tests/clean-never-adds-words-test.mjs` | cleanText (src/lib/clean.js) on seeded random lines built from filler, repeats, stutters and ordinary words: it only ever deletes. |
 | `tests/clean-repeats-test.mjs` | Clean reading view, repetitions and stutters (src/lib/clean.js cleanText). |
+| `tests/clean-text-edge-test.mjs` | cleanText (src/lib/clean.js): which fillers, stutters and repeats go, which emphasis and numbers stay, and that it is idempotent. |
 | `tests/clean-text-keeps-meaning-test.mjs` | The clean reading view (src/lib/clean.js cleanText): it removes hesitation sounds, immediate repeats and stutters, but keeps words that can carry meaning, emphasis, numbers and other languages, and never turns a line into nothing. |
 | `tests/clean-word-lookalikes-test.mjs` | cleanText (src/lib/clean.js) leaves real words that only look like a hesitation sound, and removes a filler that opens a sentence after "?" or "." while keeping the question or sentence before it. |
 | `tests/client-server-boundary-test.mjs` | Browser/server boundary (read-only): src never imports server code or reads secrets; server logs never print secret values. |
@@ -349,15 +352,20 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/seek-anchor-shift-test.mjs` | Where sentence playback starts (seekToSentence and sentenceAnchor in src/lib/seek.js): invariants when word times, bias, lead and prevEnd change. |
 | `tests/seek-anchor-test.mjs` | Where a sentence starts in the word times (src/lib/seek.js sentenceAnchor / seekToSentence): the onset of its first word, the floor that keeps out the speech before it, bias handling, and the null answers for missing word times. |
 | `tests/seek-quiet-point-edges-test.mjs` | lib/seek.js quietPoint at its limits: windows too short, clamping to the samples, 16-bit scale, ties and window edges. |
+| `tests/seek-quiet-point-test.mjs` | quietPoint (src/lib/seek.js): the quietest 10 ms step in a window, int16 scaling, tiny windows, and empty anchors. |
 | `tests/seek-test.mjs` | Where playback starts for a sentence (src/lib/seek.js): sentenceAnchor, seekToSentence, quietPoint. |
 | `tests/segments-answers-test.mjs` | Answer classification in src/lib/segments.js: NOT_FOUND, isNotFound, isNegativeAnswer, refersToPlayback, isFollowUp (extra cases beyond service-test.mjs). |
+| `tests/segments-citation-edge-test.mjs` | citedIds, splitCitations, estimateTokens and modelLine (src/lib/segments.js): grouping, duplicates, invalid ids, rounding. |
 | `tests/segments-citations-edges-test.mjs` | lib/segments.js: citation parsing and the small question/answer classifiers, on awkward inputs. |
 | `tests/segments-citations-test.mjs` | Citation handling in src/lib/segments.js: citedIds, splitCitations, modelLine, estimateTokens. |
 | `tests/segments-clock-citations-properties-test.mjs` | Clock text and citations (src/lib/segments.js) on generated input: fmtClock/parseClock round trip, citedIds and splitCitations agreement. |
+| `tests/segments-clock-edge-test.mjs` | parseClock and fmtClock (src/lib/segments.js) on edge input: bad parts, negatives, hours, and the round trip. |
 | `tests/segments-clock-test.mjs` | Clock helpers of src/lib/segments.js: parseClock ("1:02:03" -> seconds) and fmtClock (seconds -> "m:ss" / "h:mm:ss"). |
+| `tests/segments-intent-heuristics-test.mjs` | isNotFound, isNegativeAnswer, refersToPlayback, isFollowUp and normalizeRecordingType (src/lib/segments.js). |
 | `tests/segments-row-filtering-test.mjs` | segmentsFromRow and toStoredSegments (src/lib/segments.js): which saved lines are kept, how missing fields are filled in, the older text-only format, and the stored sh… |
 | `tests/segments-rows-test.mjs` | segmentsFromRow in src/lib/segments.js: stored segments, and the paragraph fallback for older saves. |
 | `tests/segments-storage-roundtrip-test.mjs` | Saving and re-reading transcript lines (src/lib/segments.js): stored form and segmentsFromRow keep text, speakers, order and original labels. |
+| `tests/segments-stored-roundtrip-test.mjs` | toStoredSegments, segmentsToStored and segmentsFromRow (src/lib/segments.js): stored shape, orig labels, coarse text-only rows. |
 | `tests/segments-stored-test.mjs` | The stored (compact) segment form in src/lib/segments.js: toStoredSegments, segmentsToStored, normalizeRecordingType. |
 | `tests/segments-text-classifiers-test.mjs` | Small text helpers in src/lib/segments.js: parseClock and fmtClock round trips and bad input, citedIds, estimateTokens, normalizeRecordingType, and the question/answer classifiers (isFollowUp, refersToPlayback, isNegativeAnswer). |
 | `tests/sentence-onsets-test.mjs` | sentenceOnsets and alignWords edge cases in src/lib/align-words.js (when each sentence of a paragraph starts). |
@@ -380,6 +388,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
 | `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
 | `tests/speaker-names-map-test.mjs` | Speaker renames in AI results (src/lib/speaker-names.js): the original-to-current name map only keeps unambiguous renames (70% rule), and renameInText replaces whole names only, longest first, with no regex or "$&" surprises. |
+| `tests/speaker-names-map-test.mjs` | nameMapFromSegments and renameInText (src/lib/speaker-names.js): the 70 % rule, Unknown, whole-name replacement. |
 | `tests/speaker-names-rename-boundaries-test.mjs` | renameInText and nameMapFromSegments (src/lib/speaker-names.js): whole-name matching ("Speaker 1" never touches "Speaker 10"), the 70% rule for when a rename counts as clear, and which segments are ignored. |
 | `tests/speaker-names-test.mjs` | Speaker names in AI results after a rename (src/lib/speaker-names.js): name map and plain-text renaming. |
 | `tests/speaker-refs-orig-codes-test.mjs` | Stable codes for Ask answers (src/lib/speaker-refs.js origCodes / origResolver / renderAskSpeakers) and the transcript fingerprint (transcriptBasis /… |
