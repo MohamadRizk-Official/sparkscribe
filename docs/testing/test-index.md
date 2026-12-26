@@ -392,6 +392,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-names-rename-edge-test.mjs` | nameMapFromSegments and renameInText (src/lib/speaker-names.js): the 70 % rule, Unknown, whole-name replacement. |
 | `tests/speaker-names-test.mjs` | Speaker names in AI results after a rename (src/lib/speaker-names.js): name map and plain-text renaming. |
 | `tests/speaker-refs-orig-codes-test.mjs` | Stable codes for Ask answers (src/lib/speaker-refs.js origCodes / origResolver / renderAskSpeakers) and the transcript fingerprint (transcriptBasis /… |
+| `tests/speaker-refs-ranges-edge-test.mjs` | toRanges, fromRanges, dominantSpeaker and hasTokens (src/lib/speaker-refs.js): runs, caps, thresholds. |
 | `tests/speaker-refs-ranges-test.mjs` | Line ranges and the speaker table (src/lib/speaker-refs.js: toRanges, fromRanges, speakerTable, dominantSpeaker) at their edges. |
 | `tests/speaker-refs-rename-flow-test.mjs` | Speaker references in AI results (src/lib/speaker-refs.js) end to end: codes written by a model are stored as {{S1}} and shown with current names. |
 | `tests/speaker-refs-render-test.mjs` | Showing speaker codes (src/lib/speaker-refs.js): hasTokens, codedLine, renderSpeakers, origCodes / origResolver. |
