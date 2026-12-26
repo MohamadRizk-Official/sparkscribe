@@ -1,29 +1,29 @@
-// nameMapFromSegments / renameInText (src/lib/speaker-names.js): which renames carry over into AI results.
+// Speaker renames in AI results (src/lib/speaker-names.js): the original-to-current name map only keeps unambiguous renames
+// (70% rule), and renameInText replaces whole names only, longest first, with no regex or "$&" surprises.
 import assert from 'node:assert/strict';
 import { nameMapFromSegments, renameInText } from '../src/lib/speaker-names.js';
 
 let pass = 0;
-const same = (a, b, msg) => { assert.deepEqual(a, b, msg); pass++; console.log('ok -', msg); };
-const seg = (orig, speaker) => ({ orig, speaker });
+const ok = (c, m) => { assert.ok(c, m); pass++; console.log('ok -', m); };
+const seg = (orig, speaker, n = 1) => Array.from({ length: n }, () => ({ orig, speaker }));
 
-same([...nameMapFromSegments([seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Hadi')])], [['Speaker 1', 'Hadi']], 'a clear rename is mapped');
-same([...nameMapFromSegments([seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Speaker 1')])], [], '2 of 3 lines (67 %) is not enough to call it a rename');
-same([...nameMapFromSegments([seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Hadi'), seg('Speaker 1', 'Speaker 1')])], [['Speaker 1', 'Hadi']], '3 of 4 lines (75 %) is enough');
-same([...nameMapFromSegments([seg('Speaker 2', 'Sam'), seg('Speaker 2', 'Lee')])], [], 'a split between two new names is ambiguous');
-same([...nameMapFromSegments([seg('Unknown', 'Sam'), seg('Speaker 3', 'Unknown')])], [], 'Unknown is never mapped from or to');
-same([...nameMapFromSegments([seg('Speaker 1', 'Speaker 1')])], [], 'an unchanged name is not a rename');
-same([...nameMapFromSegments([{ speaker: 'Sam' }, { orig: 'A' }])], [], 'lines missing orig or speaker are skipped');
-same([...nameMapFromSegments(null)], [], 'null segments give an empty map');
+ok(nameMapFromSegments(null).size === 0 && nameMapFromSegments([]).size === 0, 'no segments: an empty map');
+ok(nameMapFromSegments([...seg('Speaker 1', 'Hadi', 7), ...seg('Speaker 1', 'Speaker 1', 3)]).get('Speaker 1') === 'Hadi', 'a rename carried by 70% of the lines is kept');
+ok(nameMapFromSegments([...seg('Speaker 1', 'Hadi', 6), ...seg('Speaker 1', 'Speaker 1', 4)]).size === 0, 'a rename carried by only 60% is ambiguous and left out');
+ok(nameMapFromSegments(seg('Speaker 1', 'Speaker 1', 5)).size === 0, 'a speaker that kept its name is not a rename');
+ok(nameMapFromSegments(seg('Speaker 1', 'Unknown', 5)).size === 0, 'a rename to Unknown is ignored');
+ok(nameMapFromSegments([{ orig: 'Unknown', speaker: 'X' }, { speaker: 'Y' }, { orig: 'S', speaker: '' }]).size === 0, 'Unknown originals, missing originals and empty names are skipped');
+const two = nameMapFromSegments([...seg('Speaker 1', 'Hadi', 2), ...seg('Speaker 2', 'Dana', 3)]);
+ok(two.get('Speaker 1') === 'Hadi' && two.get('Speaker 2') === 'Dana' && two.size === 2, 'each speaker is mapped on its own');
 
-const map = new Map([['Speaker 1', 'Hadi']]);
-assert.equal(renameInText('Speaker 1 spoke to Speaker 10 and Speaker 1.', map), 'Hadi spoke to Speaker 10 and Hadi.'); pass++;
-console.log('ok - whole names only: Speaker 10 is untouched');
-assert.equal(renameInText('x', new Map()), 'x'); pass++; console.log('ok - an empty map returns the text as is');
-assert.equal(renameInText('Speaker 1: hi', new Map([['Speaker 1', 'A$&B']])), 'A$&B: hi'); pass++;
-console.log('ok - the new name is inserted literally');
-assert.equal(renameInText('The (Speaker 1) said', new Map([['Speaker 1', 'Hadi']])), 'The (Hadi) said'); pass++;
-console.log('ok - punctuation next to a name does not block the rename');
-assert.equal(renameInText('Speaker 1 and Speaker 1b', map), 'Hadi and Speaker 1b'); pass++;
-console.log('ok - a name followed by a letter is not matched');
+const map = new Map([['Speaker 1', 'Hadi'], ['Speaker 10', 'Dana'], ['A.B', 'Ann']]);
+ok(renameInText('Speaker 1 and Speaker 10', map) === 'Hadi and Dana', 'Speaker 1 does not touch Speaker 10');
+ok(renameInText('Speaker 11 spoke', map) === 'Speaker 11 spoke', 'Speaker 11 is not renamed by Speaker 1');
+ok(renameInText('Speaker 1: hi, Speaker 1.', map) === 'Hadi: hi, Hadi.', 'punctuation next to a name still counts as a whole name');
+ok(renameInText('A.B; xA.B; AxB', map) === 'Ann; xA.B; AxB', 'regex characters in a name are literal, and a name inside a longer word is left alone');
+ok(renameInText('speaker 1', map) === 'speaker 1', 'matching is case-sensitive');
+ok(renameInText('Speaker 1', new Map()) === 'Speaker 1', 'an empty map returns the text unchanged');
+ok(renameInText('Speaker 1: hi', new Map([['Speaker 1', '$&']])) === '$&: hi', 'a new name containing "$&" is inserted literally');
+ok(renameInText('Speaker 1 said Speaker 1', new Map([['Speaker 1', 'Speaker 2'], ['Speaker 2', 'X']])) === 'Speaker 2 said Speaker 2', 'a replacement is not renamed again');
 
 console.log(`\n${pass} checks passed`);

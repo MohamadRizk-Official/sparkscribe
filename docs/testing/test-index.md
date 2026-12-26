@@ -388,8 +388,8 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
 | `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
 | `tests/speaker-names-map-test.mjs` | Speaker renames in AI results (src/lib/speaker-names.js): the original-to-current name map only keeps unambiguous renames (70% rule), and renameInText replaces whole names only, longest first, with no regex or "$&" surprises. |
-| `tests/speaker-names-map-test.mjs` | nameMapFromSegments and renameInText (src/lib/speaker-names.js): the 70 % rule, Unknown, whole-name replacement. |
 | `tests/speaker-names-rename-boundaries-test.mjs` | renameInText and nameMapFromSegments (src/lib/speaker-names.js): whole-name matching ("Speaker 1" never touches "Speaker 10"), the 70% rule for when a rename counts as clear, and which segments are ignored. |
+| `tests/speaker-names-rename-edge-test.mjs` | nameMapFromSegments and renameInText (src/lib/speaker-names.js): the 70 % rule, Unknown, whole-name replacement. |
 | `tests/speaker-names-test.mjs` | Speaker names in AI results after a rename (src/lib/speaker-names.js): name map and plain-text renaming. |
 | `tests/speaker-refs-orig-codes-test.mjs` | Stable codes for Ask answers (src/lib/speaker-refs.js origCodes / origResolver / renderAskSpeakers) and the transcript fingerprint (transcriptBasis /… |
 | `tests/speaker-refs-ranges-test.mjs` | Line ranges and the speaker table (src/lib/speaker-refs.js: toRanges, fromRanges, speakerTable, dominantSpeaker) at their edges. |
