@@ -281,3 +281,17 @@ Issues 12 to 16 were found while adding tests on 2026-12-15.
 - **Impact:** none on behaviour today. A tool that parses the stamp as a date (a dashboard, a timeline) would show the wrong day, and renaming the file now would make already-applied databases see it as a new migration, so it should be left alone.
 - **Suggested fix (not applied):** leave the name as it is. If a rename is ever wanted, it also has to be recorded in `supabase_migrations` on every database that already ran it.
 - **Test status:** `tests/migrations-order-test.mjs` checks the name pattern, unique stamps and order, and leaves the "real date and time" check out.
+
+## 19. `splitCitations` does not tidy the space before punctuation when a citation is removed
+
+- **Where:** `splitCitations` in `src/lib/segments.js`.
+- **What the code says it does:** the comment says spaces left before punctuation by removed citations are tidied (`"Friday [99]." -> "Friday."`).
+- **What happens:** the tidy-up (`replace(/\s+([.,;:!?])/g, '$1')`) runs on each text part separately. An invalid citation sits between two parts, so `"Friday "` and `"."` stay separate parts and the space survives.
+- **Reproduce:**
+  ```js
+  splitCitations('Friday [99].', (n) => n < 10);
+  // [ { text: 'Friday ' }, { text: '.' } ]   (comment promises "Friday.")
+  ```
+- **Impact:** cosmetic and possibly invisible: if the page joins adjacent text parts, a stray space appears before the full stop.
+- **Suggested fix (not applied):** merge adjacent text parts before the tidy-up.
+- **Test status:** `tests/segments-citation-edge-test.mjs` does not assert this case.
