@@ -469,6 +469,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/tool-settings-fallbacks-test.mjs` | Create-tool settings (src/lib/tool-settings.js): unknown values and unknown tools fall back safely, the cache key only names non-default choices, instructions are trimmed and capped, legacy keys map back, and the quiz length table covers short and long recordings. |
 | `tests/tool-settings-keys-edge-test.mjs` | Cache keys from normalizeToolSettings (src/lib/tool-settings.js): defaults omitted, fallbacks, pinned instructions fingerprint, g2 prefix. |
 | `tests/tool-settings-keys-test.mjs` | lib/tool-settings.js: the cache key a Create tool's settings produce, defaults left out, instruction fingerprints, engine-2 key prefix and the quiz length… |
+| `tests/tool-settings-labels-edge-test.mjs` | quizQuestionCount and describeSettings (src/lib/tool-settings.js): question counts by length, labels of non-default choices, defaults are real options. |
 | `tests/tool-settings-quiz-counts-test.mjs` | quizQuestionCount, isEngine2Key and legacyKeyOf (src/lib/tool-settings.js): how many questions a quiz asks for by length and recording time, and how stored result keys map between the older and newer study engine. |
 | `tests/tool-settings-spec-test.mjs` | The shape of TOOL_SETTINGS (src/lib/tool-settings.js): every setting has a label, a default that is one of its own options, and every default produces the… |
 | `tests/tool-settings-test.mjs` | Create-tab tool settings and cache keys (src/lib/tool-settings.js). |
