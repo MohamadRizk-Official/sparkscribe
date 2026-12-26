@@ -312,6 +312,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/prefs-test.mjs` | Display preferences (src/lib/prefs.js): mascot mode and appearance, kept in localStorage, announced to the page, and adopted from the account. |
 | `tests/premium-feature-names-test.mjs` | The four premium capabilities are spelled the same in the database check, the server gate and the two pages that show them (read-only), and the recording counts quoted i… |
 | `tests/preprocess-invariants-test.mjs` | Properties of the audio preprocessing copy (src/engine/preprocess.js) that the pipeline relies on: same length (timestamps stay 1:1), no sample beyond full… |
+| `tests/pricing-catalog-edge-test.mjs` | Price wording (src/lib/pricing-catalog.js): money, allowance, price lines, yearly savings, planFromRow. |
 | `tests/pricing-catalog-format-test.mjs` | Price and allowance wording (src/lib/pricing-catalog.js): money with and without cents, allowance units, the plan built from a database row, and the price lines that always show the first-month price together with the renewal price. |
 | `tests/pricing-catalog-helpers-test.mjs` | Plan text helpers in src/lib/pricing-catalog.js: money, allowance, times, perHour, priceGap, planFromRow, priceLines. |
 | `tests/pricing-catalog-invariants-test.mjs` | Plan text in src/lib/pricing-catalog.js over a generated price list: yearly prices are never shown cheaper than they are and savings are never negative. |
