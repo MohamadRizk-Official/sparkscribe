@@ -141,6 +141,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/course-tone-edges-test.mjs` | courseTone (src/lib/course-tone.js): a course's accent colour, derived from its id. |
 | `tests/course-tone-palette-test.mjs` | courseTone (lib/course-tone.js): always one of the five palette names, the same for the same id, and spread over the palette. |
 | `tests/course-tone-spread-test.mjs` | courseTone (src/lib/course-tone.js): a course's colour comes from its id alone, so it is the same on every page, always one of the five Electric tones, and different courses do not all land on one colour. |
+| `tests/course-tone-stable-test.mjs` | courseTone (src/lib/course-tone.js): one stable tone per id, all five tones in use. |
 | `tests/course-tone-test.mjs` | A course's accent colour (src/lib/course-tone.js): stable, one of five palette tones. |
 | `tests/csp-policy-test.mjs` | The Content-Security-Policy-Report-Only header in vercel.json: it reports (does not block) and locks down the parts that are never needed: plugins, framing, base URL changes and foreign form targets. |
 | `tests/ctc-align-test.mjs` | Word timing for sentence clicks (src/lib/ctc-align.js) on synthetic letter probabilities: forced alignment places known words, and a paragraph whose opening… |
