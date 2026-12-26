@@ -26,6 +26,7 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 16 | A setting given as an array (`{ size: ['more'] }`) is accepted and stored as an array | yes (request body) | low, own recordings only |
 | 17 | Saved Across selections list a deleted recording first instead of last | yes | cosmetic (order only) |
 | 18 | The yearly-billing migration's timestamp has an impossible hour (`20261017300000`) | no | none today, odd for tools that read the stamp as a date |
+| 19 | `splitCitations` leaves a space before punctuation when it removes an invalid citation | yes (Ask answers) | cosmetic |
 
 Issues 12 to 16 were found while adding tests on 2026-12-15.
 
