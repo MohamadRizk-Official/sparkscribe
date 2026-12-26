@@ -351,6 +351,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/retrieve-chunks-test.mjs` | How a long transcript is prepared for Ask (server/ai/retrieve.js): tokenize and buildChunks. |
 | `tests/retrieve-select-test.mjs` | Choosing which lines of a long recording Ask sees (server/ai/retrieve.js): bm25, needsRetrieval, selectContext, formatExcerpts. |
 | `tests/retrieve-tokenize-chunks-test.mjs` | Ask retrieval basics (server/ai/retrieve.js): tokenize (stop words, stemming, accents) and buildChunks (grouping lines). |
+| `tests/safe-next-redirect-test.mjs` | safeNext, esc and consentUrl (src/lib/account.js): the same-site redirect guard and HTML escaping. |
 | `tests/secrets-hygiene-test.mjs` | Repo hygiene: nothing that looks like a real secret is committed, and no .env file other than .env.example is tracked. |
 | `tests/seek-anchor-shift-test.mjs` | Where sentence playback starts (seekToSentence and sentenceAnchor in src/lib/seek.js): invariants when word times, bias, lead and prevEnd change. |
 | `tests/seek-anchor-test.mjs` | Where a sentence starts in the word times (src/lib/seek.js sentenceAnchor / seekToSentence): the onset of its first word, the floor that keeps out the speech before it, bias handling, and the null answers for missing word times. |
