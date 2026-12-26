@@ -48,6 +48,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |
 | `tests/align-words-properties-test.mjs` | alignWords (lib/align-words.js) as properties over many generated word lists: identical lists map to themselves, matches only go forward and always join equal words, and deleting or adding a few words never moves the others. |
 | `tests/answer-claim-before-test.mjs` | claimBefore (src/insights/answer-format.js): the claim a citation marker supports is the last sentence of its block before the marker. |
+| `tests/answer-format-edge-test.mjs` | extractCitations and renderAnswer (src/insights/answer-format.js): numbering, invalid ids, escaping, the Markdown subset. |
 | `tests/answer-format-safety-test.mjs` | Ask answer rendering (src/insights/answer-format.js): whatever the model writes, the HTML that comes out contains only the documented tags with the… |
 | `tests/answer-format-structure-test.mjs` | Ask answer rendering (src/insights/answer-format.js), block structure: heading levels, numbered lists that start above 1, nested bullets under number… |
 | `tests/anthropic-provider-edges-test.mjs` | More of the Anthropic provider (server/ai/anthropic.js): chunked streams, ignored events, the failure log line, retries, request options. |
