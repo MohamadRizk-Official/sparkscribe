@@ -396,6 +396,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-refs-ranges-test.mjs` | Line ranges and the speaker table (src/lib/speaker-refs.js: toRanges, fromRanges, speakerTable, dominantSpeaker) at their edges. |
 | `tests/speaker-refs-rename-flow-test.mjs` | Speaker references in AI results (src/lib/speaker-refs.js) end to end: codes written by a model are stored as {{S1}} and shown with current names. |
 | `tests/speaker-refs-render-test.mjs` | Showing speaker codes (src/lib/speaker-refs.js): hasTokens, codedLine, renderSpeakers, origCodes / origResolver. |
+| `tests/speaker-refs-table-and-tokens-test.mjs` | speakerTable, codedLine, tokenizeSpeakers, speakerResolver and renderSpeakers (src/lib/speaker-refs.js): codes, renames, verbatim fields. |
 | `tests/speaker-refs-table-shares-test.mjs` | Speaker codes and line ranges (src/lib/speaker-refs.js): toRanges / fromRanges, speakerTable codes and talk shares, dominantSpeaker, hasTokens and renderSpeakers. |
 | `tests/speaker-refs-tokenize-test.mjs` | tokenizeSpeakers (src/lib/speaker-refs.js): a model's written-out speaker mentions become {{S1}} tokens, but only where they plainly name a speaker. |
 | `tests/speaker-resolver-votes-test.mjs` | Turning speaker codes in a stored result back into names (src/lib/speaker-refs.js speakerResolver, resolveContent): the name most of a speaker's lines carry now wins, "Unknown" lines never win over a real name, a restructured transcript falls back to the name the result was made with, and a name is looked up once per code. |
