@@ -312,6 +312,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/onset-test.mjs` | Sentence-click word starts (addendum 4 of accuracy/research/speaker-2026-10-30/PROTOCOL.md): the extra model output appended to an ONNX file… |
 | `tests/package-scripts-test.mjs` | package.json (read-only): every file a script runs exists, the SQL scenarios cover each migration that has a rollback, and the libraries that build… |
 | `tests/page-titles-unique-test.mjs` | Page titles and descriptions (read-only): every page has one non-empty title that names SparkScribe (or is marked dev only), no two pages share a title, and the public p… |
+| `tests/pages-map-matches-html-test.mjs` | docs/PAGES-MAP.md matches the HTML files: each page's script, and which pages say noindex. |
 | `tests/pdf-font-ranges-test.mjs` | Shape of NOTO_RANGES in src/insights/pdf-font-coverage.js: the code-point ranges the embedded PDF font can show. |
 | `tests/plan-columns-migrations-test.mjs` | The plan columns the billing server reads (server/billing/config.js PLAN_COLUMNS) all exist in the database migrations, and the fallback list drops only the yearly price. |
 | `tests/plan-seeds-match-docs-test.mjs` | Plan seed values (read-only): the prices, allowances and yearly prices the migrations insert for Flash, Bolt and Thunder match the lineup written in docs/PROJECT-CONTE… |
