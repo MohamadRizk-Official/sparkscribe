@@ -45,6 +45,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/align-words-edge-test.mjs` | alignWords and sentenceOnsets (src/lib/align-words.js): normalised matching, missing words, skipped first words. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
 | `tests/align-words-onset-backoff-test.mjs` | alignWords / sentenceOnsets (lib/align-words.js): empty inputs, punctuation-insensitive matching and the per-word back-off for a sentence whose first words are unmatched. |
+| `tests/align-words-onset-skips-test.mjs` | sentenceOnsets (src/lib/align-words.js): when a sentence's first words are not found, the onset moves back 0.25 s a word. |
 | `tests/align-words-onsets-test.mjs` | Matching transcript words to aligner word times (src/lib/align-words.js): alignWords maps text words to timed words ignoring case and punctuation, and sentenceOnsets gives each sentence the time of its first matched word (null where nothing matched). |
 | `tests/align-words-properties-test.mjs` | alignWords (lib/align-words.js) as properties over many generated word lists: identical lists map to themselves, matches only go forward and always join equal words, and deleting or adding a few words never moves the others. |
 | `tests/answer-claim-before-test.mjs` | claimBefore (src/insights/answer-format.js): the claim a citation marker supports is the last sentence of its block before the marker. |
@@ -103,13 +104,16 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/billing-usage-level-test.mjs` | When a usage bar turns warm or high, and how used time is rounded without showing a full bar early. |
 | `tests/billing-webhook-sync-test.mjs` | handleEvent() (server/billing/service.js), the paths that read Stripe and write the account. |
 | `tests/brand-mark-parts-test.mjs` | The brand mark builder (src/lib/brand-markup.js): markSvg adds the gradient definitions only when asked, keeps the five bars with the bolt in the middle, and BRAND_HTM… |
+| `tests/brand-markup-structure-test.mjs` | Brand markup (src/lib/brand-markup.js): the mark's structure, the gradient defs rule and the header HTML. |
 | `tests/brand-markup-test.mjs` | The shared brand markup (src/lib/brand-markup.js): markSvg, BRAND_HTML, MARK_HTML, LEGAL_HTML. |
 | `tests/brand-pulse-test.mjs` | sparkPulse (src/lib/brand.js): replays the logo's one-off pulse by toggling the "is-sparking" class, and clears it when the last bar's light animation ends. |
 | `tests/brand-spark-pulse-test.mjs` | The logo pulse (src/lib/brand.js): sparkPulse restarts the "is-sparking" class on every mark, and the last step of the animation removes it again. |
 | `tests/breath-envelope-scaling-test.mjs` | The loudness envelope behind click-to-play (src/lib/breath.js envelopeFromSamples, breathBefore) on synthetic audio. |
 | `tests/breath-envelope-test.mjs` | The loudness envelope and where a click starts playing (src/lib/breath.js envelopeFromSamples, breathBefore, paragraphStart, sentenceStarts,… |
+| `tests/breath-paragraph-and-envelope-scale-test.mjs` | paragraphIndexAt and envelopeFromSamples (src/lib/breath.js): time lookup tolerance and sample scaling. |
 | `tests/breath-playback-starts-test.mjs` | Where playback starts (src/lib/breath.js) on a hand-made envelope with breaths at known times: breathBefore, paragraphStart, paragraphIndexAt, sentenceStarts and envelopeFromSamples. |
 | `tests/breath-sentences-test.mjs` | splitSentences and paragraphIndexAt (src/lib/breath.js): abbreviations, decimals, quotes, offsets, slack. |
+| `tests/breath-split-abbreviations-test.mjs` | splitSentences (src/lib/breath.js): abbreviations, decimals, quotes and ellipses do not end a sentence early. |
 | `tests/browser-storage-doc-test.mjs` | docs/BROWSER-STORAGE.md (read-only): every "sparkscribe." key the code puts in localStorage or sessionStorage has a row, every row names a key the code still uses, each… |
 | `tests/button-names-test.mjs` | Buttons and links in the HTML pages have an accessible name (read-only): each <button> and <a> has visible text, an aria-label or aria-labelledby, or a title, so an icon… |
 | `tests/captcha-recovery-test.mjs` | How the Turnstile wrapper recovers: reset() before render, a throwing Cloudflare reset falling back to retry(), an interactive challenge ending without a token, and remove(). |
@@ -131,6 +135,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/client-server-boundary-test.mjs` | Browser/server boundary (read-only): src never imports server code or reads secrets; server logs never print secret values. |
 | `tests/cloudflare-worker-test.mjs` | cloudflare/worker.mjs: how a fetch Request is handed to the Vercel-style handlers and how their answer becomes a Response (runHandler), and how the Worker… |
 | `tests/combine-gate-test.mjs` | When the two speaker engines are combined (src/engine/combine.js): primaryCount counts people who really talk, and shouldCombine allows up to… |
+| `tests/combine-primary-fallback-test.mjs` | combineSpeakers (src/engine/combine.js): which engine decides each stretch, and how speakers are renumbered. |
 | `tests/combine-properties-test.mjs` | Properties of combineSpeakers (src/engine/combine.js) on generated recordings: no overlaps, ordered names, maxSpeakers, unknown, repeatable. |
 | `tests/combine-test.mjs` | The combined speaker engine (src/engine/combine.js) on small, exact cases: which model decides where, the merged- people split, a chosen speaker count, and… |
 | `tests/compat-test.mjs` | Browser-compatibility guards that can be checked in Node: behaviour with and without optional APIs. |
@@ -244,6 +249,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/loops-edge-test.mjs` | Repetition detection (src/engine/loops.js): tail runs, thresholds, single-word vs phrase cuts, punctuation tidy. |
 | `tests/loops-tail-and-cut-test.mjs` | Loop helpers (src/engine/loops.js): isLoopRun thresholds, tailRepetition, wordKeys, cutTextLoop (including a given unit and rotated phrases) and the punctuation tidy-ups. |
 | `tests/loops-test.mjs` | Runaway-repetition detection (src/engine/loops.js): thresholds, tail runs, text cutting, punctuation tidying. |
+| `tests/loops-thresholds-test.mjs` | Loop thresholds (src/engine/loops.js): where emphasis ends and a runaway loop begins. |
 | `tests/mascot-animator-test.mjs` | Mascot clips and animator (src/mascot/motion.js): sampleClip, climbRise, CYCLES, Animator base/clip handling. |
 | `tests/mascot-bus-test.mjs` | How the app talks to the mascot (src/mascot/bus.js): mascotSignal and mascotTravel never throw and never need a mascot. |
 | `tests/mascot-clips-invariants-test.mjs` | Every keyframed mascot clip in CLIPS (src/mascot/motion.js) is well formed: sorted key times, full finite poses, sane duration and ends. |
@@ -394,6 +400,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/speaker-attribution-gaps-test.mjs` | Word-level speaker attribution when the hypothesis drops or adds words (src/lib/metrics.js speakerAttribution). |
 | `tests/speaker-names-dom-test.mjs` | Renaming speakers inside rendered results (src/lib/speaker-names.js: applyNames, watchNames). |
 | `tests/speaker-names-edges-test.mjs` | lib/speaker-names.js: when a rename is applied to AI results, and that only whole names are replaced. |
+| `tests/speaker-names-majority-threshold-test.mjs` | nameMapFromSegments / renameInText (src/lib/speaker-names.js): the 70 % rule and names with special characters. |
 | `tests/speaker-names-map-test.mjs` | Speaker renames in AI results (src/lib/speaker-names.js): the original-to-current name map only keeps unambiguous renames (70% rule), and renameInText replaces whole names only, longest first, with no regex or "$&" surprises. |
 | `tests/speaker-names-rename-boundaries-test.mjs` | renameInText and nameMapFromSegments (src/lib/speaker-names.js): whole-name matching ("Speaker 1" never touches "Speaker 10"), the 70% rule for when a rename counts as clear, and which segments are ignored. |
 | `tests/speaker-names-rename-edge-test.mjs` | nameMapFromSegments and renameInText (src/lib/speaker-names.js): the 70 % rule, Unknown, whole-name replacement. |
@@ -500,6 +507,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/voice-guard-merge-chains-test.mjs` | mergeSameVoices and centroidsOf (src/engine/voice-guard.js) on the cases that are easy to get wrong: a chain of similar voices, the threshold itself, who keeps the name, and speakers with no fingerprint. |
 | `tests/voice-guard-merge-properties-test.mjs` | Same-voice merging (mergeSameVoices, voiceSamples, centroidsOf in src/engine/voice-guard.js) as properties over seeded random transcripts. |
 | `tests/voice-guard-samples-test.mjs` | Voice fingerprint sampling in src/engine/voice-guard.js: voiceSamples (which stretches), centroidsOf (average voice), constants. |
+| `tests/voice-guard-stretch-selection-test.mjs` | voiceSamples / centroidsOf (src/engine/voice-guard.js): which stretches fingerprint a voice, and how they combine. |
 | `tests/voice-guard-test.mjs` | The same-voice check on the combined speaker result (src/engine/voice-guard.js): which stretches are fingerprinted, average voices, merging two names for… |
 | `tests/web-manifest-test.mjs` | public/site.webmanifest: the installable-app description is valid JSON, points at real files and is linked from the pages. |
 | `tests/whisper-control-test.mjs` | WhisperControl and TokenLogprobRecorder (src/engine/decoding.js) driven by hand-made logits: forced language/task tokens, the no-speech probability, token… |
