@@ -115,6 +115,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/breath-sentences-test.mjs` | splitSentences and paragraphIndexAt (src/lib/breath.js): abbreviations, decimals, quotes, offsets, slack. |
 | `tests/breath-split-abbreviations-test.mjs` | splitSentences (src/lib/breath.js): abbreviations, decimals, quotes and ellipses do not end a sentence early. |
 | `tests/browser-storage-doc-test.mjs` | docs/BROWSER-STORAGE.md (read-only): every "sparkscribe." key the code puts in localStorage or sessionStorage has a row, every row names a key the code still uses, each… |
+| `tests/build-docs-match-config-test.mjs` | docs/BUILD-PIPELINE.md and docs/NPM-SCRIPTS.md match vite.config.js and package.json: every page, plugin and script is documented. |
 | `tests/button-names-test.mjs` | Buttons and links in the HTML pages have an accessible name (read-only): each <button> and <a> has visible text, an aria-label or aria-labelledby, or a title, so an icon… |
 | `tests/captcha-recovery-test.mjs` | How the Turnstile wrapper recovers: reset() before render, a throwing Cloudflare reset falling back to retry(), an interactive challenge ending without a token, and remove(). |
 | `tests/captcha-rejected-message-test.mjs` | The failed-security-check message is plain, says nothing was sent, and is not itself read as a rejection. |
