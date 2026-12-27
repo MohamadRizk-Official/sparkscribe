@@ -347,6 +347,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/quiz-engine-accessors-test.mjs` | Quiz run accessors (src/insights/quiz-engine.js): the current item, how many questions are answered and how many were right, |
 | `tests/quiz-engine-test.mjs` | Practice Quiz run state (src/insights/quiz-engine.js): queue building, option order, scoring, retake-missed, summary. |
 | `tests/quiz-run-flow-test.mjs` | Practice Quiz run lifecycle (src/insights/quiz-engine.js): start, answer, advance, summary, then retake only the missed. |
+| `tests/quiz-run-selection-and-order-test.mjs` | newRun and summary (src/insights/quiz-engine.js): which questions a run contains, its kind, and option order. |
 | `tests/quiz-run-state-edges-test.mjs` | insights/quiz-engine.js: building a run, scoring, overriding and summarising, on small hand-made quizzes. |
 | `tests/quiz-sound-failures-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js) on a device where audio fails: no audio context, then one, and a note that throws while playing. |
 | `tests/quiz-sound-test.mjs` | Practice Quiz answer sounds (src/lib/quiz-sound.js): the on/off setting kept in this browser, and that sounds are only made when they are on. |
