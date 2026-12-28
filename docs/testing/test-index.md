@@ -171,6 +171,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/diarize-energy-test.mjs` | Speech-energy helpers in src/engine/diarize.js: frameEnergy, energyRuns, subtract. |
 | `tests/diarize-gap-properties-test.mjs` | Gap-finding helpers of src/engine/diarize.js (subtract, energyRuns, frameEnergy) as properties over seeded random inputs. |
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
+| `tests/docs-npm-commands-exist-test.mjs` | Every `npm run <script>` named in README.md and docs/ is a script that exists in package.json, so a renamed script cannot leave stale instructions behind. |
 | `tests/docs-subfolder-paths-test.mjs` | Every source, test, script or migration path written in backticks in docs/testing, docs/database, docs/api, docs/auth and docs/seo must exist. |
 | `tests/docs-top-level-shape-test.mjs` | Shape of the guides in docs/, docs/api and docs/testing: one title on the first line, real content, no drafting leftovers or Windows line endings, and every file ends with a newline. |
 | `tests/electric-ambient-mount-test.mjs` | The ambient page background (mountAmbient in src/electric/chrome.js): it creates one decorative .bg layer with two glows and a noise layer, reuses an existing one, and… |
