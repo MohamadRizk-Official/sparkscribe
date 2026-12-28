@@ -479,6 +479,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/talk-time-gates-test.mjs` | The 5 s talking-time rule and people limits shared by combine.js (primaryCount, shouldCombine) and voice-guard.js (peopleIn, useCombined). |
 | `tests/terms-plan-table-test.mjs` | The plan table in the Terms page and the yearly answer in the Help page quote the same prices, allowances and features the migrations seed (read-only): monthly and yearl… |
 | `tests/test-file-style-test.mjs` | Style of the test files themselves (tests/*-test.mjs): each starts with a comment that says what it covers (the test index is built from it), can fail (assert, throw or a non-zero exit), and ends by reporting how many checks passed. |
+| `tests/test-headers-test.mjs` | Every test script opens with its own one-line "//" comment (the test index is built from it), and no two scripts share one. |
 | `tests/test-index-complete-test.mjs` | docs/testing/test-index.md lists every test script in tests/ exactly once, and lists nothing that does not exist, so the index cannot drift from the folder. |
 | `tests/test-script-wiring-test.mjs` | Repo hygiene: every tests/*-test.mjs file is listed in the "test" script of package.json exactly once, and every file the script names exists. |
 | `tests/theme-boot-run-test.mjs` | The inline theme boot script (src/lib/theme.js: THEME_BOOT) actually run: the snippet is evaluated in an isolated context with a stand-in document,… |
