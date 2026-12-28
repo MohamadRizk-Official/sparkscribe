@@ -27,6 +27,7 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 17 | Saved Across selections list a deleted recording first instead of last | yes | cosmetic (order only) |
 | 18 | The yearly-billing migration's timestamp has an impossible hour (`20261017300000`) | no | none today, odd for tools that read the stamp as a date |
 | 19 | `splitCitations` leaves a space before punctuation when it removes an invalid citation | yes (Ask answers) | cosmetic |
+| 20 | `onnxruntime-web` is imported by app code but not listed in `package.json` | no (builds today) | build risk |
 
 Issues 12 to 16 were found while adding tests on 2026-12-15.
 
@@ -296,3 +297,18 @@ Issues 12 to 16 were found while adding tests on 2026-12-15.
 - **Impact:** cosmetic and possibly invisible: if the page joins adjacent text parts, a stray space appears before the full stop.
 - **Suggested fix (not applied):** merge adjacent text parts before the tidy-up.
 - **Test status:** `tests/segments-citation-edge-test.mjs` does not assert this case.
+
+## 20. `onnxruntime-web` is imported by the app but is not a declared dependency
+
+- **Where:** `import * as ort from 'onnxruntime-web/webgpu'` in `src/engine/speaker-check.js` (loaded by `src/worker.js`); `package.json` lists no `onnxruntime-web`.
+- **What the code says it does:** every package the app imports is one the project asked for, at a version it chose.
+- **What happens:** the package is only installed because `@huggingface/transformers` depends on it. `package-lock.json` resolves it to a development build (`1.31.0-dev.20260914-8d85527a0`) chosen by that package, not by this project.
+- **Reproduce:**
+  ```bash
+  node -e 'const p=require("./package.json");console.log("onnxruntime-web" in {...p.dependencies,...p.devDependencies})'   # false
+  grep -rn "onnxruntime-web" src --include=*.js                                                                     # src/engine/speaker-check.js
+  node -e 'const l=require("./package-lock.json");console.log(l.packages["node_modules/onnxruntime-web"].version)'   # 1.31.0-dev.…
+  ```
+- **Impact:** none today (the build works because npm places the package at the top of `node_modules`). A change in `@huggingface/transformers` (a different onnxruntime version, a nested install, or dropping the dependency) could change the speaker-check model's runtime or break the build without any change to this repository.
+- **Suggested fix (not applied):** declare `onnxruntime-web` in `package.json` at the version the lock file holds today, so the choice is explicit. Left alone here because dependencies and config are out of scope for test and docs sessions.
+- **Test status:** no test asserts that every package imported from `src/`, `server/` and `api/` is declared. Such a test would fail on this one import, so it was left out.
