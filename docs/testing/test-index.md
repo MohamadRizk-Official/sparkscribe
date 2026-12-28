@@ -19,6 +19,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/account-session-unconfigured-test.mjs` | Sign-in state without accounts (src/lib/account.js: getSession, getUser, requireUser, changeEmail). |
 | `tests/accuracy-docs-paths-test.mjs` | The accuracy and legal guides in docs/ name scripts and files by path. |
 | `tests/across-cites-edges-test.mjs` | Citations in Ask-across answers (server/ai/across.js: parseCites, groundAcross) at their edges: which brackets are read as citations, which cited lines… |
+| `tests/across-collection-order-and-empties-test.mjs` | loadCollection (server/ai/across.js): duplicates, recordings without text, and how R1, R2… are handed out. |
 | `tests/across-digest-test.mjs` | digestOf and mapOf (server/ai/across.js) against a tiny fake database: which stored results count as current, what the digest keeps, and that mapOf picks… |
 | `tests/across-guide-grounding-test.mjs` | Combined study guide grounding (server/ai/across.js groundGuide, guideInstructions): every item must rest on concepts that exist, recordings are labelled by… |
 | `tests/across-guide-guards-test.mjs` | Combined study guide guards and prompt contract (server/ai/across.js: guideAcross, loadCollection, ACROSS_SYSTEM, GUIDE_SCHEMA). |
@@ -192,6 +193,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/export-docx-contents-test.mjs` | What the Word export (src/insights/export.js toDocx) puts in the document: title, notes, every block kind, time stamps and escaped characters, read back from the .docx zip. |
 | `tests/export-pdf-default-font-test.mjs` | toPdf (src/insights/export.js) with no font loader passed, the way the page calls it. |
 | `tests/export-pdf-layout-test.mjs` | What the PDF export (src/insights/export.js toPdf) writes, with the built-in fonts. |
+| `tests/export-pre-blocks-test.mjs` | export (src/insights/export.js): a "pre" block (several lines that must stay lines) in Markdown and plain text. |
 | `tests/export-subtitle-cues-test.mjs` | Subtitle cues (src/insights/export.js toSrt, toVtt) for awkward lines. |
 | `tests/export-test.mjs` | Export builders (src/insights/export.js): every implemented format, Unicode, special characters, line breaks, long transcripts, empty input, subtitle timing. |
 | `tests/export-text-markdown-blocks-test.mjs` | The plain-text and Markdown builders (src/insights/export.js toText, toMarkdown) for the block kinds the other export tests do not reach. |
@@ -250,6 +252,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/long-recording-parts-test.mjs` | Very long recordings (server/ai/service.js analyze): a transcript too big for one prompt is analysed part by part and the partial results are merged in one more call, while a short one needs a single call. |
 | `tests/loops-edge-cases-test.mjs` | Runaway-repetition helpers (src/engine/loops.js): boundaries of the thresholds, token tails, and what is kept or cut. |
 | `tests/loops-edge-test.mjs` | Repetition detection (src/engine/loops.js): tail runs, thresholds, single-word vs phrase cuts, punctuation tidy. |
+| `tests/loops-rotated-run-test.mjs` | cutTextLoop (src/engine/loops.js): a loop that stopped mid-phrase is the same run rotated, so the cut extends it backwards. |
 | `tests/loops-tail-and-cut-test.mjs` | Loop helpers (src/engine/loops.js): isLoopRun thresholds, tailRepetition, wordKeys, cutTextLoop (including a given unit and rotated phrases) and the punctuation tidy-ups. |
 | `tests/loops-test.mjs` | Runaway-repetition detection (src/engine/loops.js): thresholds, tail runs, text cutting, punctuation tidying. |
 | `tests/loops-thresholds-test.mjs` | Loop thresholds (src/engine/loops.js): where emphasis ends and a runaway loop begins. |
@@ -323,6 +326,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/prefs-test.mjs` | Display preferences (src/lib/prefs.js): mascot mode and appearance, kept in localStorage, announced to the page, and adopted from the account. |
 | `tests/premium-feature-names-test.mjs` | The four premium capabilities are spelled the same in the database check, the server gate and the two pages that show them (read-only), and the recording counts quoted i… |
 | `tests/preprocess-invariants-test.mjs` | Properties of the audio preprocessing copy (src/engine/preprocess.js) that the pipeline relies on: same length (timestamps stay 1:1), no sample beyond full… |
+| `tests/preprocess-soft-limit-test.mjs` | preprocess (src/engine/preprocess.js): a rare loud spike is soft-limited after the gain, never hard-clipped past full scale. |
 | `tests/pricing-catalog-edge-test.mjs` | Price wording (src/lib/pricing-catalog.js): money, allowance, price lines, yearly savings, planFromRow. |
 | `tests/pricing-catalog-format-test.mjs` | Price and allowance wording (src/lib/pricing-catalog.js): money with and without cents, allowance units, the plan built from a database row, and the price lines that always show the first-month price together with the renewal price. |
 | `tests/pricing-catalog-helpers-test.mjs` | Plan text helpers in src/lib/pricing-catalog.js: money, allowance, times, perHour, priceGap, planFromRow, priceLines. |
@@ -401,6 +405,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/service-detailed-summary-test.mjs` | generate() in server/ai/service.js for a detailed summary, with the in-memory store and the mock provider: sections are grounded and kept in order, the speaker table is added, a second request is served from storage, and bad requests are refused with their codes. |
 | `tests/service-grade-guards-test.mjs` | Short-answer grading guards (server/ai/service.js gradeShortAnswer): refused before any AI is called or any usage is reserved. |
 | `tests/service-grade-verdicts-test.mjs` | Short-answer grading (service.js gradeShortAnswer) once a quiz question is found: the prompt, the cleaned-up verdict and the usage ledger. |
+| `tests/service-prompt-header-test.mjs` | service (server/ai/service.js): the header line the model sees before the transcript (length, speaker codes and shares). |
 | `tests/service-test.mjs` | Server pipeline tests with the in-memory store + mock provider (no network, no key). |
 | `tests/service-transcript-limits-test.mjs` | Which recordings the AI service (server/ai/service.js) will work on at all, with the in-memory store. |
 | `tests/sound-wave-mount-test.mjs` | The sound wave background (mountSoundWave in src/electric/sound-wave.js) with a stand-in WebGL context: it mounts once, gives up quietly without WebGL, draws one still… |
@@ -476,6 +481,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/test-script-wiring-test.mjs` | Repo hygiene: every tests/*-test.mjs file is listed in the "test" script of package.json exactly once, and every file the script names exists. |
 | `tests/theme-boot-run-test.mjs` | The inline theme boot script (src/lib/theme.js: THEME_BOOT) actually run: the snippet is evaluated in an isolated context with a stand-in document,… |
 | `tests/theme-switch-test.mjs` | The Light / Dark switch (src/lib/theme-toggle.js switchTheme): instant when it can't animate, otherwise inside a view transition that applies the theme synchronously. |
+| `tests/theme-system-follows-device-test.mjs` | theme (src/lib/theme.js): "System" follows the device's light/dark setting live, and another tab's change is picked up. |
 | `tests/theme-test.mjs` | Appearance preference (src/lib/theme.js): getThemePref, resolvedTheme, applyTheme, THEME_BOOT. |
 | `tests/theme-toggle-mount-test.mjs` | mountThemeToggle (src/lib/theme-toggle.js): the top-bar button, its label, its place in the bar, and repainting. |
 | `tests/thunder-dialog-test.mjs` | The Thunder upgrade dialog (src/electric/thunder.js openThunderDialog): feature copy, plan sentence, Pricing link, Not now. |
