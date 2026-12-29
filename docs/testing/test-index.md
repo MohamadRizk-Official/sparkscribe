@@ -42,6 +42,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/ai-limits-test.mjs` | AI cost controls (server/ai/service.js): grading prompt bounds, optional hourly budget, generation takeover. |
 | `tests/ai-price-table-doc-test.mjs` | The price table in docs/modules/ai-usage.md is the one estimateCost (server/ai/usage.js) uses: for each model and rate column, a million tokens of that kind costs exactl… |
 | `tests/ai-reservation-refusals-test.mjs` | Why the AI usage check says no (reserveAi in server/ai/service.js): the paused and unavailable breakers, the hourly limit's wait time in whole minute… |
+| `tests/ai-schemas-sweep-test.mjs` | Every exported schema in server/ai (names ending _SCHEMA) is strict: each object lists all its properties as required and forbids extras. |
 | `tests/ai-task-timeouts-test.mjs` | AI task limits (server/ai/provider.js, anthropic.js, vercel.json): defaults inside 60 s, long tasks only in 300 s functions, checks shorter than writing. |
 | `tests/align-words-edge-test.mjs` | alignWords and sentenceOnsets (src/lib/align-words.js): normalised matching, missing words, skipped first words. |
 | `tests/align-words-edges-test.mjs` | Edge cases of lib/align-words.js: alignWords (spelling-diff match of text words to timed words) and sentenceOnsets. |
