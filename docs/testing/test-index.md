@@ -174,6 +174,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/diarize-energy-test.mjs` | Speech-energy helpers in src/engine/diarize.js: frameEnergy, energyRuns, subtract. |
 | `tests/diarize-gap-properties-test.mjs` | Gap-finding helpers of src/engine/diarize.js (subtract, energyRuns, frameEnergy) as properties over seeded random inputs. |
 | `tests/display-mode-lists-test.mjs` | The fixed choices behind Settings → Preferences (src/lib/prefs.js, src/lib/theme.js): their order and defaults. |
+| `tests/docs-anchor-links-test.mjs` | Markdown links with a #fragment (docs/, README.md) point at a heading that exists in the file they name, using GitHub's rule for turning a heading into an anch… |
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
 | `tests/docs-npm-commands-exist-test.mjs` | Every `npm run <script>` named in README.md and docs/ is a script that exists in package.json, so a renamed script cannot leave stale instructions behind. |
 | `tests/docs-subfolder-paths-test.mjs` | Every source, test, script or migration path written in backticks in docs/testing, docs/database, docs/api, docs/auth and docs/seo must exist. |
