@@ -101,6 +101,8 @@ Running the `api/` handlers after sign-in with no network (streaming, saved resu
 | [browser-e2e-suite.md](testing/browser-e2e-suite.md) | you want to run or write a browser suite on the QA harness (`qa/e2e/`, `qa/harness/`) |
 | [sql-test-suites.md](testing/sql-test-suites.md) | you want to check a database rule on an isolated Postgres (`npm run test:sql`) |
 | [ai-evaluation-scripts.md](testing/ai-evaluation-scripts.md) | you want to measure the real model's flashcards, quizzes or grounding (`qa/ai-eval/`, `qa/ai-real/`) |
+| [docs-drift-checks.md](testing/docs-drift-checks.md) | a guide-versus-code check fails, or you are changing a number, name or limit a guide quotes |
+| [function-coverage-scan-2026-12-29.md](testing/function-coverage-scan-2026-12-29.md) | you want to know which functions no test calls and why they are left |
 | [test-index.md](testing/test-index.md) | you want the test for a module, or must add a row for a new test file |
 
 ## Accuracy tools (not part of `npm test`)
