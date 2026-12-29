@@ -535,6 +535,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/usage-log-file-test.mjs` | The optional usage log file (server/ai/usage.js, AI_USAGE_LOG): each metered call is appended as one JSON line, nothing is written on Vercel, and a log file that cannot be written never breaks the request. |
 | `tests/usage-meter-test.mjs` | AI usage meter (server/ai/usage.js createMeter): what is logged per call, failed calls, cached results, ledger settling. |
 | `tests/vercel-functions-config-test.mjs` | vercel.json functions (read-only): every function pattern names api files that exist, each AI endpoint (ask, insights, tools, across) has a time limit, the limits are… |
+| `tests/vite-env-hook-load-test.mjs` | The test helper tests/vite-env-hook.mjs: it rewrites import.meta.env to an empty object only in module files under src/, and leaves every other file, format an… |
 | `tests/voice-guard-constants-test.mjs` | The tuned limits in src/engine/voice-guard.js: sample lengths and the voice-matching threshold. |
 | `tests/voice-guard-merge-chains-test.mjs` | mergeSameVoices and centroidsOf (src/engine/voice-guard.js) on the cases that are easy to get wrong: a chain of similar voices, the threshold itself, who keeps the name, and speakers with no fingerprint. |
 | `tests/voice-guard-merge-properties-test.mjs` | Same-voice merging (mergeSameVoices, voiceSamples, centroidsOf in src/engine/voice-guard.js) as properties over seeded random transcripts. |
