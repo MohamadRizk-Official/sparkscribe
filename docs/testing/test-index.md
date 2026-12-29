@@ -178,6 +178,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
 | `tests/docs-npm-commands-exist-test.mjs` | Every `npm run <script>` named in README.md and docs/ is a script that exists in package.json, so a renamed script cannot leave stale instructions behind. |
 | `tests/docs-subfolder-paths-test.mjs` | Every source, test, script or migration path written in backticks in docs/testing, docs/database, docs/api, docs/auth and docs/seo must exist. |
+| `tests/docs-testing-guides-linked-test.mjs` | Every guide in docs/testing is linked from another guide (docs/TESTING.md or a sibling), so a new testing guide cannot be written and then forgotten, and every… |
 | `tests/docs-top-level-shape-test.mjs` | Shape of the guides in docs/, docs/api and docs/testing: one title on the first line, real content, no drafting leftovers or Windows line endings, and every file ends with a newline. |
 | `tests/electric-ambient-mount-test.mjs` | The ambient page background (mountAmbient in src/electric/chrome.js): it creates one decorative .bg layer with two glows and a noise layer, reuses an existing one, and… |
 | `tests/electric-header-nav-test.mjs` | Page chrome (src/electric/chrome.js): the sticky header gets "is-scrolled" after the page scrolls past 8px (set up once per header), and the nav indi… |
