@@ -28,6 +28,7 @@ Read the numbered section for the code location, a reproduction and the suggeste
 | 18 | The yearly-billing migration's timestamp has an impossible hour (`20261017300000`) | no | none today, odd for tools that read the stamp as a date |
 | 19 | `splitCitations` leaves a space before punctuation when it removes an invalid citation | yes (Ask answers) | cosmetic |
 | 20 | `onnxruntime-web` is imported by app code but not listed in `package.json` | no (builds today) | build risk |
+| 21 | `cleanText` turns "uh-huh" into "-huh" and "uh-oh" into "-oh" | yes (clean view) | cosmetic, changes the meaning of an affirmation |
 
 Issues 12 to 16 were found while adding tests on 2026-12-15.
 
@@ -312,3 +313,19 @@ Issues 12 to 16 were found while adding tests on 2026-12-15.
 - **Impact:** none today (the build works because npm places the package at the top of `node_modules`). A change in `@huggingface/transformers` (a different onnxruntime version, a nested install, or dropping the dependency) could change the speaker-check model's runtime or break the build without any change to this repository.
 - **Suggested fix (not applied):** declare `onnxruntime-web` in `package.json` at the version the lock file holds today, so the choice is explicit. Left alone here because dependencies and config are out of scope for test and docs sessions.
 - **Test status:** no test asserts that every package imported from `src/`, `server/` and `api/` is declared. Such a test would fail on this one import, so it was left out.
+
+## 21. `cleanText` removes the "uh" from "uh-huh" and "uh-oh" and leaves a stray hyphen
+
+- **Where:** `FILLER_RE` and `cleanText` in `src/lib/clean.js` (the "Clean" reading view of a transcript line).
+- **What the code says it does:** it deletes hesitation sounds (um, uh, erm, er, ah, hmm, mm) and "can never invent words or change meaning".
+- **What happens:** the filler pattern accepts a hyphen as the character after a filler, so the "uh" at the start of "uh-huh" or "uh-oh" is matched as a hesitation and removed, leaving the hyphen and the second half behind. A line that is only "uh-huh" reads "-huh". "mm-hmm" is not affected the same way (it survives mid-line as written, or is removed whole at some positions), so the same sound is treated differently depending on its spelling.
+- **Reproduce:**
+  ```js
+  import { cleanText } from './src/lib/clean.js';
+  cleanText('Yeah uh-huh sure'); // 'Yeah -huh sure'
+  cleanText('uh-huh');           // '-huh'
+  cleanText('Is it uh-oh time'); // 'Is it -oh time'
+  ```
+- **Impact:** cosmetic in the Clean view only (the original text is never modified), but "uh-huh" is an answer, not a hesitation, so the line reads oddly.
+- **Suggested fix (not applied):** do not treat a filler followed directly by a hyphen and a letter as a filler (`(?![-–]\p{L})`), or list "uh-huh", "uh-oh" and "mm-hmm" as words to keep.
+- **Test status:** no test asserts this. A test of the current output would pin the bug; a test of the intended output fails today, so none was written.
