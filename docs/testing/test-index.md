@@ -172,6 +172,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/diarize-embed-clips-test.mjs` | embedClips (src/engine/diarize.js): voice fingerprints for stretches of audio, with small stand-ins for the feature extractor and the voice model (configureDiarizer hands them over). |
 | `tests/diarize-energy-test.mjs` | Speech-energy helpers in src/engine/diarize.js: frameEnergy, energyRuns, subtract. |
 | `tests/diarize-gap-properties-test.mjs` | Gap-finding helpers of src/engine/diarize.js (subtract, energyRuns, frameEnergy) as properties over seeded random inputs. |
+| `tests/display-mode-lists-test.mjs` | The fixed choices behind Settings → Preferences (src/lib/prefs.js, src/lib/theme.js): their order and defaults. |
 | `tests/docs-links-test.mjs` | Documentation links (read-only): every relative Markdown link under docs/ points at a file that exists, and every source or test path written in backticks… |
 | `tests/docs-npm-commands-exist-test.mjs` | Every `npm run <script>` named in README.md and docs/ is a script that exists in package.json, so a renamed script cannot leave stale instructions behind. |
 | `tests/docs-subfolder-paths-test.mjs` | Every source, test, script or migration path written in backticks in docs/testing, docs/database, docs/api, docs/auth and docs/seo must exist. |
@@ -249,6 +250,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/library-display-formats-test.mjs` | Recording lengths, language names, percentages and numbered model lines are formatted as shown on screen. |
 | `tests/library-folder-errors-test.mjs` | Course (folder) writes in src/lib/library.js: names are trimmed before they are sent, the duplicate-name and length errors get friendly messages on create and rename alike, and any other database error is passed on unchanged. |
 | `tests/library-helpers-test.mjs` | Library helpers (src/lib/library.js): search-snippet highlighting (must stay HTML-safe) and the hours text. |
+| `tests/library-page-size-constants-test.mjs` | PAGE_SIZE and SEARCH_PAGE_SIZE (src/lib/library.js): the Library pages in 24s and a search shows 10 at a time. |
 | `tests/local-grade-rules-test.mjs` | Instant short-answer check without AI (localGrade in src/insights/tools.js): the 75% rule, accepted alternatives, typo limits by word length, and what is never accepted. |
 | `tests/local-grade-test.mjs` | Instant short-answer checking in the browser (src/insights/tools.js localGrade, shortAnswerCorrect): the same words ignoring case, punctuation, filler… |
 | `tests/long-recording-parts-test.mjs` | Very long recordings (server/ai/service.js analyze): a transcript too big for one prompt is analysed part by part and the partial results are merged in one more call, while a short one needs a single call. |
@@ -277,7 +279,9 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/merge-overlap-rules-test.mjs` | mergeOverlap (src/engine/merge.js), the rules for what counts as a repeated overlap: how many words, case and punctuation, a short single word, and a word cut off at the chunk boundary. |
 | `tests/merge-overlap-test.mjs` | Joining overlapping chunk transcripts (src/engine/merge.js mergeOverlap). |
 | `tests/metrics-align-properties-test.mjs` | Word alignment behind WER/CER (src/lib/metrics.js) on generated lists: edit distance, op replay, counts, swap symmetry, triangle rule. |
+| `tests/metrics-cer-and-pct-test.mjs` | cer() and pct() (src/lib/metrics.js): spaces and Arabic spelling variants don't count as character errors, an empty reference makes every typed character an in… |
 | `tests/metrics-normalize-test.mjs` | Text normalisation for the accuracy metrics (src/lib/metrics.js normalizeText, words). |
+| `tests/metrics-term-recall-duplicates-test.mjs` | termRecall (src/lib/metrics.js): how repeated, blank and punctuated terms are counted. |
 | `tests/metrics-terms-speakers-test.mjs` | Key-term recall and word-level speaker attribution (src/lib/metrics.js termRecall, speakerAttribution). |
 | `tests/metrics-test.mjs` | Speaker metrics (accuracy/lab/metrics.mjs) on hand-computed cases. |
 | `tests/metrics-text-invariants-test.mjs` | Accuracy metrics (src/lib/metrics.js) on how texts are compared: normalisation is idempotent, spacing and punctuation never count as errors,. |
@@ -382,6 +386,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/seek-anchor-test.mjs` | Where a sentence starts in the word times (src/lib/seek.js sentenceAnchor / seekToSentence): the onset of its first word, the floor that keeps out the speech before it, bias handling, and the null answers for missing word times. |
 | `tests/seek-quiet-point-edges-test.mjs` | lib/seek.js quietPoint at its limits: windows too short, clamping to the samples, 16-bit scale, ties and window edges. |
 | `tests/seek-quiet-point-test.mjs` | quietPoint (src/lib/seek.js): the quietest 10 ms step in a window, int16 scaling, tiny windows, and empty anchors. |
+| `tests/seek-quiet-point-window-test.mjs` | quietPoint (src/lib/seek.js): the window it searches, and how 16-bit samples are scaled. |
 | `tests/seek-test.mjs` | Where playback starts for a sentence (src/lib/seek.js): sentenceAnchor, seekToSentence, quietPoint. |
 | `tests/segments-answers-test.mjs` | Answer classification in src/lib/segments.js: NOT_FOUND, isNotFound, isNegativeAnswer, refersToPlayback, isFollowUp (extra cases beyond service-test.mjs). |
 | `tests/segments-citation-edge-test.mjs` | citedIds, splitCitations, estimateTokens and modelLine (src/lib/segments.js): grouping, duplicates, invalid ids, rounding. |
@@ -399,6 +404,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/segments-text-classifiers-test.mjs` | Small text helpers in src/lib/segments.js: parseClock and fmtClock round trips and bad input, citedIds, estimateTokens, normalizeRecordingType, and the question/answer classifiers (isFollowUp, refersToPlayback, isNegativeAnswer). |
 | `tests/sentence-onsets-test.mjs` | sentenceOnsets and alignWords edge cases in src/lib/align-words.js (when each sentence of a paragraph starts). |
 | `tests/sentence-starts-timed-test.mjs` | sentenceStartsTimed (src/lib/breath.js): where each sentence of a paragraph starts playing, from the words' own times. |
+| `tests/sentence-timing-decode-alias-test.mjs` | decodeLowRate (src/lib/sentence-timing.js) is the old name kept for recordings saved before envelopes existed: it must stay the very same function as decodeFor… |
 | `tests/sentence-timing-decode-test.mjs` | decodeForTiming (src/lib/sentence-timing.js): 16 kHz mono 16-bit mixdown, clamping, size and memory limits, failures. |
 | `tests/sentence-timing-test.mjs` | Sentence-click timing (src/lib/sentence-timing.js createSentenceTiming) without a worker: stored word times, the fallbacks while a paragraph is not timed,… |
 | `tests/seo-pricing-summary-test.mjs` | The build-time pricing text in scripts/seo.mjs, fed hand-made plans so every price and sentence can be checked: pricingDescription (the meta description), pricingStatic (the no-JavaScript summary inside #plans) and the offers in jsonLd. |

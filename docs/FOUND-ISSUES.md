@@ -318,7 +318,7 @@ Issues 12 to 16 were found while adding tests on 2026-12-15.
 
 - **Where:** `FILLER_RE` and `cleanText` in `src/lib/clean.js` (the "Clean" reading view of a transcript line).
 - **What the code says it does:** it deletes hesitation sounds (um, uh, erm, er, ah, hmm, mm) and "can never invent words or change meaning".
-- **What happens:** the filler pattern accepts a hyphen as the character after a filler, so the "uh" at the start of "uh-huh" or "uh-oh" is matched as a hesitation and removed, leaving the hyphen and the second half behind. A line that is only "uh-huh" reads "-huh". "mm-hmm" is not affected the same way (it survives mid-line as written, or is removed whole at some positions), so the same sound is treated differently depending on its spelling.
+- **What happens:** the filler pattern accepts a hyphen as the character after a filler, so the "uh" at the start of "uh-huh" or "uh-oh" is matched as a hesitation and removed, leaving the hyphen and the second half behind. A line that is only "uh-huh" reads "-huh". "mm-hmm" is treated differently: it is removed whole (`"a mm-hmm b"` gives `"a b"`), and a line made only of it is kept as written, so the same kind of sound is handled three ways depending on its spelling.
 - **Reproduce:**
   ```js
   import { cleanText } from './src/lib/clean.js';
