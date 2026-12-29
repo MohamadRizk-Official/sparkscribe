@@ -103,6 +103,7 @@ Running the `api/` handlers after sign-in with no network (streaming, saved resu
 | [ai-evaluation-scripts.md](testing/ai-evaluation-scripts.md) | you want to measure the real model's flashcards, quizzes or grounding (`qa/ai-eval/`, `qa/ai-real/`) |
 | [docs-drift-checks.md](testing/docs-drift-checks.md) | a guide-versus-code check fails, or you are changing a number, name or limit a guide quotes |
 | [function-coverage-scan-2026-12-29.md](testing/function-coverage-scan-2026-12-29.md) | you want to know which functions no test calls and why they are left |
+| [sweep-tests.md](testing/sweep-tests.md) | you want a check that covers everything of one kind, including what is added later |
 | [test-index.md](testing/test-index.md) | you want the test for a module, or must add a row for a new test file |
 
 ## Accuracy tools (not part of `npm test`)
