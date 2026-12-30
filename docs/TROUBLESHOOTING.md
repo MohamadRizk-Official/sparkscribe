@@ -44,6 +44,34 @@ Several tests read the docs: link checks, the environment variable list, the API
 the build and pages docs. Their failure message names the entry that disagrees; fix the doc or, if the code changed on
 purpose, the doc that describes it.
 
+## Billing
+
+**Checkout answers 503 `payments_unavailable`: "Paid plans aren't available yet. Nothing was charged."**
+This is the intended state until three things are true (`paymentsEnabled` in `server/billing/config.js`): a Stripe key that
+starts with `sk_` or `rk_` (`test` or `live`), `BILLING_PAYMENTS_ENABLED=1`, and, for a live key only,
+`BILLING_LIVE_APPROVED=1`. It is also the answer for an account that is not on `BILLING_CHECKOUT_ALLOWLIST` when that list
+is set. The check runs before any Stripe or database call, so nobody is charged. See
+[ENVIRONMENT-VARIABLES.md](ENVIRONMENT-VARIABLES.md) and [api/billing.md](api/billing.md).
+
+**The Customer Portal answers "Billing isn't available yet. Nothing was charged."**
+The portal needs only a Stripe key (plus `BILLING_LIVE_APPROVED=1` for a live key), not `BILLING_PAYMENTS_ENABLED`
+(`portalAllowed`). If the key is missing or is not a Stripe key the answer is `503 billing_not_configured` instead.
+
+**Billing answers 400 `bad_origin`: "Billing is not available on this site."**
+Stripe sends people back to an address the server builds itself (`appOrigin`): `APP_URL` if it is an `https://` address,
+otherwise the request's host, and only for `localhost`, `127.0.0.1`, `sparkscribe*.vercel.app` or `spark-scribe.com`.
+Any other host (a custom preview domain, for example) is refused on purpose. Set `APP_URL`, or use one of those hosts.
+
+**The upgrade buttons are missing although payments are on.**
+`upgradesAvailable` in the `status` answer is true only when payments are enabled, the account may start a checkout
+and **every paid plan** has a Stripe price id in the environment (`STRIPE_FLASH_PRICE_ID`, `STRIPE_BOLT_PRICE_ID`,
+`STRIPE_THUNDER_PRICE_ID`). Yearly billing needs the three `..._YEARLY_PRICE_ID` variables as well. A single plan
+without its id switches the buttons off for everyone.
+
+**Billing answers 503 `plans_unavailable`.**
+The plan table could not be read, or has no plan with a `tier` (retired plans are never offered). The catalogue is cached
+for 60 seconds, so a fixed table shows up within a minute ([modules/billing-config.md](modules/billing-config.md)).
+
 ## In the browser
 
 **The audio converter says "The download stopped. Check your connection and try again."**
