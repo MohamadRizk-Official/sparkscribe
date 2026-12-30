@@ -248,6 +248,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/insights-api-calls-test.mjs` | Browser side of the intelligence API (src/insights/api.js): requests, error shaping and the streamed answers (server-sent events). |
 | `tests/insights-api-unconfigured-test.mjs` | Browser side of the intelligence API (src/insights/api.js) when Supabase is not configured: there is no session to send, so every call fails as a "network"… |
 | `tests/insights-page-docs-test.mjs` | docs/modules/insights-page.md quotes constants from src/insights/insights.js (which needs a browser, so it is read as text, not imported). |
+| `tests/internal-routes-exist-test.mjs` | Every internal route the app links or navigates to exists (read-only): root-relative href="/..." links in the pages and in script templates, location.replace… |
 | `tests/keep-audio-pref-test.mjs` | The keep-audio setting is on unless exactly "0" and survives storage that throws. |
 | `tests/lab-extras-basic-test.mjs` | labExtras (accuracy/lab/extras.mjs): the exact-time diagnostics next to the standard metrics. |
 | `tests/lab-extras-short-drift-test.mjs` | labExtras: short utterances by duration, speaker-change tolerances and identity drift (accuracy/lab/extras.mjs). |
