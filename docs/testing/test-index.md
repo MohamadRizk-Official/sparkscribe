@@ -238,6 +238,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/http-recovery-token-edges-test.mjs` | Recovery-session detection on the server (isRecoveryToken in server/http.js): malformed tokens, equal or missing timestamps, text timestamps and exact method spelling. |
 | `tests/http-test.mjs` | server/http.js request parsing: size limit and malformed bodies, whether or not the platform pre-parsed the body. |
 | `tests/ignore-files-test.mjs` | .gitignore and .vercelignore: both keep private material out. |
+| `tests/images-have-alt-test.mjs` | Every image the app can show has an alt attribute (read-only): each <img> in the root *.html files and in the HTML that scripts under src/ build carries alt,… |
 | `tests/imports-resolve-test.mjs` | Import paths (read-only): every relative import in src/, server/ and api/ names a file that exists, and the server and API code never imports from the… |
 | `tests/input-limits-test.mjs` | Text boxes in the pages stop typing at the limit the server and the database apply (read-only): course names (80), recording titles (300), exam topics (1000), questions… |
 | `tests/insight-kinds-db-test.mjs` | Analysis kinds vs the database (read-only): the four kinds the server can generate and store (server/ai/service.js KINDS: overview, detailed summary, notes, insights)… |
