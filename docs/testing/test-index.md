@@ -228,6 +228,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/hidden-input-test.mjs` | scripts/hidden-input.mjs and how stripe-live-setup.mjs uses it. |
 | `tests/html-head-basics-test.mjs` | Basics every page's HTML head must have (the root *.html files): language, character set, mobile viewport, and a page script that exists. |
 | `tests/html-pages-test.mjs` | The site's HTML pages (read-only): every page that the build lists has the basics a browser and a screen reader need (doctype, language, viewport, a title,… |
+| `tests/html-unique-ids-test.mjs` | Element ids in each HTML page are unique (read-only): a repeated id makes label links, aria references and getElementById point at the wrong element. Static… |
 | `tests/http-authenticate-test.mjs` | Who is calling? (server/http.js: authenticate, deploymentOrigin). |
 | `tests/http-helpers-test.mjs` | Small server helpers (server/http.js): isUuid, isRecoveryToken, sendJson, sendError. |
 | `tests/http-read-json-boundaries-test.mjs` | readJson and deploymentOrigin (server/http.js) at their boundaries: exactly 16 KB is accepted and one more is not, empty bodies are an empty object, a Buffer body is read as text, a body streamed in pieces is joined, and the origin falls back from branch address to deployment address. |
