@@ -11,6 +11,11 @@ anything and need no stand-ins. All are part of `npm test`.
 | `tests/imports-resolve-test.mjs` | every relative import in `src/`, `server/` and `api/` points at a file that exists, and server code never imports browser-only folders (pages, mascot, electric, library, home, workers) |
 | `tests/html-pages-test.mjs` | each page has a doctype, `lang="en"`, a mobile viewport, one title, a `<main>`, a heading, an existing module script and no inline `onclick`-style attributes |
 | `tests/html-head-basics-test.mjs` | every page declares `lang="en"`, UTF-8 once inside the head, a mobile viewport, a title and a module script (a file that exists, or the inline script of the lab page) |
+| `tests/html-unique-ids-test.mjs` | no element id is used twice in one page, and no id contains a space |
+| `tests/html-aria-targets-test.mjs` | every `for`, `aria-labelledby`, `aria-controls` and `aria-describedby` names an element in the same page, or one a script in `src/` builds with that id (the dashboard, next-steps and pricing headings are built that way) |
+| `tests/html-single-module-entry-test.mjs` | each page starts exactly one `type="module"` script from `src/` that exists; the lab page keeps its inline script |
+| `tests/html-heading-structure-test.mjs` | one `<h1>` per page (two on `auth.html`, whose two views are alternatives), no empty heading, no level-3 heading before the first level-2 |
+| `tests/images-have-alt-test.mjs` | every `<img>` in the pages and in script templates has `alt` (the mascot and avatar pictures use `alt=""` on purpose) |
 | `tests/migrations-order-test.mjs` | migration names, unique timestamps and unique names, listed in time order (the check that every stamp is a real date is left out: see issue 18 in [../FOUND-ISSUES.md](../FOUND-ISSUES.md)) |
 | `tests/footer-links-test.mjs` | footer and brand links lead to pages the build serves |
 | `tests/docs-links-test.mjs` | relative links in `docs/` resolve; source paths named in the top-level docs exist |
