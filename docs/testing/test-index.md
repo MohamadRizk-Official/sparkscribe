@@ -327,6 +327,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/nemotron-long-recording-test.mjs` | nemotronDiarize (src/engine/nemotron.js) on a recording longer than one chunk (340 encoder frames, 27.2 s). |
 | `tests/nemotron-pinned-test.mjs` | The second speaker model's pinned download list (src/engine/nemotron-files.js): every file has a SHA-256 to check, the base URL is pinned to one commit (not… |
 | `tests/nemotron-step-choice-test.mjs` | Which second-model step file is used and fetched ahead (src/engine/nemotron-files.js): enoughMemory, nemotronGpuSteps and nemotronFilesFor for different devices, half-precision support and amounts of memory. |
+| `tests/noindex-header-matches-pages-test.mjs` | The noindex header rule in vercel.json and the noindex tag in the pages agree (read-only): every page that says <meta name="robots" content="noindex"> (excep… |
 | `tests/notes-instructions-test.mjs` | notesInstructions and NOTE_TYPES (server/ai/prompts.js): the notes prompt for each kind of recording. |
 | `tests/onnx-extra-output-bytes-test.mjs` | extraOutputBytes and withExtraOutput (src/lib/onnx-output.js): the exact protobuf bytes appended to a model file to expose one more output, that appending twice changes nothing, and the original bytes are never modified. |
 | `tests/onnx-output-test.mjs` | Appending an extra graph output to an ONNX file (src/lib/onnx-output.js): the exact protobuf bytes, idempotence, input handling. |
