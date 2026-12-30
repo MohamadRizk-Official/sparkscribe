@@ -153,6 +153,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/course-tone-stable-test.mjs` | courseTone (src/lib/course-tone.js): one stable tone per id, all five tones in use. |
 | `tests/course-tone-test.mjs` | A course's accent colour (src/lib/course-tone.js): stable, one of five palette tones. |
 | `tests/csp-policy-test.mjs` | The Content-Security-Policy-Report-Only header in vercel.json: it reports (does not block) and locks down the parts that are never needed: plugins, framing, base URL changes and foreign form targets. |
+| `tests/css-reduced-motion-test.mjs` | Animation respects "reduce motion" (read-only): every stylesheet under src/ that defines @keyframes also has a prefers-reduced-motion block, so people who as… |
 | `tests/css-variables-defined-test.mjs` | Every CSS custom property the stylesheets read is defined somewhere (read-only): each var(--name) written without a fallback in src/**/*.css has a `--name:`… |
 | `tests/ctc-align-test.mjs` | Word timing for sentence clicks (src/lib/ctc-align.js) on synthetic letter probabilities: forced alignment places known words, and a paragraph whose opening… |
 | `tests/ctc-alignment-properties-test.mjs` | Seeded random properties of forcedAlign, alignParagraph and refineStarts (src/lib/ctc-align.js) over arbitrary letter scores. |
