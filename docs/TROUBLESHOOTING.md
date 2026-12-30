@@ -55,7 +55,9 @@ is set. The check runs before any Stripe or database call, so nobody is charged.
 
 **The Customer Portal answers "Billing isn't available yet. Nothing was charged."**
 The portal needs only a Stripe key (plus `BILLING_LIVE_APPROVED=1` for a live key), not `BILLING_PAYMENTS_ENABLED`
-(`portalAllowed`). If the key is missing or is not a Stripe key the answer is `503 billing_not_configured` instead.
+(`portalAllowed`). With no Stripe key, or one that is not an `sk_`/`rk_` key, it gives the same answer. An account that
+has never paid gets `404 no_billing_account` ("You don't have billing to manage yet."), and so does one whose saved
+customer was made in the other mode (test against live).
 
 **Billing answers 400 `bad_origin`: "Billing is not available on this site."**
 Stripe sends people back to an address the server builds itself (`appOrigin`): `APP_URL` if it is an `https://` address,
