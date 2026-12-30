@@ -28,11 +28,18 @@ anything and need no stand-ins. All are part of `npm test`.
 | `tests/ignore-files-test.mjs` | `.gitignore` and `.vercelignore` both keep `.env`, webhook secrets, private recordings and local state out (`vercel deploy` does not read `.gitignore`) |
 | `tests/csp-policy-test.mjs` | the report-only Content-Security-Policy and the framing headers in `vercel.json` stay locked down (no `unsafe-eval`, no plugins, one embedded frame) |
 | `tests/web-manifest-test.mjs` | `public/site.webmanifest` is valid, its icon exists and the home page links it |
+| `tests/css-variables-defined-test.mjs` | every `var(--name)` written without a fallback has a `--name:` declaration somewhere (a stylesheet, a script template, a page, or `setProperty`) |
+| `tests/css-reduced-motion-test.mjs` | every stylesheet that defines `@keyframes` also has a `prefers-reduced-motion` block, and the main one switches animation off |
+| `tests/css-imports-test.mjs` | `src/app.css` imports only files that exist, each once, every stylesheet in `src/electric/` is imported, `style.css` is first in the `legacy` layer and the rest are in `electric` (tokens first) |
+| `tests/noindex-header-matches-pages-test.mjs` | the `X-Robots-Tag: noindex` path rule in `vercel.json` matches exactly the pages whose own tag says `noindex` |
+| `tests/internal-routes-exist-test.mjs` | root-relative links, `location` redirects and `/api/...` calls in the pages and in `src/` all resolve to a page, an `api/` function or a file in `public/` |
+| `tests/source-hygiene-test.mjs` | no `debugger`, `eval()`, `new Function()` or `document.write()` in `src/`, `api/` or `server/`; `console.log` only in `src/worker.js`, `server/ai/usage.js` and `server/billing/config.js` |
 | `tests/module-guides-shape-test.mjs` | each module guide has a title, real content, names its code and has no drafting leftovers |
 | `tests/test-file-style-test.mjs` | each test file opens with a comment, can fail, reports a pass count, and never calls a remote URL |
 
 ## When one fails
 - **A moved or renamed file** is the usual cause: fix the link, import or doc reference, not the check.
+- **A new stylesheet** in `src/electric/` must be added to `src/app.css`, and any animation in it needs a `prefers-reduced-motion` rule.
 - **A new page** must be added to `vite.config.js` (`pages` and, for a clean URL, `cleanRoutes`) and to the sitemap if it is public.
 - **A new environment variable** must be added to `docs/ENVIRONMENT-VARIABLES.md` in the same change.
 - **A new migration** from the AI-limits migration on needs its `.down.sql`, written the same day as the migration.
