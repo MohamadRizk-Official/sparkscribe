@@ -134,3 +134,30 @@ Still open (lines are those the script printed):
 
 Not a gap: `jszip`, used by `tests/export-docx-contents-test.mjs` to open the `.docx`, is not a dependency of its own. It arrives with
 `docx`, so a future `docx` that stops using it would need that test to read the package some other way.
+
+## Run of 2026-12-31: what is left, and one branch that cannot run
+Same script, same method, on a clean `main` (`npm ci`, then `NODE_V8_COVERAGE=/tmp/cov npm test`, all scripts passing). Apart from the
+browser-only and model-only files named above, the script printed one or two lines each for these files in code plain Node can reach:
+
+| where | lines printed | what they are |
+|---|---|---|
+| `server/ai/mock.js` | 88, 212 | the `episode_notes` answer and the closing `return {}` for a task the mock does not know |
+| `src/lib/prefs.js` | 27, 40 | the `catch` after a failed account update (see the 2026-12-21 note: plain Node reads accounts as not configured) |
+| `server/db.js` | 173 | the `console.error` after a failed `ai_settle` call |
+| `server/ai/studyrun.js` | 150 | the fallback `Math.random()` pick when a concept has no slot in the shuffled true/false run |
+| `server/ai/across.js` | 223 | the `<orientation>` block of the prompt (only for recordings with a stored digest) |
+| `src/engine/fetch-model.js` | 43 | the `catch` for a cache entry that throws while being read |
+| `src/engine/nemotron-files.js` | 24 | the `VITE_NEMOTRON_F16_BASE` override (set by Vite at build time, absent in Node) |
+| `api/tools.js`, `api/billing.js`, `api/across.js` | 27–28, 48, 61 | the `followups` request, the `delete_account` confirmation check and the streamed-error reply; the guards are covered by `tests/api-input-validation-test.mjs` and `tests/billing-handler-guards-test.mjs`, so these lines are the wrapper statements around them |
+| `src/lib/theme-toggle.js` | 56 | the `bar.appendChild(btn)` arm, used when there is no anchor to insert before |
+
+### `fillCoverage` is not reachable any more
+`server/ai/service.js` lines 318–331 (the coverage pass that writes a card or question for each core concept the first
+call left without one) sit in the single-call branch of `generateArtifact`, guarded by `if (tool.itemsKey)`. Since the study
+guide, flashcards and quiz moved to study engine 3 (`engine: STUDY_ENGINE_3` in `server/ai/tools.js`) they take the other
+branch, through `studyItems` in `server/ai/studyrun.js`, and the only tools that list an `itemsKey` are those two. So no
+current tool can enter the pass. `AI_MOCK_UNCOVERED=1` makes the mock leave concept `c1` out of the first call, but a
+generation through `generateArtifact` ends with `core_uncovered: 0` and no `filled` count, because the engine-3 path covers
+the concepts itself. Earlier pages list this as "not yet tested"; there is nothing to test until a tool with an `itemsKey`
+runs on the single-call path again. `tests/tools-engine-routing-test.mjs` pins the routing, so a change that makes the pass
+reachable will show up as a failing check there, and is the cue to write a test for the pass at the same time.
