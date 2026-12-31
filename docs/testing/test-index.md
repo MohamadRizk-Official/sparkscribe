@@ -543,6 +543,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/transport-duration-fallback-test.mjs` | The transport's length (src/electric/transport.js): the audio duration when real, else the page's own length, else 0. |
 | `tests/transport-keyboard-test.mjs` | Keyboard shortcuts of the saved-recording transport (src/electric/transport.js): space plays/pauses, arrows jump five seconds, M mutes. |
 | `tests/troubleshooting-facts-test.mjs` | docs/TROUBLESHOOTING.md names files, ports, limits and defaults; this checks the ones that can be read from the code. |
+| `tests/troubleshooting-names-exist-test.mjs` | The code names used in docs/TROUBLESHOOTING.md are real (read-only): every identifier written in backticks (camelCase functions and variables, UPPER_SNAKE se… |
 | `tests/tuned-constants-doc-test.mjs` | docs/modules/tuned-constants.md (read-only): the values the page lists for the tuned constants are the values the code exports, and every test the page says pins a const… |
 | `tests/unknown-speaker-label-test.mjs` | The "Unknown" speaker label means the same thing in every module that writes or reads it. |
 | `tests/unseen-names-edges-test.mjs` | unseenNames (server/ai/studymap.js): finds names in a written item that the transcript never contains, so the item can carry a "spelled differently in the transcript" caution. |
