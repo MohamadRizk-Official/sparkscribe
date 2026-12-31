@@ -28,6 +28,8 @@ anything and need no stand-ins. All are part of `npm test`.
 | `tests/ignore-files-test.mjs` | `.gitignore` and `.vercelignore` both keep `.env`, webhook secrets, private recordings and local state out (`vercel deploy` does not read `.gitignore`) |
 | `tests/csp-policy-test.mjs` | the report-only Content-Security-Policy and the framing headers in `vercel.json` stay locked down (no `unsafe-eval`, no plugins, one embedded frame) |
 | `tests/web-manifest-test.mjs` | `public/site.webmanifest` is valid, its icon exists and the home page links it |
+| `tests/test-references-resolve-test.mjs` | every relative import and literal `new URL('../...', import.meta.url)` in `tests/` names a file that exists |
+| `tests/troubleshooting-names-exist-test.mjs` | the functions, settings, error codes and file paths quoted in `docs/TROUBLESHOOTING.md` still exist in the code |
 | `tests/html-linked-files-exist-test.mjs` | each page links one stylesheet (`/src/style.css`, which `vite.config.js` swaps for `src/app.css`), and its icon, manifest and the build's preview image exist in `public/` |
 | `tests/package-lock-in-sync-test.mjs` | `package-lock.json` lists the same dependencies as `package.json`, each locked version fits its range, and `docx`, `jspdf` and `stripe` stay on exact versions |
 | `tests/css-variables-defined-test.mjs` | every `var(--name)` written without a fallback has a `--name:` declaration somewhere (a stylesheet, a script template, a page, or `setProperty`) |
