@@ -83,8 +83,8 @@ least 10 letters, digits, `_` or `-`). Without one nothing is loaded and no toke
 
 **"The security check couldn't load. Check your connection (and any content blocker for challenges.cloudflare.com)".**
 The script from `challenges.cloudflare.com` did not load within 15 seconds, or failed. A content blocker, a firewall or
-being offline are the usual causes; the page's Content-Security-Policy allows that host for scripts and frames
-([SECURITY-HEADERS.md](SECURITY-HEADERS.md)). After this error the next attempt loads the script again.
+being offline are the usual causes; the Content-Security-Policy in `vercel.json` allows that host for scripts and frames
+([SECURITY-HEADERS.md](SECURITY-HEADERS.md) describes the header rules). After this error the next attempt loads the script again.
 
 **"The security check is taking longer than usual."**
 A form waits only briefly while the check is loading, verifying or renewing an expired token. It never waits on the
