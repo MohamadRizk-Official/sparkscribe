@@ -74,6 +74,28 @@ without its id switches the buttons off for everyone.
 The plan table could not be read, or has no plan with a `tier` (retired plans are never offered). The catalogue is cached
 for 60 seconds, so a fixed table shows up within a minute ([modules/billing-config.md](modules/billing-config.md)).
 
+## Sign-in and the security check
+
+**The security check box never appears on the sign-in page.**
+The check is Cloudflare Turnstile, and it is on only when the build has a public site key (`VITE_TURNSTILE_SITE_KEY`, at
+least 10 letters, digits, `_` or `-`). Without one nothing is loaded and no token is sent (`captchaEnabled` in
+`src/lib/captcha.js`). The key is read when the build starts, so a new value needs a new build or a restarted dev server.
+
+**"The security check couldn't load. Check your connection (and any content blocker for challenges.cloudflare.com)".**
+The script from `challenges.cloudflare.com` did not load within 15 seconds, or failed. A content blocker, a firewall or
+being offline are the usual causes; the page's Content-Security-Policy allows that host for scripts and frames
+([SECURITY-HEADERS.md](SECURITY-HEADERS.md)). After this error the next attempt loads the script again.
+
+**"The security check is taking longer than usual."**
+A form waits only briefly while the check is loading, verifying or renewing an expired token. It never waits on the
+"Verify you are human" checkbox: it asks the person to complete it. If the check reports an error or cannot load, the
+form sends without a token and Supabase decides, so a failed widget alone does not lock anyone out while Supabase's
+CAPTCHA protection is still off ([modules/captcha.md](modules/captcha.md)).
+
+**Google sign-in or a password reset skips the check.**
+By design: Google sign-in and setting a new password from a reset link do not need it. It protects email sign-up,
+password sign-in, reset and confirmation emails, and the password check before an account is deleted.
+
 ## In the browser
 
 **The audio converter says "The download stopped. Check your connection and try again."**
