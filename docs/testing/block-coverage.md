@@ -161,3 +161,17 @@ generation through `generateArtifact` ends with `core_uncovered: 0` and no `fill
 the concepts itself. Earlier pages list this as "not yet tested"; there is nothing to test until a tool with an `itemsKey`
 runs on the single-call path again. `tests/tools-engine-routing-test.mjs` pins the routing, so a change that makes the pass
 reachable will show up as a failing check there, and is the cue to write a test for the pass at the same time.
+
+### Closed on 2027-01-01
+Four of the lines in the 2026-12-31 table now have a script that runs them (no coverage run was repeated; each is a branch a
+test now reaches by construction):
+
+| where | closed by |
+|---|---|
+| `src/lib/theme-toggle.js` 56 (append when there is no anchor) | `tests/theme-toggle-append-fallback-test.mjs` |
+| `server/ai/mock.js` 88 (`episode_notes`) | `tests/mock-provider-episode-notes-test.mjs` (the closing `return {}` on line 212 is still not run) |
+| `server/ai/across.js` 223 (`<orientation>` block) | `tests/across-prompt-orientation-test.mjs`, which reads the prompt by wrapping the mock provider's `stream` |
+| `server/db.js` 173 (`ai_settle` failure log) | `tests/db-settle-rpc-failure-test.mjs` |
+
+Left as they were: the `prefs.js` account-update `catch`, the `studyrun.js` random fallback, the `fetch-model.js` cache-read `catch`
+and the Vite-only `VITE_NEMOTRON_F16_BASE` override.
