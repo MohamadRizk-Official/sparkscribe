@@ -213,6 +213,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/fetch-blob-url-fakes-test.mjs` | fetchBlobURL and withTimeout (src/lib/fetch-progress.js) with hand-made responses: progress numbers for a streamed and a non-streamed body, a failed status, a stalled download, and the timeout wrapper. |
 | `tests/fetch-model-cache-test.mjs` | Model files kept in the browser's Cache Storage (src/engine/fetch-model.js cachedModel): the second load comes from the cache without a download, a cached copy that fails its checksum is downloaded again and replaced, a download that fails its checksum is never cached, and a broken cache never stops the load. |
 | `tests/fetch-model-test.mjs` | Model downloads with a checksum (src/engine/fetch-model.js cachedModel, prefetchModel), without browser cache storage: progress reports, the SHA-256 check,… |
+| `tests/fetch-progress-fallbacks-test.mjs` | src/lib/fetch-progress.js: what the main test does not reach. |
 | `tests/fetch-progress-test.mjs` | Converter download watchdog (src/lib/fetch-progress.js): progress, stalls, slow-but-moving downloads, timeouts. |
 | `tests/focus-review-list-practice-test.mjs` | Focused Review listing and practice (src/insights/focus-review.js): supportsReview, reviewList order, practiceItems, needsNewQuestions. |
 | `tests/focus-review-sequences-test.mjs` | Focused Review state (src/insights/focus-review.js) under generated sequences of runs, Got it and flags: limits, save/reload, flags, helper agreement. |
