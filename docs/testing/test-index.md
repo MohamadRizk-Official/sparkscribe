@@ -17,7 +17,10 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/account-redirect-edges-test.mjs` | lib/account.js safeNext (open-redirect guard) and esc, on hostile inputs. |
 | `tests/account-session-configured-test.mjs` | Sign-in state with accounts on (src/lib/account.js: getSession, getUser, requireUser). |
 | `tests/account-session-unconfigured-test.mjs` | Sign-in state without accounts (src/lib/account.js: getSession, getUser, requireUser, changeEmail). |
+| `tests/accuracy-copy-testset-test.mjs` | accuracy/copy-testset.mjs: puts accuracy/testset into a built eval bundle. |
 | `tests/accuracy-docs-paths-test.mjs` | The accuracy and legal guides in docs/ name scripts and files by path. |
+| `tests/accuracy-make-index-test.mjs` | accuracy/make-index.mjs: index.json for a test-set folder. |
+| `tests/accuracy-score-cli-test.mjs` | accuracy/score.mjs: scoring one transcript against a reference from the command line. |
 | `tests/across-cites-edges-test.mjs` | Citations in Ask-across answers (server/ai/across.js: parseCites, groundAcross) at their edges: which brackets are read as citations, which cited lines… |
 | `tests/across-collection-order-and-empties-test.mjs` | loadCollection (server/ai/across.js): duplicates, recordings without text, and how R1, R2… are handed out. |
 | `tests/across-digest-test.mjs` | digestOf and mapOf (server/ai/across.js) against a tiny fake database: which stored results count as current, what the digest keeps, and that mapOf picks… |
@@ -27,6 +30,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/across-history-test.mjs` | Saved Thunder history (server/ai/across.js + lib/across-refs.js) with the in-memory store and the mock provider: what is stored (tokens, never names), how a… |
 | `tests/across-keywords-step-test.mjs` | Asking across recordings (server/ai/across.js, askAcross via /api/across). |
 | `tests/across-map-strings-test.mjs` | Rewriting every text in a stored result (src/lib/across-refs.js mapStrings): strings are transformed, while snapshot and reference fields (sources, recordings, refs, key, label, transcriptionId, concept) are copied as they are; the input is never changed. |
+| `tests/across-prompt-orientation-test.mjs` | The question sent to the model in "Ask across recordings" (server/ai/across.js promptOf): a recording with a current stored overview gets an <orientation> block… |
 | `tests/across-refs-helpers-test.mjs` | Helpers of src/lib/across-refs.js not covered by across-test.mjs: acrossSpeakers and mapStrings. |
 | `tests/across-render-edges-test.mjs` | lib/across-refs.js renderAcross / renderAcrossStreaming on unknown tokens, spacing, null input and half-written tokens. |
 | `tests/across-resolve-excerpts-test.mjs` | Saved Across results (server/ai/across.js resolveItem) and study-map excerpts (server/ai/studymap.js excerptIds). |
@@ -313,6 +317,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/migrations-search-refinements-test.mjs` | Library search refinements migration (read-only): search_library stays a security invoker function with a pinned search_path, caps the query and page size, re-applies it… |
 | `tests/migrations-unlimited-accounts-test.mjs` | Unlimited accounts migration (read-only): the private list is closed to every API role, the helper and the four replaced functions keep their security settings, and the… |
 | `tests/mock-provider-coverage-pass-test.mjs` | The mock AI provider (server/ai/mock.js) for the study coverage pass: the "<task>:fill" call and AI_MOCK_UNCOVERED=1. |
+| `tests/mock-provider-episode-notes-test.mjs` | The mock AI provider (server/ai/mock.js): the episode_notes answer (summary, outline, one takeaway, no quotes), built from the transcript's own lines and line numbers. |
 | `tests/mock-provider-insights-types-test.mjs` | The mock AI provider (server/ai/mock.js) for "insights:<type>" tasks. |
 | `tests/mock-provider-task-shapes-test.mjs` | The mock AI provider (server/ai/mock.js) for the small tasks the main mock test does not run: definitions, exam_points, meeting_recap, action_plan and study_guide. Each returns the shape the validators expect, with the planted flaws they must catch. |
 | `tests/mock-provider-test.mjs` | The local mock AI provider (server/ai/mock.js): deterministic output, deliberate bad items for the grounding checks, the grade verdicts, failure injection… |
@@ -515,6 +520,7 @@ How the tests are written and how to add one: [../TESTING.md](../TESTING.md). St
 | `tests/theme-switch-test.mjs` | The Light / Dark switch (src/lib/theme-toggle.js switchTheme): instant when it can't animate, otherwise inside a view transition that applies the theme synchronously. |
 | `tests/theme-system-follows-device-test.mjs` | theme (src/lib/theme.js): "System" follows the device's light/dark setting live, and another tab's change is picked up. |
 | `tests/theme-test.mjs` | Appearance preference (src/lib/theme.js): getThemePref, resolvedTheme, applyTheme, THEME_BOOT. |
+| `tests/theme-toggle-append-fallback-test.mjs` | mountThemeToggle (src/lib/theme-toggle.js) with no account slot: the button is added at the end of the page's own top-bar row (.topbar-right), and a second call finds… |
 | `tests/theme-toggle-mount-test.mjs` | mountThemeToggle (src/lib/theme-toggle.js): the top-bar button, its label, its place in the bar, and repainting. |
 | `tests/thunder-dialog-test.mjs` | The Thunder upgrade dialog (src/electric/thunder.js openThunderDialog): feature copy, plan sentence, Pricing link, Not now. |
 | `tests/timing-plan-gpu-test.mjs` | Which word-timing model runs where (src/lib/timing-plan.js timingPlan): half precision on the GPU when it has shader-f16, full precision on the GPU when it does not, and the processor only when there is no usable GPU. |
